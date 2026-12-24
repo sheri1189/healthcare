@@ -5,6 +5,7 @@ import {
   Moon,
   Palette,
   FolderOpen,
+  Pill,
   ShieldCheck,
   Sun,
   UserRound,
@@ -82,6 +83,12 @@ export default function SettingsScreen() {
       </Reveal>
       <Reveal index={2}>
         <Card padded={false}>
+          <ListRow
+            icon={Pill}
+            title={t('settings.medicines')}
+            subtitle={t('settings.medicinesHint')}
+            onPress={() => router.push('/medicines')}
+          />
           <ListRow
             icon={FolderOpen}
             title={t('documents.home')}

@@ -48,7 +48,9 @@
     "family": "Family profiles",
     "familyHint": "Add and manage family members",
     "privacy": "Privacy and consents",
-    "privacyHint": "Choose what Shifora may do"
+    "privacyHint": "Choose what Shifora may do",
+    "medicines": "Medicines",
+    "medicinesHint": "Doses and reminders"
   },
   "theme": {
     "system": "System",
@@ -336,5 +338,120 @@
     "notFound": "This document no longer exists.",
     "home": "Records",
     "homeHint": "Prescriptions, reports and scans"
+  },
+  "medicines": {
+    "title": "Medicines",
+    "subtitle": "Medicines of {{name}}",
+    "add": "Add medicine",
+    "todayTitle": "Today's doses",
+    "allTitle": "All medicines",
+    "emptyTitle": "No medicines yet",
+    "emptyMessage": "Add a medicine exactly as written on the prescription. Shifora sets reminders on this phone.",
+    "todayEmpty": "No doses are due today",
+    "loadErrorTitle": "Could not load medicines",
+    "loadErrorMessage": "Check your connection and try again.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Connect once to load this person's medicines. After that they work without internet.",
+    "saved": "Medicine saved",
+    "removed": "Medicine removed",
+    "stopped": "Medicine stopped",
+    "saveError": "Could not save. Try again.",
+    "status": {
+      "due": "Due",
+      "taken": "Taken",
+      "skipped": "Skipped",
+      "missed": "Missed"
+    },
+    "actions": {
+      "taken": "Taken",
+      "skip": "Skip",
+      "snooze": "Snooze"
+    },
+    "snoozed": "Reminder in 10 minutes",
+    "dueAt": "Due at {{time}}",
+    "notSynced": "Waiting to sync",
+    "reminders": {
+      "enableTitle": "Turn on reminders",
+      "enableBody": "Allow notifications so Shifora can remind you. The lock screen only says a reminder is waiting.",
+      "enable": "Allow reminders",
+      "denied": "Notifications are off. Turn them on in your phone settings to get reminders.",
+      "unavailable": "Reminders are not available on this device."
+    },
+    "notification": {
+      "title": "Reminder from Shifora",
+      "body": "Open the app to see what is due"
+    },
+    "form": {
+      "newTitle": "Add medicine",
+      "editTitle": "Edit medicine",
+      "name": "Medicine name",
+      "strength": "Strength",
+      "frequency": "How often",
+      "time": "Time {{number}}",
+      "interval": "Repeat every",
+      "weekday": "Day of the week",
+      "timing": "With food",
+      "duration": "Number of days",
+      "confirm": "I checked these details against the prescription",
+      "save": "Save medicine",
+      "hint": "Copy each field exactly from the paper. Shifora never suggests a medicine or a dose.",
+      "asNeeded": "No reminders are created for this medicine.",
+      "timesTitle": "Reminder times"
+    },
+    "placeholders": {
+      "name": "As written on the prescription",
+      "strength": "For example: 500 mg",
+      "time": "HH:MM",
+      "duration": "Leave empty if ongoing",
+      "select": "Choose"
+    },
+    "frequency": {
+      "once_daily": "Once a day",
+      "twice_daily": "Twice a day",
+      "thrice_daily": "Three times a day",
+      "every_n_hours": "Every few hours",
+      "weekly": "Once a week",
+      "as_needed": "Only when needed"
+    },
+    "hoursShort": "{{count}} h",
+    "everyHours": "Every {{count}} h",
+    "weekday": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "timing": {
+      "before_food": "Before food",
+      "after_food": "After food",
+      "with_food": "With food",
+      "any": "Any time"
+    },
+    "errors": {
+      "nameRequired": "Enter the medicine name",
+      "strengthLong": "Strength is too long",
+      "timeInvalid": "Enter times as HH:MM, for example 08:00",
+      "timesSame": "Each time must be different",
+      "durationInvalid": "Enter a whole number of days from 1 to 365",
+      "confirmRequired": "Confirm that you checked the details"
+    },
+    "detail": {
+      "scheduleTitle": "Schedule",
+      "history": "Recent doses",
+      "noHistory": "No doses in the last 7 days",
+      "stop": "Stop this medicine",
+      "delete": "Delete medicine",
+      "deleteTitle": "Delete this medicine?",
+      "deleteMessage": "Reminders for it will be removed.",
+      "deleteConfirm": "Delete",
+      "stoppedBadge": "Stopped",
+      "ongoing": "Ongoing",
+      "durationLabel": "Days: {{count}}",
+      "source": "Entered by you. Check it against the prescription.",
+      "edit": "Edit"
+    }
   }
 }

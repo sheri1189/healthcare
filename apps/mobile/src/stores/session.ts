@@ -1,6 +1,8 @@
 import type { Session } from '@supabase/supabase-js';
 import { create } from 'zustand';
 
+import { cancelAllReminders } from '@/features/medicines/reminders';
+import { getLocalStore } from '@/features/medicines/store';
 import { ApiError, apiRequest } from '@/lib/api';
 import { readString, writeString } from '@/lib/storage';
 import { getSupabase } from '@/lib/supabase';
@@ -52,6 +54,15 @@ type SessionState = {
   completeOnboarding: () => Promise<void>;
   signOut: () => Promise<void>;
   setPendingEmail: (email: string | null) => void;
+};
+
+const wipeLocalCareData = async (): Promise<void> => {
+  try {
+    await getLocalStore().clearAll();
+    await cancelAllReminders();
+  } catch {
+    return;
+  }
 };
 
 export const useSession = create<SessionState>((set, get) => ({
@@ -127,6 +138,7 @@ export const useSession = create<SessionState>((set, get) => ({
   signOut: async () => {
     const supabase = getSupabase();
     clearCachedMe();
+    await wipeLocalCareData();
     set({ status: 'signedOut', session: null, me: null });
     if (supabase) {
       try {

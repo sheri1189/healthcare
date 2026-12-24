@@ -48,7 +48,9 @@
     "family": "Aile profilleri",
     "familyHint": "Aile üyelerini ekleyin ve yönetin",
     "privacy": "Gizlilik ve onaylar",
-    "privacyHint": "Shifora'nın neler yapabileceğini seçin"
+    "privacyHint": "Shifora'nın neler yapabileceğini seçin",
+    "medicines": "İlaçlar",
+    "medicinesHint": "Dozlar ve hatırlatıcılar"
   },
   "theme": {
     "system": "Sistem",
@@ -336,5 +338,120 @@
     "notFound": "Bu belge artık yok.",
     "home": "Kayıtlar",
     "homeHint": "Reçeteler, raporlar ve taramalar"
+  },
+  "medicines": {
+    "title": "İlaçlar",
+    "subtitle": "{{name}} ilaçları",
+    "add": "İlaç ekle",
+    "todayTitle": "Bugünkü dozlar",
+    "allTitle": "Tüm ilaçlar",
+    "emptyTitle": "Henüz ilaç yok",
+    "emptyMessage": "İlacı reçetede yazdığı gibi ekleyin. Shifora hatırlatıcıları bu telefonda kurar.",
+    "todayEmpty": "Bugün zamanı gelen doz yok",
+    "loadErrorTitle": "İlaçlar yüklenemedi",
+    "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineMessage": "Bu kişinin ilaçlarını yüklemek için bir kez bağlanın. Sonra internetsiz çalışır.",
+    "saved": "İlaç kaydedildi",
+    "removed": "İlaç kaldırıldı",
+    "stopped": "İlaç durduruldu",
+    "saveError": "Kaydedilemedi. Tekrar deneyin.",
+    "status": {
+      "due": "Zamanı geldi",
+      "taken": "Alındı",
+      "skipped": "Atlandı",
+      "missed": "Kaçırıldı"
+    },
+    "actions": {
+      "taken": "Aldım",
+      "skip": "Atla",
+      "snooze": "Ertele"
+    },
+    "snoozed": "10 dakika sonra hatırlatma",
+    "dueAt": "Saat {{time}}",
+    "notSynced": "Eşitleme bekliyor",
+    "reminders": {
+      "enableTitle": "Hatırlatıcıları aç",
+      "enableBody": "Shifora'nın sizi hatırlatabilmesi için bildirimlere izin verin. Kilit ekranı yalnızca bir hatırlatma olduğunu söyler.",
+      "enable": "Hatırlatıcılara izin ver",
+      "denied": "Bildirimler kapalı. Hatırlatma almak için telefon ayarlarından açın.",
+      "unavailable": "Hatırlatıcılar bu cihazda kullanılamıyor."
+    },
+    "notification": {
+      "title": "Shifora hatırlatması",
+      "body": "Zamanı gelenleri görmek için uygulamayı açın"
+    },
+    "form": {
+      "newTitle": "İlaç ekle",
+      "editTitle": "İlacı düzenle",
+      "name": "İlaç adı",
+      "strength": "Dozaj gücü",
+      "frequency": "Ne sıklıkla",
+      "time": "Saat {{number}}",
+      "interval": "Her şu kadar sürede bir",
+      "weekday": "Haftanın günü",
+      "timing": "Yemekle",
+      "duration": "Gün sayısı",
+      "confirm": "Bu bilgileri reçeteyle karşılaştırdım",
+      "save": "İlacı kaydet",
+      "hint": "Her alanı kağıttan aynen kopyalayın. Shifora hiçbir zaman ilaç veya doz önermez.",
+      "asNeeded": "Bu ilaç için hatırlatma oluşturulmaz.",
+      "timesTitle": "Hatırlatma saatleri"
+    },
+    "placeholders": {
+      "name": "Reçetede yazdığı gibi",
+      "strength": "Örneğin: 500 mg",
+      "time": "SS:DD",
+      "duration": "Sürekliyse boş bırakın",
+      "select": "Seçin"
+    },
+    "frequency": {
+      "once_daily": "Günde bir kez",
+      "twice_daily": "Günde iki kez",
+      "thrice_daily": "Günde üç kez",
+      "every_n_hours": "Birkaç saatte bir",
+      "weekly": "Haftada bir kez",
+      "as_needed": "Yalnızca gerektiğinde"
+    },
+    "hoursShort": "{{count}} sa",
+    "everyHours": "Her {{count}} sa",
+    "weekday": {
+      "0": "Pazartesi",
+      "1": "Salı",
+      "2": "Çarşamba",
+      "3": "Perşembe",
+      "4": "Cuma",
+      "5": "Cumartesi",
+      "6": "Pazar"
+    },
+    "timing": {
+      "before_food": "Yemekten önce",
+      "after_food": "Yemekten sonra",
+      "with_food": "Yemekle birlikte",
+      "any": "Herhangi bir zaman"
+    },
+    "errors": {
+      "nameRequired": "İlaç adını girin",
+      "strengthLong": "Doz gücü çok uzun",
+      "timeInvalid": "Saatleri SS:DD biçiminde girin, örneğin 08:00",
+      "timesSame": "Her saat farklı olmalı",
+      "durationInvalid": "1 ile 365 arasında tam sayı girin",
+      "confirmRequired": "Bilgileri kontrol ettiğinizi onaylayın"
+    },
+    "detail": {
+      "scheduleTitle": "Program",
+      "history": "Son dozlar",
+      "noHistory": "Son 7 günde doz yok",
+      "stop": "Bu ilacı durdur",
+      "delete": "İlacı sil",
+      "deleteTitle": "Bu ilaç silinsin mi?",
+      "deleteMessage": "Hatırlatıcıları kaldırılacak.",
+      "deleteConfirm": "Sil",
+      "stoppedBadge": "Durduruldu",
+      "ongoing": "Sürekli",
+      "durationLabel": "Gün: {{count}}",
+      "source": "Sizin girdiğiniz bilgi. Reçeteyle karşılaştırın.",
+      "edit": "Düzenle"
+    }
   }
 }

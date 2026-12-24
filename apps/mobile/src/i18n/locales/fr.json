@@ -48,7 +48,9 @@
     "family": "Profils familiaux",
     "familyHint": "Ajouter et gérer des proches",
     "privacy": "Confidentialité et consentements",
-    "privacyHint": "Choisir ce que Shifora peut faire"
+    "privacyHint": "Choisir ce que Shifora peut faire",
+    "medicines": "Médicaments",
+    "medicinesHint": "Prises et rappels"
   },
   "theme": {
     "system": "Système",
@@ -336,5 +338,120 @@
     "notFound": "Ce document n'existe plus.",
     "home": "Dossiers",
     "homeHint": "Ordonnances, comptes rendus et scans"
+  },
+  "medicines": {
+    "title": "Médicaments",
+    "subtitle": "Médicaments de {{name}}",
+    "add": "Ajouter un médicament",
+    "todayTitle": "Prises du jour",
+    "allTitle": "Tous les médicaments",
+    "emptyTitle": "Aucun médicament pour l'instant",
+    "emptyMessage": "Ajoutez un médicament exactement comme écrit sur l'ordonnance. Shifora programme les rappels sur ce téléphone.",
+    "todayEmpty": "Aucune prise prévue aujourd'hui",
+    "loadErrorTitle": "Impossible de charger les médicaments",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "Connectez-vous une fois pour charger les médicaments de cette personne. Ensuite ils fonctionnent sans internet.",
+    "saved": "Médicament enregistré",
+    "removed": "Médicament retiré",
+    "stopped": "Médicament arrêté",
+    "saveError": "Enregistrement impossible. Réessayez.",
+    "status": {
+      "due": "À prendre",
+      "taken": "Pris",
+      "skipped": "Ignoré",
+      "missed": "Manqué"
+    },
+    "actions": {
+      "taken": "Pris",
+      "skip": "Ignorer",
+      "snooze": "Reporter"
+    },
+    "snoozed": "Rappel dans 10 minutes",
+    "dueAt": "Prévu à {{time}}",
+    "notSynced": "En attente de synchronisation",
+    "reminders": {
+      "enableTitle": "Activer les rappels",
+      "enableBody": "Autorisez les notifications pour que Shifora puisse vous rappeler. L'écran verrouillé indique seulement qu'un rappel vous attend.",
+      "enable": "Autoriser les rappels",
+      "denied": "Les notifications sont désactivées. Activez-les dans les réglages du téléphone pour recevoir les rappels.",
+      "unavailable": "Les rappels ne sont pas disponibles sur cet appareil."
+    },
+    "notification": {
+      "title": "Rappel de Shifora",
+      "body": "Ouvrez l'application pour voir ce qui est prévu"
+    },
+    "form": {
+      "newTitle": "Ajouter un médicament",
+      "editTitle": "Modifier le médicament",
+      "name": "Nom du médicament",
+      "strength": "Dosage",
+      "frequency": "Fréquence",
+      "time": "Heure {{number}}",
+      "interval": "Répéter toutes les",
+      "weekday": "Jour de la semaine",
+      "timing": "Avec les repas",
+      "duration": "Nombre de jours",
+      "confirm": "J'ai vérifié ces informations avec l'ordonnance",
+      "save": "Enregistrer le médicament",
+      "hint": "Recopiez chaque champ exactement depuis le papier. Shifora ne suggère jamais de médicament ni de dose.",
+      "asNeeded": "Aucun rappel n'est créé pour ce médicament.",
+      "timesTitle": "Heures de rappel"
+    },
+    "placeholders": {
+      "name": "Comme sur l'ordonnance",
+      "strength": "Par exemple : 500 mg",
+      "time": "HH:MM",
+      "duration": "Laissez vide si en continu",
+      "select": "Choisir"
+    },
+    "frequency": {
+      "once_daily": "Une fois par jour",
+      "twice_daily": "Deux fois par jour",
+      "thrice_daily": "Trois fois par jour",
+      "every_n_hours": "Toutes les quelques heures",
+      "weekly": "Une fois par semaine",
+      "as_needed": "Seulement si besoin"
+    },
+    "hoursShort": "{{count}} h",
+    "everyHours": "Toutes les {{count}} h",
+    "weekday": {
+      "0": "Lundi",
+      "1": "Mardi",
+      "2": "Mercredi",
+      "3": "Jeudi",
+      "4": "Vendredi",
+      "5": "Samedi",
+      "6": "Dimanche"
+    },
+    "timing": {
+      "before_food": "Avant le repas",
+      "after_food": "Après le repas",
+      "with_food": "Pendant le repas",
+      "any": "À tout moment"
+    },
+    "errors": {
+      "nameRequired": "Saisissez le nom du médicament",
+      "strengthLong": "Le dosage est trop long",
+      "timeInvalid": "Saisissez les heures au format HH:MM, par exemple 08:00",
+      "timesSame": "Chaque heure doit être différente",
+      "durationInvalid": "Saisissez un nombre entier de jours entre 1 et 365",
+      "confirmRequired": "Confirmez que vous avez vérifié les informations"
+    },
+    "detail": {
+      "scheduleTitle": "Planning",
+      "history": "Prises récentes",
+      "noHistory": "Aucune prise au cours des 7 derniers jours",
+      "stop": "Arrêter ce médicament",
+      "delete": "Supprimer le médicament",
+      "deleteTitle": "Supprimer ce médicament ?",
+      "deleteMessage": "Ses rappels seront retirés.",
+      "deleteConfirm": "Supprimer",
+      "stoppedBadge": "Arrêté",
+      "ongoing": "En continu",
+      "durationLabel": "Jours : {{count}}",
+      "source": "Saisi par vous. Vérifiez-le avec l'ordonnance.",
+      "edit": "Modifier"
+    }
   }
 }

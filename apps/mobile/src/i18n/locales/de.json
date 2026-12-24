@@ -48,7 +48,9 @@
     "family": "Familienprofile",
     "familyHint": "Familienmitglieder hinzufügen und verwalten",
     "privacy": "Datenschutz und Einwilligungen",
-    "privacyHint": "Festlegen, was Shifora darf"
+    "privacyHint": "Festlegen, was Shifora darf",
+    "medicines": "Medikamente",
+    "medicinesHint": "Dosen und Erinnerungen"
   },
   "theme": {
     "system": "System",
@@ -336,5 +338,120 @@
     "notFound": "Dieses Dokument existiert nicht mehr.",
     "home": "Akten",
     "homeHint": "Rezepte, Befunde und Scans"
+  },
+  "medicines": {
+    "title": "Medikamente",
+    "subtitle": "Medikamente von {{name}}",
+    "add": "Medikament hinzufügen",
+    "todayTitle": "Heutige Dosen",
+    "allTitle": "Alle Medikamente",
+    "emptyTitle": "Noch keine Medikamente",
+    "emptyMessage": "Tragen Sie ein Medikament genau so ein, wie es auf dem Rezept steht. Shifora richtet Erinnerungen auf diesem Handy ein.",
+    "todayEmpty": "Heute sind keine Dosen fällig",
+    "loadErrorTitle": "Medikamente konnten nicht geladen werden",
+    "loadErrorMessage": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "offlineTitle": "Sie sind offline",
+    "offlineMessage": "Verbinden Sie sich einmal, um die Medikamente dieser Person zu laden. Danach funktionieren sie ohne Internet.",
+    "saved": "Medikament gespeichert",
+    "removed": "Medikament entfernt",
+    "stopped": "Medikament beendet",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "status": {
+      "due": "Fällig",
+      "taken": "Genommen",
+      "skipped": "Übersprungen",
+      "missed": "Verpasst"
+    },
+    "actions": {
+      "taken": "Genommen",
+      "skip": "Überspringen",
+      "snooze": "Später"
+    },
+    "snoozed": "Erinnerung in 10 Minuten",
+    "dueAt": "Fällig um {{time}}",
+    "notSynced": "Wartet auf Synchronisierung",
+    "reminders": {
+      "enableTitle": "Erinnerungen einschalten",
+      "enableBody": "Erlauben Sie Benachrichtigungen, damit Shifora Sie erinnern kann. Auf dem Sperrbildschirm steht nur, dass eine Erinnerung wartet.",
+      "enable": "Erinnerungen erlauben",
+      "denied": "Benachrichtigungen sind aus. Schalten Sie sie in den Handy-Einstellungen ein, um Erinnerungen zu erhalten.",
+      "unavailable": "Erinnerungen sind auf diesem Gerät nicht verfügbar."
+    },
+    "notification": {
+      "title": "Erinnerung von Shifora",
+      "body": "Öffnen Sie die App, um zu sehen, was fällig ist"
+    },
+    "form": {
+      "newTitle": "Medikament hinzufügen",
+      "editTitle": "Medikament bearbeiten",
+      "name": "Name des Medikaments",
+      "strength": "Stärke",
+      "frequency": "Wie oft",
+      "time": "Uhrzeit {{number}}",
+      "interval": "Wiederholen alle",
+      "weekday": "Wochentag",
+      "timing": "Zum Essen",
+      "duration": "Anzahl der Tage",
+      "confirm": "Ich habe die Angaben mit dem Rezept verglichen",
+      "save": "Medikament speichern",
+      "hint": "Übernehmen Sie jedes Feld genau vom Papier. Shifora schlägt nie ein Medikament oder eine Dosis vor.",
+      "asNeeded": "Für dieses Medikament werden keine Erinnerungen erstellt.",
+      "timesTitle": "Erinnerungszeiten"
+    },
+    "placeholders": {
+      "name": "Wie auf dem Rezept",
+      "strength": "Zum Beispiel: 500 mg",
+      "time": "HH:MM",
+      "duration": "Leer lassen, wenn fortlaufend",
+      "select": "Auswählen"
+    },
+    "frequency": {
+      "once_daily": "Einmal täglich",
+      "twice_daily": "Zweimal täglich",
+      "thrice_daily": "Dreimal täglich",
+      "every_n_hours": "Alle paar Stunden",
+      "weekly": "Einmal pro Woche",
+      "as_needed": "Nur bei Bedarf"
+    },
+    "hoursShort": "{{count}} Std.",
+    "everyHours": "Alle {{count}} Std.",
+    "weekday": {
+      "0": "Montag",
+      "1": "Dienstag",
+      "2": "Mittwoch",
+      "3": "Donnerstag",
+      "4": "Freitag",
+      "5": "Samstag",
+      "6": "Sonntag"
+    },
+    "timing": {
+      "before_food": "Vor dem Essen",
+      "after_food": "Nach dem Essen",
+      "with_food": "Zum Essen",
+      "any": "Jederzeit"
+    },
+    "errors": {
+      "nameRequired": "Namen des Medikaments eingeben",
+      "strengthLong": "Die Stärke ist zu lang",
+      "timeInvalid": "Zeiten als HH:MM eingeben, zum Beispiel 08:00",
+      "timesSame": "Jede Uhrzeit muss anders sein",
+      "durationInvalid": "Ganze Zahl von 1 bis 365 Tagen eingeben",
+      "confirmRequired": "Bestätigen Sie, dass Sie die Angaben geprüft haben"
+    },
+    "detail": {
+      "scheduleTitle": "Zeitplan",
+      "history": "Letzte Dosen",
+      "noHistory": "Keine Dosen in den letzten 7 Tagen",
+      "stop": "Dieses Medikament beenden",
+      "delete": "Medikament löschen",
+      "deleteTitle": "Dieses Medikament löschen?",
+      "deleteMessage": "Die Erinnerungen dafür werden entfernt.",
+      "deleteConfirm": "Löschen",
+      "stoppedBadge": "Beendet",
+      "ongoing": "Fortlaufend",
+      "durationLabel": "Tage: {{count}}",
+      "source": "Von Ihnen eingegeben. Vergleichen Sie es mit dem Rezept.",
+      "edit": "Bearbeiten"
+    }
   }
 }

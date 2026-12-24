@@ -1,5 +1,6 @@
 import { Redirect, Stack } from 'expo-router';
 
+import { ReminderSync } from '@/features/medicines/ReminderSync';
 import { useSession } from '@/stores/session';
 
 export default function PatientLayout() {
@@ -9,5 +10,10 @@ export default function PatientLayout() {
     return <Redirect href="/" />;
   }
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <>
+      <ReminderSync />
+      <Stack screenOptions={{ headerShown: false }} />
+    </>
+  );
 }
