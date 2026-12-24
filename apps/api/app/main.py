@@ -14,6 +14,7 @@ from app.routers import (
     doses,
     duplicates,
     extractions,
+    followups,
     health,
     me,
     prescriptions,
@@ -52,6 +53,7 @@ def create_app() -> FastAPI:
     application.include_router(prescriptions.router, prefix=API_PREFIX)
     application.include_router(doses.router, prefix=API_PREFIX)
     application.include_router(duplicates.router, prefix=API_PREFIX)
+    application.include_router(followups.router, prefix=API_PREFIX)
     application.include_router(vitals.router, prefix=API_PREFIX)
     application.include_router(analytics.router, prefix=API_PREFIX)
     application.include_router(timeline.router, prefix=API_PREFIX)

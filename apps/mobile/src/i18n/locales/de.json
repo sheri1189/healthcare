@@ -753,5 +753,32 @@
     "timing": "Zeitpunkt: {{timing}}.",
     "duration": "Für {{days}} Tage.",
     "closing": "Bitte prüfe das anhand deines Rezepts auf Papier."
+  },
+  "followups": {
+    "title": "Rückmeldung",
+    "cardSubtitle": "{{count}} Rückmeldung wartet",
+    "dayTitle": "Rückmeldung Tag {{day}}",
+    "waiting": "Offen",
+    "question": "Wie fühlst du dich im Vergleich zum Beginn?",
+    "answer": {
+      "better": "Besser",
+      "same": "Gleich",
+      "worse": "Schlechter"
+    },
+    "saved": "Antwort gespeichert",
+    "saveError": "Antwort konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "offlineSave": "Du bist offline. Verbinde dich mit dem Internet, um deine Antwort zu senden.",
+    "worseTitle": "Bitte wende dich an deine Ärztin oder deinen Arzt",
+    "worseBody": "Du hast angegeben, dass es dir schlechter geht. Bitte kontaktiere deine Ärztin, deinen Arzt oder die Praxis. Diese App kann dir nicht sagen, was du mit deinem Medikament tun sollst.",
+    "emergency": "Notrufnummern",
+    "emptyTitle": "Keine Rückmeldungen offen",
+    "emptyMessage": "Rückmeldungen erscheinen an Tag 3, 7 und 14 nach dem Hinzufügen von Medikamenten.",
+    "upcoming": "{{count}} weitere Rückmeldungen folgen später.",
+    "loadErrorTitle": "Rückmeldungen konnten nicht geladen werden",
+    "loadErrorMessage": "Prüfe deine Verbindung und versuche es erneut.",
+    "notification": {
+      "title": "Erinnerung von Shifora",
+      "body": "Eine Rückmeldung wartet"
+    }
   }
 }

@@ -13,6 +13,7 @@ from supabase import Client
 from app.core.supabase import get_admin_client
 from app.models.consent import Consent
 from app.models.document import Document
+from app.models.followup import Followup
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
 from app.models.user import User
@@ -177,6 +178,7 @@ async def erase_account(
         PrescriptionItem.prescription_id.in_(prescription_ids)
     )
     schedule_ids = select(DoseSchedule.id).where(DoseSchedule.item_id.in_(item_ids))
+    await session.execute(delete(Followup).where(Followup.profile_id.in_(profile_ids)))
     await session.execute(delete(DoseLog).where(DoseLog.schedule_id.in_(schedule_ids)))
     await session.execute(delete(DoseSchedule).where(DoseSchedule.item_id.in_(item_ids)))
     await session.execute(

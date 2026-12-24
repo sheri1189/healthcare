@@ -753,5 +753,32 @@
     "timing": "Momento: {{timing}}.",
     "duration": "Durante {{days}} días.",
     "closing": "Comprueba esto con tu receta en papel."
+  },
+  "followups": {
+    "title": "Control",
+    "cardSubtitle": "{{count}} control en espera",
+    "dayTitle": "Control del día {{day}}",
+    "waiting": "Pendiente",
+    "question": "¿Cómo te sientes comparado con el inicio?",
+    "answer": {
+      "better": "Mejor",
+      "same": "Igual",
+      "worse": "Peor"
+    },
+    "saved": "Respuesta guardada",
+    "saveError": "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
+    "offlineSave": "Estás sin conexión. Conéctate a internet para enviar tu respuesta.",
+    "worseTitle": "Por favor, contacta a tu médico",
+    "worseBody": "Indicaste que te sientes peor. Contacta a tu médico o clínica. Esta app no puede decirte qué hacer con tu medicamento.",
+    "emergency": "Números de emergencia",
+    "emptyTitle": "No hay controles pendientes",
+    "emptyMessage": "Los controles aparecen los días 3, 7 y 14 después de añadir medicamentos.",
+    "upcoming": "Llegarán {{count}} controles más adelante.",
+    "loadErrorTitle": "No se pudieron cargar los controles",
+    "loadErrorMessage": "Revisa tu conexión e inténtalo de nuevo.",
+    "notification": {
+      "title": "Recordatorio de Shifora",
+      "body": "Hay un control pendiente"
+    }
   }
 }

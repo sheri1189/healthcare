@@ -18,6 +18,7 @@ from app.schemas.medicine import ItemFields, ItemUpdate, PrescriptionCreate, Pre
 from app.services.audit import record_audit
 from app.services.dosing import end_date_for
 from app.services.extraction import latest_extraction
+from app.services.followups import schedule_followups
 from app.services.medicines import (
     build_item,
     build_schedule,
@@ -115,6 +116,7 @@ async def create_prescription(
         session.add(item)
         await session.flush()
         session.add(build_schedule(item.id, fields, today))
+    schedule_followups(session, prescription, today)
     record_audit(session, request, user.id, "prescription.create", "prescription", prescription.id)
     await session.commit()
     return (await load_prescriptions(session, [prescription.id]))[0]

@@ -753,5 +753,32 @@
     "timing": "Timing: {{timing}}.",
     "duration": "For {{days}} days.",
     "closing": "Please check this against your paper prescription."
+  },
+  "followups": {
+    "title": "Check-in",
+    "cardSubtitle": "{{count}} check-in waiting",
+    "dayTitle": "Day {{day}} check-in",
+    "waiting": "Waiting",
+    "question": "How do you feel compared with when you started?",
+    "answer": {
+      "better": "Better",
+      "same": "Same",
+      "worse": "Worse"
+    },
+    "saved": "Answer saved",
+    "saveError": "Could not save your answer. Please try again.",
+    "offlineSave": "You are offline. Connect to the internet to send your answer.",
+    "worseTitle": "Please contact your doctor",
+    "worseBody": "You said you feel worse. Please contact your doctor or clinic. This app cannot tell you what to do about your medicine.",
+    "emergency": "Emergency numbers",
+    "emptyTitle": "No check-ins waiting",
+    "emptyMessage": "Check-ins appear on day 3, 7 and 14 after you add medicines.",
+    "upcoming": "{{count}} more check-ins are coming later.",
+    "loadErrorTitle": "Could not load check-ins",
+    "loadErrorMessage": "Check your connection and try again.",
+    "notification": {
+      "title": "Reminder from Shifora",
+      "body": "A check-in is waiting"
+    }
   }
 }

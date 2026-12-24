@@ -2,6 +2,7 @@ import { Redirect, Tabs } from 'expo-router';
 import { FolderOpen, House, Menu, Pill, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
+import { FollowupSync } from '@/features/followups/FollowupSync';
 import { ReminderSync } from '@/features/medicines/ReminderSync';
 import { useSession } from '@/stores/session';
 import { ICON_STROKE, fontSizes, iconSizes, touchTarget } from '@/theme/tokens';
@@ -21,6 +22,7 @@ const HIDDEN = [
   'consents',
   'document',
   'family',
+  'followup',
   'medicine-form',
   'medicine',
   'profile-form',
@@ -43,6 +45,7 @@ export default function PatientLayout() {
   return (
     <>
       <ReminderSync />
+      <FollowupSync />
       <Tabs
         screenOptions={{
           headerShown: false,

@@ -4,6 +4,7 @@ import type { MedicineEntry } from './schema';
 
 export const REMINDER_PREFIX = 'dose:';
 export const SNOOZE_PREFIX = 'snooze:';
+export const FOLLOWUP_PREFIX = 'followup:';
 export const REMINDER_CHANNEL = 'doses';
 export const WINDOW_DAYS = 7;
 export const MAX_REMINDERS = 60;
@@ -151,6 +152,38 @@ export async function applyReminders(
   }
 }
 
+export async function applyFollowupReminders(
+  planned: PlannedReminder[],
+  text: ReminderText,
+): Promise<boolean> {
+  const module = await loadNotifications();
+  if (!module) {
+    return false;
+  }
+  try {
+    const existing = await module.getAllScheduledNotificationsAsync();
+    for (const request of existing) {
+      if (request.identifier.startsWith(FOLLOWUP_PREFIX)) {
+        await module.cancelScheduledNotificationAsync(request.identifier);
+      }
+    }
+    for (const item of planned) {
+      await module.scheduleNotificationAsync({
+        identifier: item.id,
+        content: { title: text.title, body: text.body, sound: true },
+        trigger: {
+          type: module.SchedulableTriggerInputTypes.DATE,
+          date: item.atMs,
+          channelId: REMINDER_CHANNEL,
+        },
+      });
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function scheduleSnooze(
   nowMs: number,
   text: ReminderText,
@@ -186,7 +219,8 @@ export async function cancelAllReminders(): Promise<void> {
     for (const request of existing) {
       if (
         request.identifier.startsWith(REMINDER_PREFIX) ||
-        request.identifier.startsWith(SNOOZE_PREFIX)
+        request.identifier.startsWith(SNOOZE_PREFIX) ||
+        request.identifier.startsWith(FOLLOWUP_PREFIX)
       ) {
         await module.cancelScheduledNotificationAsync(request.identifier);
       }

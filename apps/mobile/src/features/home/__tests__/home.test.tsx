@@ -7,6 +7,7 @@ const mockPush = jest.fn();
 const mockMedicines = jest.fn();
 const mockAnalytics = jest.fn();
 const mockRecent = jest.fn();
+const mockFollowups = jest.fn();
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn() }),
@@ -21,6 +22,7 @@ jest.mock('@/features/medicines/useTodayDoses', () => ({
   useTodayDoses: () => ({ doses: [], act: jest.fn(), nowMs: 0 }),
 }));
 jest.mock('@/features/vitals/api', () => ({ usePatientAnalytics: () => mockAnalytics() }));
+jest.mock('@/features/followups/api', () => ({ useFollowups: () => mockFollowups() }));
 jest.mock('@/features/timeline/api', () => ({ useRecentTimeline: () => mockRecent() }));
 
 const analytics = {
@@ -36,6 +38,7 @@ const analytics = {
 describe('HomeScreen', () => {
   beforeEach(() => {
     mockPush.mockClear();
+    mockFollowups.mockReturnValue({ data: [], isPending: false });
     mockMedicines.mockReturnValue({ data: [], isPending: false, refetch: jest.fn() });
     mockAnalytics.mockReturnValue({ data: analytics, isPending: false });
     mockRecent.mockReturnValue({ data: { items: [], total: 0, page: 1, limit: 5 }, isPending: false });
@@ -48,6 +51,29 @@ describe('HomeScreen', () => {
     expect(getAllByText('Emergency').length).toBeGreaterThan(0);
     expect(queryByText('Server connection')).toBeNull();
     expect(queryByText('Recent activity')).toBeNull();
+  });
+
+  it('shows a due check-in and opens it', async () => {
+    mockFollowups.mockReturnValue({
+      data: [
+        {
+          id: 'f1',
+          profile_id: 'p1',
+          prescription_id: 'r1',
+          day_number: 3,
+          due_on: '2026-02-10',
+          due: true,
+          answer: null,
+          answered_at: null,
+          medicine_names: ['Examplefen'],
+          contact_doctor: false,
+        },
+      ],
+      isPending: false,
+    });
+    const { getByText } = await renderWithTheme(<HomeScreen />);
+    fireEvent.press(getByText('Check-in'));
+    expect(mockPush).toHaveBeenCalledWith('/followup');
   });
 
   it('opens the emergency screen from quick actions', async () => {

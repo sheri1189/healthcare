@@ -753,5 +753,32 @@
     "timing": "Moment : {{timing}}.",
     "duration": "Pendant {{days}} jours.",
     "closing": "Veuillez vérifier avec votre ordonnance papier."
+  },
+  "followups": {
+    "title": "Point de suivi",
+    "cardSubtitle": "{{count}} point de suivi en attente",
+    "dayTitle": "Point de suivi du jour {{day}}",
+    "waiting": "En attente",
+    "question": "Comment vous sentez-vous par rapport au début ?",
+    "answer": {
+      "better": "Mieux",
+      "same": "Pareil",
+      "worse": "Moins bien"
+    },
+    "saved": "Réponse enregistrée",
+    "saveError": "Impossible d'enregistrer votre réponse. Veuillez réessayer.",
+    "offlineSave": "Vous êtes hors ligne. Connectez-vous à internet pour envoyer votre réponse.",
+    "worseTitle": "Veuillez contacter votre médecin",
+    "worseBody": "Vous avez indiqué vous sentir moins bien. Veuillez contacter votre médecin ou votre clinique. Cette application ne peut pas vous dire quoi faire concernant votre médicament.",
+    "emergency": "Numéros d'urgence",
+    "emptyTitle": "Aucun point de suivi en attente",
+    "emptyMessage": "Les points de suivi apparaissent aux jours 3, 7 et 14 après l'ajout de médicaments.",
+    "upcoming": "{{count}} autres points de suivi arrivent plus tard.",
+    "loadErrorTitle": "Impossible de charger les points de suivi",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "notification": {
+      "title": "Rappel de Shifora",
+      "body": "Un point de suivi vous attend"
+    }
   }
 }

@@ -753,5 +753,32 @@
     "timing": "Zamanlama: {{timing}}.",
     "duration": "{{days}} gün boyunca.",
     "closing": "Lütfen bunu kâğıt reçetenle karşılaştır."
+  },
+  "followups": {
+    "title": "Kontrol",
+    "cardSubtitle": "{{count}} kontrol bekliyor",
+    "dayTitle": "{{day}}. gün kontrolü",
+    "waiting": "Bekliyor",
+    "question": "Başladığın zamana göre nasıl hissediyorsun?",
+    "answer": {
+      "better": "Daha iyi",
+      "same": "Aynı",
+      "worse": "Daha kötü"
+    },
+    "saved": "Yanıt kaydedildi",
+    "saveError": "Yanıtın kaydedilemedi. Lütfen tekrar dene.",
+    "offlineSave": "Çevrimdışısın. Yanıtını göndermek için internete bağlan.",
+    "worseTitle": "Lütfen doktoruna başvur",
+    "worseBody": "Daha kötü hissettiğini söyledin. Lütfen doktoruna veya kliniğe başvur. Bu uygulama ilacınla ilgili ne yapman gerektiğini söyleyemez.",
+    "emergency": "Acil numaralar",
+    "emptyTitle": "Bekleyen kontrol yok",
+    "emptyMessage": "Kontroller, ilaç ekledikten sonra 3., 7. ve 14. günde görünür.",
+    "upcoming": "{{count}} kontrol daha sonra gelecek.",
+    "loadErrorTitle": "Kontroller yüklenemedi",
+    "loadErrorMessage": "Bağlantını kontrol et ve tekrar dene.",
+    "notification": {
+      "title": "Shifora hatırlatması",
+      "body": "Bir kontrol bekliyor"
+    }
   }
 }

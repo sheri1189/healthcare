@@ -16,6 +16,9 @@ import {
   useToast,
 } from '@/components/ui';
 import { APP_NAME } from '@/config/app';
+import { useFollowups } from '@/features/followups/api';
+import { FollowupCard } from '@/features/followups/FollowupCard';
+import { dueFollowups } from '@/features/followups/schema';
 import { AdherenceWidget } from '@/features/home/AdherenceWidget';
 import { NextDoseCard } from '@/features/home/NextDoseCard';
 import { QuickActions } from '@/features/home/QuickActions';
@@ -51,6 +54,8 @@ export default function HomeScreen() {
   const { doses, act, nowMs } = useTodayDoses(profile?.id, medicines.data);
   const analytics = usePatientAnalytics(profile?.id, 7);
   const recent = useRecentTimeline(profile?.id, 5);
+  const followups = useFollowups(profile?.id);
+  const dueCheckins = followups.data ? dueFollowups(followups.data) : [];
 
   const onSnooze = async () => {
     const scheduled = await snoozeReminder();
@@ -178,6 +183,16 @@ export default function HomeScreen() {
       {renderMedicines()}
 
       <Reveal index={4}>{renderAdherence()}</Reveal>
+
+      {dueCheckins.length > 0 ? (
+        <Reveal index={4}>
+          <FollowupCard
+            followup={dueCheckins[0]}
+            count={dueCheckins.length}
+            onPress={() => router.push('/followup')}
+          />
+        </Reveal>
+      ) : null}
 
       <Reveal index={5}>
         <View style={styles.section}>

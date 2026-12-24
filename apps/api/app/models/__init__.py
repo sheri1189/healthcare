@@ -3,6 +3,7 @@ from app.models.base import Base
 from app.models.consent import Consent
 from app.models.document import Document
 from app.models.extraction import Extraction
+from app.models.followup import Followup
 from app.models.job import Job
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
@@ -18,6 +19,7 @@ __all__ = [
     "DoseLog",
     "DoseSchedule",
     "Extraction",
+    "Followup",
     "Job",
     "MedicineRef",
     "Prescription",

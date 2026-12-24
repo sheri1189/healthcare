@@ -19,6 +19,7 @@ def test_tables_registered() -> None:
         "dose_logs",
         "vitals",
         "extractions",
+        "followups",
         "medicines",
     }
 
