@@ -43,3 +43,4 @@ class User(Base, TimestampMixin, SoftDeleteMixin):
         DateTime(timezone=True), nullable=True
     )
     status: Mapped[str] = mapped_column(String(16), server_default="active", nullable=False)
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -19,13 +19,13 @@ from app.schemas.medicine import (
     DoseSyncRequest,
     DoseSyncResponse,
 )
+from app.services.access import get_readable_profile
 from app.services.audit import record_audit
 from app.services.dose_list import aware, build_doses
 from app.services.dosing import (
     FUTURE_TOLERANCE,
     occurrences,
 )
-from app.services.profiles import get_owned_profile
 
 router = APIRouter(prefix="/doses", tags=["doses"])
 
@@ -114,7 +114,7 @@ async def list_doses(
 ) -> list[DoseResponse]:
     if to_date < from_date or (to_date - from_date).days > MAX_RANGE_DAYS:
         raise ApiError(422, "invalid_range", "Choose a range of at most 31 days")
-    await get_owned_profile(session, user.id, profile_id)
+    await get_readable_profile(session, user.id, profile_id)
     doses = await build_doses(session, profile_id, from_date, to_date, datetime.now(UTC))
     record_audit(session, request, user.id, "dose.list", "profile", profile_id)
     await session.commit()
@@ -128,7 +128,9 @@ async def create_log(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> DoseLogResult:
-    log, result = await _record(session, user.id, body, datetime.now(UTC))
+    now = datetime.now(UTC)
+    log, result = await _record(session, user.id, body, now)
+    user.last_synced_at = now
     record_audit(session, request, user.id, "dose.log", "dose_log", log.id)
     await session.commit()
     return DoseLogResult(client_id=body.client_id, result=result)
@@ -154,5 +156,6 @@ async def sync_logs(
             results.append(
                 DoseLogResult(client_id=entry.client_id, result="rejected", code=error.code)
             )
+    user.last_synced_at = now
     await session.commit()
     return DoseSyncResponse(results=results)

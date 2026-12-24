@@ -9,9 +9,9 @@ from app.core.errors import ApiError
 from app.core.permissions import get_current_user
 from app.models.user import User
 from app.schemas.analytics import PatientAnalytics
+from app.services.access import get_readable_profile
 from app.services.analytics import patient_analytics
 from app.services.audit import record_audit
-from app.services.profiles import get_owned_profile
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
@@ -26,7 +26,7 @@ async def patient(
 ) -> PatientAnalytics:
     if days not in (7, 30, 90):
         raise ApiError(422, "invalid_range", "Choose 7, 30 or 90 days")
-    await get_owned_profile(session, user.id, profile_id)
+    await get_readable_profile(session, user.id, profile_id)
     result = await patient_analytics(session, profile_id, days)
     record_audit(session, request, user.id, "analytics.patient", "profile", profile_id)
     await session.commit()

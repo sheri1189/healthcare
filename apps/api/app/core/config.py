@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     ai_daily_cap_per_user: int = 10
     ai_provider: Literal["gemini", "mock"] = "gemini"
     ai_max_attempts: int = 5
+    caregiver_alert_delay_minutes: int = 60
     workers_enabled: bool = True
 
     @field_validator("database_url")

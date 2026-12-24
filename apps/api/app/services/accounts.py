@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from supabase import Client
 
 from app.core.supabase import get_admin_client
+from app.models.access import CaregiverAlert, ProfileAccess
 from app.models.consent import Consent
 from app.models.document import Document
 from app.models.followup import Followup
@@ -178,6 +179,10 @@ async def erase_account(
         PrescriptionItem.prescription_id.in_(prescription_ids)
     )
     schedule_ids = select(DoseSchedule.id).where(DoseSchedule.item_id.in_(item_ids))
+    await session.execute(delete(CaregiverAlert).where(CaregiverAlert.profile_id.in_(profile_ids)))
+    await session.execute(delete(CaregiverAlert).where(CaregiverAlert.grantee_user_id == user.id))
+    await session.execute(delete(ProfileAccess).where(ProfileAccess.profile_id.in_(profile_ids)))
+    await session.execute(delete(ProfileAccess).where(ProfileAccess.grantee_user_id == user.id))
     await session.execute(delete(Followup).where(Followup.profile_id.in_(profile_ids)))
     await session.execute(delete(DoseLog).where(DoseLog.schedule_id.in_(schedule_ids)))
     await session.execute(delete(DoseSchedule).where(DoseSchedule.item_id.in_(item_ids)))

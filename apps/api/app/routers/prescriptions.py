@@ -15,6 +15,7 @@ from app.models.medicine import DoseSchedule, Prescription, PrescriptionItem
 from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.medicine import ItemFields, ItemUpdate, PrescriptionCreate, PrescriptionResponse
+from app.services.access import get_readable_profile
 from app.services.audit import record_audit
 from app.services.dosing import end_date_for
 from app.services.extraction import latest_extraction
@@ -51,7 +52,7 @@ async def list_prescriptions(
     page: Annotated[int, Query(ge=1)] = 1,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> Page[PrescriptionResponse]:
-    await get_owned_profile(session, user.id, profile_id)
+    await get_readable_profile(session, user.id, profile_id)
     condition = (Prescription.profile_id == profile_id, Prescription.deleted_at.is_(None))
     total = (
         await session.execute(select(func.count()).select_from(Prescription).where(*condition))

@@ -1,3 +1,4 @@
+from app.models.access import CaregiverAlert, ProfileAccess
 from app.models.audit import AuditLog
 from app.models.base import Base
 from app.models.consent import Consent
@@ -14,6 +15,7 @@ from app.models.vital import Vital
 __all__ = [
     "AuditLog",
     "Base",
+    "CaregiverAlert",
     "Consent",
     "Document",
     "DoseLog",
@@ -25,6 +27,7 @@ __all__ = [
     "Prescription",
     "PrescriptionItem",
     "Profile",
+    "ProfileAccess",
     "User",
     "Vital",
 ]
