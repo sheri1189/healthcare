@@ -84,7 +84,9 @@
     "timeline": "Health timeline",
     "timelineHint": "Everything you added, newest first",
     "yourData": "Your data",
-    "yourDataHint": "Export or delete everything"
+    "yourDataHint": "Export or delete everything",
+    "caregivers": "Caregivers and family alerts",
+    "caregiversHint": "Share medicines and get alerts"
   },
   "theme": {
     "system": "System",
@@ -780,5 +782,58 @@
       "title": "Reminder from Shifora",
       "body": "A check-in is waiting"
     }
+  },
+  "caregivers": {
+    "title": "Caregivers",
+    "alertsTitle": "Family alerts",
+    "cardSubtitle": "{{count}} dose may need attention",
+    "alert": {
+      "missed": "{{name}} has not recorded {{medicine}}, due at {{time}}.",
+      "not_synced": "{{name}}'s phone has not synced since before {{time}}. The status of {{medicine}} is not known."
+    },
+    "kind": {
+      "missed": "Not recorded",
+      "not_synced": "Not synced"
+    },
+    "resolved": "Resolved",
+    "mineTitle": "Who can see {{name}}",
+    "mineBody": "People you invite can see medicines and dose status. They cannot change anything. You can remove them at any time.",
+    "accepted": "Caregiver",
+    "pending": "Invitation",
+    "active": "Has access",
+    "waitingForCode": "Code not used yet",
+    "remove": "Remove access",
+    "removed": "Access removed",
+    "removeError": "Could not change access. Please try again.",
+    "invite": "Invite a caregiver",
+    "inviteTitle": "Invitation code",
+    "inviteBody": "Give this code to the person. It works once and expires in 48 hours.",
+    "inviteExpires": "Valid until {{date}}",
+    "inviteError": "Could not create a code. Please try again.",
+    "shareCode": "Share the code",
+    "shareMessage": "Your Shifora invitation code: {{code}}",
+    "consentTitle": "Share with a caregiver",
+    "consentBody": "The person you invite will see medicines and dose status for this profile. You can remove them at any time.",
+    "consentAllow": "Allow and continue",
+    "alertsConsentHint": "To let caregivers get missed-dose alerts, turn on Family alerts in Privacy and consents.",
+    "openConsents": "Open privacy settings",
+    "sharedTitle": "Shared with me",
+    "sharedEmpty": "No one has shared a profile with you yet.",
+    "codeLabel": "Invitation code",
+    "codePlaceholder": "For example ABCDE-23456",
+    "join": "Use code",
+    "joined": "You can now see this profile",
+    "codeInvalid": "This code is not valid or has expired.",
+    "acceptError": "Could not use the code. Please try again.",
+    "accessEmptyTitle": "No one has access",
+    "accessEmptyMessage": "Invite a family member to see this profile's medicines.",
+    "loadErrorTitle": "Could not load this",
+    "loadErrorMessage": "Check your connection and try again.",
+    "scopeNote": "Caregivers see medicines, doses and adherence only. Documents, vitals and emergency details stay private. Alerts appear in the app while it is open: there are no push notifications yet.",
+    "readOnly": "You can look but not change anything.",
+    "noMedicinesTitle": "No medicines yet",
+    "noMedicinesMessage": "Nothing has been added to this profile.",
+    "leave": "Stop seeing this profile",
+    "left": "You no longer see this profile"
   }
 }

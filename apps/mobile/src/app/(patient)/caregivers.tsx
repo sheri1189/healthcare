@@ -1,0 +1,354 @@
+import { BellRing, KeyRound, Share2, Trash2, UserPlus, Users } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Share, StyleSheet, View } from 'react-native';
+
+import {
+  Badge,
+  BottomSheet,
+  Button,
+  Card,
+  ConsentDialog,
+  EmptyState,
+  ErrorState,
+  Input,
+  ListRow,
+  Reveal,
+  Screen,
+  ScreenHeader,
+  SectionHeader,
+  SkeletonCard,
+  Text,
+  useToast,
+} from '@/components/ui';
+import {
+  useAcceptInvite,
+  useAccessList,
+  useCaregiverAlerts,
+  useCreateInvite,
+  useMarkAlertsSeen,
+  useRevokeAccess,
+  useSharedProfiles,
+} from '@/features/caregivers/api';
+import { formatCode, type Invite } from '@/features/caregivers/schema';
+import { useConsents, useGrantConsent } from '@/features/consents/api';
+import { karachiTimeOf } from '@/features/medicines/dosePlan';
+import { useActiveProfile } from '@/features/profiles/activeProfile';
+import { ProfileSwitcher } from '@/features/profiles/ProfileSwitcher';
+import { useFormat } from '@/i18n/format';
+import { ApiError } from '@/lib/api';
+import { useNetwork } from '@/lib/useNetwork';
+import { spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
+
+export default function CaregiversScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const toast = useToast();
+  const format = useFormat();
+  const { colors } = useTheme();
+  const { isOffline } = useNetwork();
+  const { profile } = useActiveProfile();
+  const alerts = useCaregiverAlerts();
+  const shared = useSharedProfiles();
+  const access = useAccessList(profile?.id);
+  const consents = useConsents();
+  const grant = useGrantConsent();
+  const createInvite = useCreateInvite(profile?.id ?? '');
+  const revoke = useRevokeAccess(profile?.id ?? '');
+  const accept = useAcceptInvite();
+  const markSeen = useMarkAlertsSeen();
+  const [code, setCode] = useState('');
+  const [invite, setInvite] = useState<Invite | null>(null);
+  const [askConsent, setAskConsent] = useState(false);
+
+  const hasShareConsent = Boolean(
+    consents.data?.some((item) => item.type === 'share_record' && item.profile_id === null),
+  );
+  const hasAlertConsent = Boolean(
+    consents.data?.some((item) => item.type === 'caregiver_alerts' && item.profile_id === null),
+  );
+  const hasUnseen = alerts.data?.some((alert) => !alert.seen) ?? false;
+  const markSeenMutate = markSeen.mutate;
+
+  useEffect(() => {
+    if (hasUnseen) {
+      markSeenMutate();
+    }
+  }, [hasUnseen, markSeenMutate]);
+
+  const makeInvite = async () => {
+    try {
+      setInvite(await createInvite.mutateAsync(null));
+    } catch {
+      toast.show(t('caregivers.inviteError'), 'danger');
+    }
+  };
+
+  const onInvite = async () => {
+    if (!hasShareConsent) {
+      setAskConsent(true);
+      return;
+    }
+    await makeInvite();
+  };
+
+  const onConsent = async () => {
+    setAskConsent(false);
+    try {
+      await grant.mutateAsync('share_record');
+    } catch {
+      toast.show(t('consents.updateError'), 'danger');
+      return;
+    }
+    await makeInvite();
+  };
+
+  const onAccept = async () => {
+    try {
+      await accept.mutateAsync(code);
+      setCode('');
+      toast.show(t('caregivers.joined'), 'success');
+    } catch (caught) {
+      const invalid = caught instanceof ApiError && caught.code === 'invite_invalid';
+      toast.show(t(invalid ? 'caregivers.codeInvalid' : 'caregivers.acceptError'), 'danger');
+    }
+  };
+
+  const onRevoke = async (id: string) => {
+    try {
+      await revoke.mutateAsync(id);
+      toast.show(t('caregivers.removed'), 'success');
+    } catch {
+      toast.show(t('caregivers.removeError'), 'danger');
+    }
+  };
+
+  const onShare = async () => {
+    if (!invite) {
+      return;
+    }
+    await Share.share({ message: t('caregivers.shareMessage', { code: formatCode(invite.code) }) });
+  };
+
+  const renderAlerts = () => {
+    if (!alerts.data || alerts.data.length === 0) {
+      return null;
+    }
+    return (
+      <Reveal index={0}>
+        <View style={styles.section}>
+          <SectionHeader title={t('caregivers.alertsTitle')} />
+          {alerts.data.map((alert) => {
+            const time = karachiTimeOf(new Date(alert.due_at).getTime());
+            const message = t(`caregivers.alert.${alert.kind}`, {
+              name: alert.profile_name,
+              medicine: alert.medicine_name,
+              time,
+            });
+            return (
+              <Card key={alert.id}>
+                <View style={styles.row}>
+                  <BellRing size={20} color={colors.warning} />
+                  <Text weight="semibold" style={styles.flex}>
+                    {alert.profile_name}
+                  </Text>
+                  <Badge
+                    tone={alert.resolved ? 'success' : alert.kind === 'missed' ? 'danger' : 'warning'}
+                    label={t(alert.resolved ? 'caregivers.resolved' : `caregivers.kind.${alert.kind}`)}
+                  />
+                </View>
+                <Text>{message}</Text>
+                <Text variant="caption" tone="secondary">
+                  {format.date(new Date(alert.due_at))}
+                </Text>
+              </Card>
+            );
+          })}
+        </View>
+      </Reveal>
+    );
+  };
+
+  const renderShared = () => {
+    if (shared.data) {
+      return shared.data.length === 0 ? (
+        <Text tone="secondary">{t('caregivers.sharedEmpty')}</Text>
+      ) : (
+        <Card padded={false}>
+          {shared.data.map((item) => (
+            <ListRow
+              key={item.access_id}
+              icon={Users}
+              title={item.name}
+              subtitle={t(`profiles.relation.${item.relation}`)}
+              onPress={() =>
+                router.push({
+                  pathname: '/shared',
+                  params: { profileId: item.profile_id, accessId: item.access_id, name: item.name },
+                })
+              }
+            />
+          ))}
+        </Card>
+      );
+    }
+    if (shared.isPending) {
+      return <SkeletonCard />;
+    }
+    return (
+      <ErrorState
+        offline={isOffline}
+        title={t('caregivers.loadErrorTitle')}
+        message={t('caregivers.loadErrorMessage')}
+        onRetry={() => void shared.refetch()}
+      />
+    );
+  };
+
+  const renderAccess = () => {
+    if (access.data) {
+      return access.data.length === 0 ? (
+        <Card>
+          <EmptyState title={t('caregivers.accessEmptyTitle')} message={t('caregivers.accessEmptyMessage')} />
+        </Card>
+      ) : (
+        access.data.map((item) => (
+          <Card key={item.id}>
+            <View style={styles.row}>
+              <Text weight="semibold" style={styles.flex}>
+                {t(item.accepted ? 'caregivers.accepted' : 'caregivers.pending')}
+              </Text>
+              <Badge tone={item.accepted ? 'success' : 'warning'} label={t(item.accepted ? 'caregivers.active' : 'caregivers.waitingForCode')} />
+            </View>
+            <Text variant="small" tone="secondary">
+              {format.date(new Date(item.created_at))}
+            </Text>
+            <Button
+              label={t('caregivers.remove')}
+              icon={Trash2}
+              variant="outline"
+              disabled={isOffline}
+              onPress={() => void onRevoke(item.id)}
+            />
+          </Card>
+        ))
+      );
+    }
+    if (access.isPending || !profile) {
+      return <SkeletonCard />;
+    }
+    return (
+      <ErrorState
+        offline={isOffline}
+        title={t('caregivers.loadErrorTitle')}
+        message={t('caregivers.loadErrorMessage')}
+        onRetry={() => void access.refetch()}
+      />
+    );
+  };
+
+  return (
+    <Screen
+      languageButton={false}
+      header={
+        <ScreenHeader title={t('caregivers.title')} backLabel={t('common.back')} onBack={() => router.back()} />
+      }
+    >
+      <ProfileSwitcher />
+      {renderAlerts()}
+      <Reveal index={1}>
+        <View style={styles.section}>
+          <SectionHeader title={t('caregivers.mineTitle', { name: profile?.name ?? '' })} />
+          <Text tone="secondary">{t('caregivers.mineBody')}</Text>
+          {renderAccess()}
+          <Button
+            label={t('caregivers.invite')}
+            icon={UserPlus}
+            size="lg"
+            loading={createInvite.isPending}
+            disabled={!profile || isOffline}
+            onPress={() => void onInvite()}
+          />
+          {!hasAlertConsent ? (
+            <Card>
+              <Text variant="small" tone="secondary">
+                {t('caregivers.alertsConsentHint')}
+              </Text>
+              <Button
+                label={t('caregivers.openConsents')}
+                variant="outline"
+                onPress={() => router.push('/consents')}
+              />
+            </Card>
+          ) : null}
+        </View>
+      </Reveal>
+      <Reveal index={2}>
+        <View style={styles.section}>
+          <SectionHeader title={t('caregivers.sharedTitle')} />
+          {renderShared()}
+          <Card>
+            <Input
+              label={t('caregivers.codeLabel')}
+              placeholder={t('caregivers.codePlaceholder')}
+              leadingIcon={KeyRound}
+              value={code}
+              autoCapitalize="characters"
+              autoCorrect={false}
+              maxLength={16}
+              onChangeText={setCode}
+            />
+            <Button
+              label={t('caregivers.join')}
+              icon={Users}
+              loading={accept.isPending}
+              disabled={code.trim().length < 6 || isOffline}
+              onPress={() => void onAccept()}
+            />
+          </Card>
+        </View>
+      </Reveal>
+      <Text variant="caption" tone="secondary">
+        {t('caregivers.scopeNote')}
+      </Text>
+      <BottomSheet
+        visible={invite !== null}
+        title={t('caregivers.inviteTitle')}
+        closeLabel={t('common.close')}
+        onClose={() => setInvite(null)}
+      >
+        <Text tone="secondary">{t('caregivers.inviteBody')}</Text>
+        <Text
+          accessibilityRole="header"
+          selectable
+          variant="display"
+          style={[styles.code, { color: colors.primary }]}
+        >
+          {invite ? formatCode(invite.code) : ''}
+        </Text>
+        <Text variant="small" tone="secondary">
+          {invite ? t('caregivers.inviteExpires', { date: format.date(new Date(invite.invite_expires_at)) }) : ''}
+        </Text>
+        <Button label={t('caregivers.shareCode')} icon={Share2} onPress={() => void onShare()} />
+      </BottomSheet>
+      <ConsentDialog
+        visible={askConsent}
+        title={t('caregivers.consentTitle')}
+        body={t('caregivers.consentBody')}
+        acceptLabel={t('caregivers.consentAllow')}
+        declineLabel={t('common.cancel')}
+        onAccept={() => void onConsent()}
+        onDecline={() => setAskConsent(false)}
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  section: { gap: spacing.md },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  code: { textAlign: 'center', letterSpacing: 4 },
+});

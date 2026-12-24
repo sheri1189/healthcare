@@ -16,6 +16,9 @@ import {
   useToast,
 } from '@/components/ui';
 import { APP_NAME } from '@/config/app';
+import { useCaregiverAlerts } from '@/features/caregivers/api';
+import { CaregiverAlertCard } from '@/features/caregivers/CaregiverAlertCard';
+import { unseenAlerts } from '@/features/caregivers/schema';
 import { useFollowups } from '@/features/followups/api';
 import { FollowupCard } from '@/features/followups/FollowupCard';
 import { dueFollowups } from '@/features/followups/schema';
@@ -55,6 +58,8 @@ export default function HomeScreen() {
   const analytics = usePatientAnalytics(profile?.id, 7);
   const recent = useRecentTimeline(profile?.id, 5);
   const followups = useFollowups(profile?.id);
+  const caregiverAlerts = useCaregiverAlerts();
+  const unseen = caregiverAlerts.data ? unseenAlerts(caregiverAlerts.data) : [];
   const dueCheckins = followups.data ? dueFollowups(followups.data) : [];
 
   const onSnooze = async () => {
@@ -183,6 +188,12 @@ export default function HomeScreen() {
       {renderMedicines()}
 
       <Reveal index={4}>{renderAdherence()}</Reveal>
+
+      {unseen.length > 0 ? (
+        <Reveal index={3}>
+          <CaregiverAlertCard count={unseen.length} onPress={() => router.push('/caregivers')} />
+        </Reveal>
+      ) : null}
 
       {dueCheckins.length > 0 ? (
         <Reveal index={4}>

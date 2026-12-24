@@ -18,7 +18,7 @@ import {
   type Prescription,
 } from './schema';
 import { getLocalStore } from './store';
-import { flushDoseQueue } from './sync';
+import { flushDoseQueue, sendToServer } from './sync';
 import { z } from 'zod';
 
 export const newClientId = (): string =>
@@ -58,7 +58,10 @@ export async function replanReminders(
 
 export async function trySync(store: LocalStore = getLocalStore()): Promise<boolean> {
   try {
-    await flushDoseQueue(store);
+    const summary = await flushDoseQueue(store);
+    if (summary.sent === 0) {
+      await sendToServer([]);
+    }
     return true;
   } catch {
     return false;

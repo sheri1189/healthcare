@@ -45,7 +45,7 @@ Phase 1 is code complete but NOT confirmed on a phone, so it is not marked verif
 | P2-C Scan, review and confirm | AI consent, sample picker, capture, extract, review beside image, confirm each medicine | DONE | NOT TESTED ON PHONE |
 | P2-D Read aloud | expo-speech templates in six languages, large-text fallback | DONE | NOT TESTED ON PHONE |
 | P2-E Follow-ups | Migration 0009, day 3, 7, 14 check-ins, local notification | DONE | NOT TESTED ON PHONE |
-| P2-F Caregivers | Migration 0010, profile access, in-app missed-dose and not-synced alerts | TODO | NOT TESTED ON PHONE |
+| P2-F Caregivers | Migration 0010, profile access, in-app missed-dose and not-synced alerts | DONE | NOT TESTED ON PHONE |
 | P2-G Wrap-up | Full checks, Maestro flow, open risks | TODO | NOT TESTED ON PHONE |
 
 Manual actions for Phase 2: review the current Gemini terms and get legal advice before any real use; set `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_PROVIDER` in `apps/api/.env`; `GEMINI_TIER=free` accepts only bundled samples.

@@ -84,7 +84,9 @@
     "timeline": "Historial de salud",
     "timelineHint": "Todo lo que añadiste, lo más reciente primero",
     "yourData": "Tus datos",
-    "yourDataHint": "Exportar o eliminar todo"
+    "yourDataHint": "Exportar o eliminar todo",
+    "caregivers": "Cuidadores y alertas familiares",
+    "caregiversHint": "Comparte medicamentos y recibe alertas"
   },
   "theme": {
     "system": "Sistema",
@@ -780,5 +782,58 @@
       "title": "Recordatorio de Shifora",
       "body": "Hay un control pendiente"
     }
+  },
+  "caregivers": {
+    "title": "Cuidadores",
+    "alertsTitle": "Alertas familiares",
+    "cardSubtitle": "{{count}} dosis puede necesitar atención",
+    "alert": {
+      "missed": "{{name}} no ha registrado {{medicine}}, previsto a las {{time}}.",
+      "not_synced": "El teléfono de {{name}} no se sincroniza desde antes de las {{time}}. Se desconoce el estado de {{medicine}}."
+    },
+    "kind": {
+      "missed": "No registrado",
+      "not_synced": "Sin sincronizar"
+    },
+    "resolved": "Resuelto",
+    "mineTitle": "Quién puede ver a {{name}}",
+    "mineBody": "Las personas que invites pueden ver los medicamentos y el estado de las dosis. No pueden cambiar nada. Puedes quitarlas en cualquier momento.",
+    "accepted": "Cuidador",
+    "pending": "Invitación",
+    "active": "Tiene acceso",
+    "waitingForCode": "Código aún sin usar",
+    "remove": "Quitar acceso",
+    "removed": "Acceso quitado",
+    "removeError": "No se pudo cambiar el acceso. Inténtalo de nuevo.",
+    "invite": "Invitar a un cuidador",
+    "inviteTitle": "Código de invitación",
+    "inviteBody": "Da este código a la persona. Funciona una vez y caduca en 48 horas.",
+    "inviteExpires": "Válido hasta el {{date}}",
+    "inviteError": "No se pudo crear el código. Inténtalo de nuevo.",
+    "shareCode": "Compartir el código",
+    "shareMessage": "Tu código de invitación de Shifora: {{code}}",
+    "consentTitle": "Compartir con un cuidador",
+    "consentBody": "La persona invitada verá los medicamentos y el estado de las dosis de este perfil. Puedes quitarla en cualquier momento.",
+    "consentAllow": "Permitir y continuar",
+    "alertsConsentHint": "Para que los cuidadores reciban alertas de dosis omitidas, activa las alertas familiares en Privacidad y consentimientos.",
+    "openConsents": "Abrir privacidad",
+    "sharedTitle": "Compartido conmigo",
+    "sharedEmpty": "Nadie ha compartido un perfil contigo todavía.",
+    "codeLabel": "Código de invitación",
+    "codePlaceholder": "Por ejemplo ABCDE-23456",
+    "join": "Usar código",
+    "joined": "Ya puedes ver este perfil",
+    "codeInvalid": "Este código no es válido o ha caducado.",
+    "acceptError": "No se pudo usar el código. Inténtalo de nuevo.",
+    "accessEmptyTitle": "Nadie tiene acceso",
+    "accessEmptyMessage": "Invita a un familiar para ver los medicamentos de este perfil.",
+    "loadErrorTitle": "No se pudo cargar",
+    "loadErrorMessage": "Revisa tu conexión e inténtalo de nuevo.",
+    "scopeNote": "Los cuidadores solo ven medicamentos, dosis y adherencia. Documentos, mediciones y datos de emergencia siguen privados. Las alertas aparecen en la app mientras está abierta: aún no hay notificaciones push.",
+    "readOnly": "Puedes ver pero no cambiar nada.",
+    "noMedicinesTitle": "Aún no hay medicamentos",
+    "noMedicinesMessage": "No se ha añadido nada a este perfil.",
+    "leave": "Dejar de ver este perfil",
+    "left": "Ya no ves este perfil"
   }
 }

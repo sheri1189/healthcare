@@ -84,7 +84,9 @@
     "timeline": "Sağlık geçmişi",
     "timelineHint": "Eklediğiniz her şey, en yeni en üstte",
     "yourData": "Verileriniz",
-    "yourDataHint": "Her şeyi dışa aktarın veya silin"
+    "yourDataHint": "Her şeyi dışa aktarın veya silin",
+    "caregivers": "Bakım verenler ve aile uyarıları",
+    "caregiversHint": "İlaçları paylaş ve uyarı al"
   },
   "theme": {
     "system": "Sistem",
@@ -780,5 +782,58 @@
       "title": "Shifora hatırlatması",
       "body": "Bir kontrol bekliyor"
     }
+  },
+  "caregivers": {
+    "title": "Bakım verenler",
+    "alertsTitle": "Aile uyarıları",
+    "cardSubtitle": "{{count}} dozun ilgiye ihtiyacı olabilir",
+    "alert": {
+      "missed": "{{name}}, {{time}} saatindeki {{medicine}} dozunu kaydetmedi.",
+      "not_synced": "{{name}} kişisinin telefonu {{time}} öncesinden beri eşitlenmedi. {{medicine}} durumu bilinmiyor."
+    },
+    "kind": {
+      "missed": "Kaydedilmedi",
+      "not_synced": "Eşitlenmedi"
+    },
+    "resolved": "Çözüldü",
+    "mineTitle": "{{name}} kişisini kimler görebilir",
+    "mineBody": "Davet ettiğin kişiler ilaçları ve doz durumunu görebilir. Hiçbir şeyi değiştiremezler. Onları istediğin zaman kaldırabilirsin.",
+    "accepted": "Bakım veren",
+    "pending": "Davet",
+    "active": "Erişimi var",
+    "waitingForCode": "Kod henüz kullanılmadı",
+    "remove": "Erişimi kaldır",
+    "removed": "Erişim kaldırıldı",
+    "removeError": "Erişim değiştirilemedi. Lütfen tekrar dene.",
+    "invite": "Bakım veren davet et",
+    "inviteTitle": "Davet kodu",
+    "inviteBody": "Bu kodu kişiye ver. Bir kez çalışır ve 48 saat içinde sona erer.",
+    "inviteExpires": "{{date}} tarihine kadar geçerli",
+    "inviteError": "Kod oluşturulamadı. Lütfen tekrar dene.",
+    "shareCode": "Kodu paylaş",
+    "shareMessage": "Shifora davet kodun: {{code}}",
+    "consentTitle": "Bakım verenle paylaş",
+    "consentBody": "Davet ettiğin kişi bu profilin ilaçlarını ve doz durumunu görecek. Onu istediğin zaman kaldırabilirsin.",
+    "consentAllow": "İzin ver ve devam et",
+    "alertsConsentHint": "Bakım verenlerin kaçan doz uyarılarını alması için Gizlilik ve izinler bölümünde aile uyarılarını aç.",
+    "openConsents": "Gizlilik ayarlarını aç",
+    "sharedTitle": "Benimle paylaşılan",
+    "sharedEmpty": "Henüz kimse seninle bir profil paylaşmadı.",
+    "codeLabel": "Davet kodu",
+    "codePlaceholder": "Örneğin ABCDE-23456",
+    "join": "Kodu kullan",
+    "joined": "Artık bu profili görebilirsin",
+    "codeInvalid": "Bu kod geçersiz veya süresi dolmuş.",
+    "acceptError": "Kod kullanılamadı. Lütfen tekrar dene.",
+    "accessEmptyTitle": "Kimsenin erişimi yok",
+    "accessEmptyMessage": "Bu profilin ilaçlarını görmesi için bir aile üyesini davet et.",
+    "loadErrorTitle": "Yüklenemedi",
+    "loadErrorMessage": "Bağlantını kontrol et ve tekrar dene.",
+    "scopeNote": "Bakım verenler yalnızca ilaçları, dozları ve uyumu görür. Belgeler, ölçümler ve acil durum bilgileri gizli kalır. Uyarılar uygulama açıkken görünür: henüz anlık bildirim yok.",
+    "readOnly": "Görebilirsin ama hiçbir şeyi değiştiremezsin.",
+    "noMedicinesTitle": "Henüz ilaç yok",
+    "noMedicinesMessage": "Bu profile henüz bir şey eklenmedi.",
+    "leave": "Bu profili görmeyi bırak",
+    "left": "Artık bu profili görmüyorsun"
   }
 }

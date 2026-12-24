@@ -8,6 +8,7 @@ const mockMedicines = jest.fn();
 const mockAnalytics = jest.fn();
 const mockRecent = jest.fn();
 const mockFollowups = jest.fn();
+const mockAlerts = jest.fn();
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn() }),
@@ -22,6 +23,7 @@ jest.mock('@/features/medicines/useTodayDoses', () => ({
   useTodayDoses: () => ({ doses: [], act: jest.fn(), nowMs: 0 }),
 }));
 jest.mock('@/features/vitals/api', () => ({ usePatientAnalytics: () => mockAnalytics() }));
+jest.mock('@/features/caregivers/api', () => ({ useCaregiverAlerts: () => mockAlerts() }));
 jest.mock('@/features/followups/api', () => ({ useFollowups: () => mockFollowups() }));
 jest.mock('@/features/timeline/api', () => ({ useRecentTimeline: () => mockRecent() }));
 
@@ -39,6 +41,7 @@ describe('HomeScreen', () => {
   beforeEach(() => {
     mockPush.mockClear();
     mockFollowups.mockReturnValue({ data: [], isPending: false });
+    mockAlerts.mockReturnValue({ data: [], isPending: false });
     mockMedicines.mockReturnValue({ data: [], isPending: false, refetch: jest.fn() });
     mockAnalytics.mockReturnValue({ data: analytics, isPending: false });
     mockRecent.mockReturnValue({ data: { items: [], total: 0, page: 1, limit: 5 }, isPending: false });
@@ -74,6 +77,28 @@ describe('HomeScreen', () => {
     const { getByText } = await renderWithTheme(<HomeScreen />);
     fireEvent.press(getByText('Check-in'));
     expect(mockPush).toHaveBeenCalledWith('/followup');
+  });
+
+  it('shows unseen family alerts and opens them', async () => {
+    mockAlerts.mockReturnValue({
+      data: [
+        {
+          id: 'a1',
+          profile_id: 'p2',
+          profile_name: 'Parent',
+          medicine_name: 'Examplefen',
+          due_at: '2026-02-10T04:00:00Z',
+          kind: 'missed',
+          resolved: false,
+          seen: false,
+          created_at: '2026-02-10T05:00:00Z',
+        },
+      ],
+      isPending: false,
+    });
+    const { getByText } = await renderWithTheme(<HomeScreen />);
+    fireEvent.press(getByText('Family alerts'));
+    expect(mockPush).toHaveBeenCalledWith('/caregivers');
   });
 
   it('opens the emergency screen from quick actions', async () => {

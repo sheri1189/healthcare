@@ -1,4 +1,5 @@
 import {
+  BellRing,
   Languages,
   LogOut,
   Monitor,
@@ -108,6 +109,12 @@ export default function SettingsScreen() {
             title={t('settings.family')}
             subtitle={t('settings.familyHint')}
             onPress={() => router.push('/family')}
+          />
+          <ListRow
+            icon={BellRing}
+            title={t('settings.caregivers')}
+            subtitle={t('settings.caregiversHint')}
+            onPress={() => router.push('/caregivers')}
           />
           <ListRow
             icon={Database}

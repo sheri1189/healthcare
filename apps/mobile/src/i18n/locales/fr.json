@@ -84,7 +84,9 @@
     "timeline": "Historique de santé",
     "timelineHint": "Tout ce que vous avez ajouté, du plus récent au plus ancien",
     "yourData": "Vos données",
-    "yourDataHint": "Tout exporter ou supprimer"
+    "yourDataHint": "Tout exporter ou supprimer",
+    "caregivers": "Aidants et alertes familiales",
+    "caregiversHint": "Partager les médicaments et recevoir des alertes"
   },
   "theme": {
     "system": "Système",
@@ -780,5 +782,58 @@
       "title": "Rappel de Shifora",
       "body": "Un point de suivi vous attend"
     }
+  },
+  "caregivers": {
+    "title": "Aidants",
+    "alertsTitle": "Alertes familiales",
+    "cardSubtitle": "{{count}} prise nécessite peut-être votre attention",
+    "alert": {
+      "missed": "{{name}} n'a pas enregistré {{medicine}}, prévu à {{time}}.",
+      "not_synced": "Le téléphone de {{name}} n'a pas synchronisé depuis avant {{time}}. L'état de {{medicine}} est inconnu."
+    },
+    "kind": {
+      "missed": "Non enregistré",
+      "not_synced": "Non synchronisé"
+    },
+    "resolved": "Résolu",
+    "mineTitle": "Qui peut voir {{name}}",
+    "mineBody": "Les personnes invitées voient les médicaments et l'état des prises. Elles ne peuvent rien modifier. Vous pouvez les retirer à tout moment.",
+    "accepted": "Aidant",
+    "pending": "Invitation",
+    "active": "A accès",
+    "waitingForCode": "Code pas encore utilisé",
+    "remove": "Retirer l'accès",
+    "removed": "Accès retiré",
+    "removeError": "Impossible de modifier l'accès. Veuillez réessayer.",
+    "invite": "Inviter un aidant",
+    "inviteTitle": "Code d'invitation",
+    "inviteBody": "Donnez ce code à la personne. Il fonctionne une seule fois et expire dans 48 heures.",
+    "inviteExpires": "Valable jusqu'au {{date}}",
+    "inviteError": "Impossible de créer un code. Veuillez réessayer.",
+    "shareCode": "Partager le code",
+    "shareMessage": "Votre code d'invitation Shifora : {{code}}",
+    "consentTitle": "Partager avec un aidant",
+    "consentBody": "La personne invitée verra les médicaments et l'état des prises de ce profil. Vous pouvez la retirer à tout moment.",
+    "consentAllow": "Autoriser et continuer",
+    "alertsConsentHint": "Pour que les aidants reçoivent des alertes de prises manquées, activez les alertes familiales dans Confidentialité et consentements.",
+    "openConsents": "Ouvrir la confidentialité",
+    "sharedTitle": "Partagé avec moi",
+    "sharedEmpty": "Personne n'a encore partagé de profil avec vous.",
+    "codeLabel": "Code d'invitation",
+    "codePlaceholder": "Par exemple ABCDE-23456",
+    "join": "Utiliser le code",
+    "joined": "Vous pouvez maintenant voir ce profil",
+    "codeInvalid": "Ce code n'est pas valide ou a expiré.",
+    "acceptError": "Impossible d'utiliser le code. Veuillez réessayer.",
+    "accessEmptyTitle": "Personne n'a accès",
+    "accessEmptyMessage": "Invitez un proche à voir les médicaments de ce profil.",
+    "loadErrorTitle": "Impossible de charger",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "scopeNote": "Les aidants voient seulement les médicaments, les prises et l'observance. Documents, mesures et détails d'urgence restent privés. Les alertes apparaissent dans l'application ouverte : pas encore de notifications push.",
+    "readOnly": "Vous pouvez consulter mais rien modifier.",
+    "noMedicinesTitle": "Aucun médicament pour l'instant",
+    "noMedicinesMessage": "Rien n'a été ajouté à ce profil.",
+    "leave": "Ne plus voir ce profil",
+    "left": "Vous ne voyez plus ce profil"
   }
 }

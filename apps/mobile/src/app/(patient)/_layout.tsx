@@ -19,6 +19,7 @@ const TABS: TabDefinition[] = [
 
 const HIDDEN = [
   'account',
+  'caregivers',
   'consents',
   'document',
   'family',
@@ -28,6 +29,7 @@ const HIDDEN = [
   'profile-form',
   'review',
   'scan',
+  'shared',
   'timeline',
   'trends',
   'vitals',

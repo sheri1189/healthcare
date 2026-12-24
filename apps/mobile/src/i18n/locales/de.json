@@ -84,7 +84,9 @@
     "timeline": "Gesundheitsverlauf",
     "timelineHint": "Alles, was du hinzugefügt hast, neueste zuerst",
     "yourData": "Deine Daten",
-    "yourDataHint": "Alles exportieren oder löschen"
+    "yourDataHint": "Alles exportieren oder löschen",
+    "caregivers": "Betreuende und Familienmeldungen",
+    "caregiversHint": "Medikamente teilen und Meldungen erhalten"
   },
   "theme": {
     "system": "System",
@@ -780,5 +782,58 @@
       "title": "Erinnerung von Shifora",
       "body": "Eine Rückmeldung wartet"
     }
+  },
+  "caregivers": {
+    "title": "Betreuende",
+    "alertsTitle": "Familienmeldungen",
+    "cardSubtitle": "{{count}} Einnahme braucht vielleicht Aufmerksamkeit",
+    "alert": {
+      "missed": "{{name}} hat {{medicine}} (fällig um {{time}}) nicht eingetragen.",
+      "not_synced": "Das Telefon von {{name}} hat sich seit vor {{time}} nicht synchronisiert. Der Status von {{medicine}} ist unbekannt."
+    },
+    "kind": {
+      "missed": "Nicht eingetragen",
+      "not_synced": "Nicht synchronisiert"
+    },
+    "resolved": "Erledigt",
+    "mineTitle": "Wer {{name}} sehen kann",
+    "mineBody": "Eingeladene Personen sehen Medikamente und den Einnahmestatus. Sie können nichts ändern. Du kannst sie jederzeit entfernen.",
+    "accepted": "Betreuende Person",
+    "pending": "Einladung",
+    "active": "Hat Zugriff",
+    "waitingForCode": "Code noch nicht verwendet",
+    "remove": "Zugriff entfernen",
+    "removed": "Zugriff entfernt",
+    "removeError": "Zugriff konnte nicht geändert werden. Bitte versuche es erneut.",
+    "invite": "Betreuende Person einladen",
+    "inviteTitle": "Einladungscode",
+    "inviteBody": "Gib diesen Code der Person. Er funktioniert einmal und läuft in 48 Stunden ab.",
+    "inviteExpires": "Gültig bis {{date}}",
+    "inviteError": "Code konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "shareCode": "Code teilen",
+    "shareMessage": "Dein Shifora-Einladungscode: {{code}}",
+    "consentTitle": "Mit Betreuenden teilen",
+    "consentBody": "Die eingeladene Person sieht Medikamente und Einnahmestatus dieses Profils. Du kannst sie jederzeit entfernen.",
+    "consentAllow": "Erlauben und fortfahren",
+    "alertsConsentHint": "Damit Betreuende Meldungen zu versäumten Einnahmen erhalten, aktiviere Familienmeldungen unter Datenschutz und Einwilligungen.",
+    "openConsents": "Datenschutz öffnen",
+    "sharedTitle": "Mit mir geteilt",
+    "sharedEmpty": "Noch hat niemand ein Profil mit dir geteilt.",
+    "codeLabel": "Einladungscode",
+    "codePlaceholder": "Zum Beispiel ABCDE-23456",
+    "join": "Code verwenden",
+    "joined": "Du kannst dieses Profil jetzt sehen",
+    "codeInvalid": "Dieser Code ist ungültig oder abgelaufen.",
+    "acceptError": "Der Code konnte nicht verwendet werden. Bitte versuche es erneut.",
+    "accessEmptyTitle": "Niemand hat Zugriff",
+    "accessEmptyMessage": "Lade ein Familienmitglied ein, die Medikamente dieses Profils zu sehen.",
+    "loadErrorTitle": "Konnte nicht geladen werden",
+    "loadErrorMessage": "Prüfe deine Verbindung und versuche es erneut.",
+    "scopeNote": "Betreuende sehen nur Medikamente, Einnahmen und Einnahmetreue. Dokumente, Messwerte und Notfalldaten bleiben privat. Meldungen erscheinen in der App, solange sie geöffnet ist: Push-Benachrichtigungen gibt es noch nicht.",
+    "readOnly": "Du kannst ansehen, aber nichts ändern.",
+    "noMedicinesTitle": "Noch keine Medikamente",
+    "noMedicinesMessage": "Diesem Profil wurde noch nichts hinzugefügt.",
+    "leave": "Dieses Profil nicht mehr ansehen",
+    "left": "Du siehst dieses Profil nicht mehr"
   }
 }
