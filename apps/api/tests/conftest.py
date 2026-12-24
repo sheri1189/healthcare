@@ -31,6 +31,8 @@ TEST_ENV = {
     "GEMINI_MODEL": "",
     "GEMINI_TIER": "free",
     "AI_DAILY_CAP_PER_USER": "10",
+    "AI_PROVIDER": "mock",
+    "WORKERS_ENABLED": "false",
 }
 
 TEST_SUPABASE_URL = "https://project.example.test"
@@ -54,6 +56,9 @@ class MemoryFileStore:
 
     async def put(self, path: str, data: bytes, mime: str) -> None:
         self.files[path] = (data, mime)
+
+    async def get(self, path: str) -> bytes:
+        return self.files[path][0]
 
     async def remove(self, path: str) -> None:
         self.files.pop(path, None)
@@ -146,7 +151,7 @@ async def session_factory() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
         connect_args={"check_same_thread": False},
     )
     async with engine.begin() as connection:
-        tables = [table for table in Base.metadata.sorted_tables if table.name != "jobs"]
+        tables = list(Base.metadata.sorted_tables)
         await connection.run_sync(lambda sync: Base.metadata.create_all(sync, tables=tables))
     yield async_sessionmaker(engine, expire_on_commit=False)
     await engine.dispose()

@@ -1,3 +1,6 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from app import __version__
@@ -9,6 +12,7 @@ from app.routers import (
     consents,
     documents,
     doses,
+    extractions,
     health,
     me,
     prescriptions,
@@ -16,19 +20,33 @@ from app.routers import (
     timeline,
     vitals,
 )
+from app.workers.scheduler import build_scheduler
 
 API_PREFIX = "/api/v1"
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    scheduler = build_scheduler()
+    if scheduler is not None:
+        scheduler.start()
+    try:
+        yield
+    finally:
+        if scheduler is not None:
+            scheduler.shutdown(wait=False)
 
 
 def create_app() -> FastAPI:
     configure_logging()
     settings = get_settings()
-    application = FastAPI(title=f"{settings.app_name} API", version=__version__)
+    application = FastAPI(title=f"{settings.app_name} API", version=__version__, lifespan=lifespan)
     register_error_handlers(application)
     application.include_router(health.router, prefix=API_PREFIX)
     application.include_router(me.router, prefix=API_PREFIX)
     application.include_router(profiles.router, prefix=API_PREFIX)
     application.include_router(consents.router, prefix=API_PREFIX)
+    application.include_router(extractions.router, prefix=API_PREFIX)
     application.include_router(documents.router, prefix=API_PREFIX)
     application.include_router(prescriptions.router, prefix=API_PREFIX)
     application.include_router(doses.router, prefix=API_PREFIX)

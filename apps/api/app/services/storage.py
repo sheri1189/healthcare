@@ -16,6 +16,8 @@ SIGNED_URL_SECONDS = 300
 class FileStore(Protocol):
     async def put(self, path: str, data: bytes, mime: str) -> None: ...
 
+    async def get(self, path: str) -> bytes: ...
+
     async def remove(self, path: str) -> None: ...
 
     async def signed_url(self, path: str, seconds: int = SIGNED_URL_SECONDS) -> str: ...
@@ -42,6 +44,9 @@ class SupabaseFileStore:
             path, data, {"content-type": mime, "upsert": "false"}
         )
 
+    def _get(self, path: str) -> bytes:
+        return bytes(self._client.storage.from_(self._bucket).download(path))
+
     def _remove(self, path: str) -> None:
         self._client.storage.from_(self._bucket).remove([path])
 
@@ -51,6 +56,9 @@ class SupabaseFileStore:
 
     async def put(self, path: str, data: bytes, mime: str) -> None:
         await asyncio.to_thread(self._put, path, data, mime)
+
+    async def get(self, path: str) -> bytes:
+        return await asyncio.to_thread(self._get, path)
 
     async def remove(self, path: str) -> None:
         await asyncio.to_thread(self._remove, path)

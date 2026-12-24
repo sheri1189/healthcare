@@ -2,6 +2,7 @@ from app.models.audit import AuditLog
 from app.models.base import Base
 from app.models.consent import Consent
 from app.models.document import Document
+from app.models.extraction import Extraction
 from app.models.job import Job
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
@@ -15,6 +16,7 @@ __all__ = [
     "Document",
     "DoseLog",
     "DoseSchedule",
+    "Extraction",
     "Job",
     "Prescription",
     "PrescriptionItem",

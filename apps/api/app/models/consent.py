@@ -12,6 +12,7 @@ CONSENT_TYPES = (
     "upload_documents",
     "share_record",
     "caregiver_alerts",
+    "ai_extraction",
 )
 
 

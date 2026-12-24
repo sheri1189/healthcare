@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     gemini_model: str = ""
     gemini_tier: Literal["free", "paid"] = "free"
     ai_daily_cap_per_user: int = 10
+    ai_provider: Literal["gemini", "mock"] = "gemini"
+    ai_max_attempts: int = 5
+    workers_enabled: bool = True
 
     @field_validator("database_url")
     @classmethod

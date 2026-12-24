@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sample_prescription_1",
+    "file": "sample_prescription_1.png",
+    "title": "Sample 1: three medicines",
+    "description": "Clear printed text. Good for a full run.",
+    "expected": {
+      "document_type": "prescription",
+      "items": [
+        {
+          "raw_text": "1. Tab. Samplecillin 500 mg   1 + 0 + 1   5 days",
+          "name": "Samplecillin",
+          "strength": "500 mg",
+          "frequency": "1 + 0 + 1",
+          "timing": null,
+          "duration_days": 5,
+          "confidence": "high"
+        },
+        {
+          "raw_text": "2. Syp. Examplefen 120 mg/5 ml   1 tsp when needed",
+          "name": "Examplefen",
+          "strength": "120 mg/5 ml",
+          "frequency": "1 tsp when needed",
+          "timing": null,
+          "duration_days": null,
+          "confidence": "high"
+        },
+        {
+          "raw_text": "3. Cap. Demoprazole 20 mg   1 before breakfast   14 days",
+          "name": "Demoprazole",
+          "strength": "20 mg",
+          "frequency": "1",
+          "timing": "before breakfast",
+          "duration_days": 14,
+          "confidence": "high"
+        }
+      ],
+      "unreadable_parts": []
+    }
+  },
+  {
+    "id": "sample_prescription_2",
+    "file": "sample_prescription_2.png",
+    "title": "Sample 2: two products with the same salt",
+    "description": "Two fictional brands of the same ingredient, plus one covered field. Shows the duplicate alert and an empty field.",
+    "expected": {
+      "document_type": "prescription",
+      "items": [
+        {
+          "raw_text": "1. Tab. Fevrex 500 mg   1 + 1 + 1   3 days",
+          "name": "Fevrex",
+          "strength": "500 mg",
+          "frequency": "1 + 1 + 1",
+          "timing": null,
+          "duration_days": 3,
+          "confidence": "high"
+        },
+        {
+          "raw_text": "2. Tab. Painoff 500 mg   1 + 0 + 1   3 days",
+          "name": "Painoff",
+          "strength": "500 mg",
+          "frequency": "1 + 0 + 1",
+          "timing": null,
+          "duration_days": 3,
+          "confidence": "high"
+        },
+        {
+          "raw_text": "3. Syp. Coughsoothe   1 tsp twice a day",
+          "name": "Coughsoothe",
+          "strength": null,
+          "frequency": "1 tsp twice a day",
+          "timing": null,
+          "duration_days": null,
+          "confidence": "medium"
+        }
+      ],
+      "unreadable_parts": [
+        "duration of item 3 is covered"
+      ]
+    }
+  },
+  {
+    "id": "sample_prescription_3",
+    "file": "sample_prescription_3.png",
+    "title": "Sample 3: a blotted name",
+    "description": "One medicine name is covered, so it stays empty and you type it from the paper.",
+    "expected": {
+      "document_type": "prescription",
+      "items": [
+        {
+          "raw_text": "1. Tab.   250 mg   1 + 1 + 0   7 days",
+          "name": null,
+          "strength": "250 mg",
+          "frequency": "1 + 1 + 0",
+          "timing": null,
+          "duration_days": 7,
+          "confidence": "low"
+        },
+        {
+          "raw_text": "2. Cap. Demovit-C   1 once daily   30 days",
+          "name": "Demovit-C",
+          "strength": null,
+          "frequency": "1 once daily",
+          "timing": null,
+          "duration_days": 30,
+          "confidence": "high"
+        }
+      ],
+      "unreadable_parts": [
+        "name of item 1 is covered"
+      ]
+    }
+  }
+]

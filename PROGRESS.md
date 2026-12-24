@@ -34,13 +34,21 @@ Status words: DONE, IN PROGRESS, TODO. A second column says whether the user has
 
 Manual actions for Phase 1: sync the PC clock, keep the API running with `--reload`, set Supabase email templates to show `{{ .Token }}`, confirm each screen on the phone.
 
-## Phase 2: AI and follow-up (TODO)
-- Screens: capture with crop and blur check, review extraction beside the image, voice playback, check-in, caregiver alerts, duplicate medicine alert.
-- Endpoints: `POST /documents/{id}/extract`, `/prescriptions/{id}/confirm`, `/followups`, `/followups/{id}/answer`.
-- Migrations: `extractions`, `followups`, `medicines` reference table, `profile_access`.
-- Backend: `DocumentExtractor` interface, `GeminiExtractor`, `MockExtractor`, jobs table runner with APScheduler, hash cache, daily cap, `GEMINI_TIER` blocking.
-- Tests: tier blocking, mock extractor, unreadable fields stay null, duplicate salt rule, caregiver authorization.
-- Manual: review Gemini terms and legal advice, set `GEMINI_API_KEY` and `GEMINI_MODEL`, decide tier.
+## Phase 2: AI and follow-up (IN PROGRESS)
+
+Phase 1 is code complete but NOT confirmed on a phone, so it is not marked verified.
+
+| Step | Scope | Status | Phone |
+|---|---|---|---|
+| P2-A AI backend | Migration 0007, DocumentExtractor (Gemini + Mock), JSON schema, hash cache, daily cap, jobs table + APScheduler retries, tier guard, sample documents | DONE | NOT TESTED ON PHONE |
+| P2-B Duplicate salt rule | Curated sample medicine table (migration 0008), rule-based check | TODO | NOT TESTED ON PHONE |
+| P2-C Scan, review and confirm | AI consent, sample picker, capture, extract, review beside image, confirm each medicine | TODO | NOT TESTED ON PHONE |
+| P2-D Read aloud | expo-speech templates in six languages, large-text fallback | TODO | NOT TESTED ON PHONE |
+| P2-E Follow-ups | Migration 0009, day 3, 7, 14 check-ins, local notification | TODO | NOT TESTED ON PHONE |
+| P2-F Caregivers | Migration 0010, profile access, in-app missed-dose and not-synced alerts | TODO | NOT TESTED ON PHONE |
+| P2-G Wrap-up | Full checks, Maestro flow, open risks | TODO | NOT TESTED ON PHONE |
+
+Manual actions for Phase 2: review the current Gemini terms and get legal advice before any real use; set `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_PROVIDER` in `apps/api/.env`; `GEMINI_TIER=free` accepts only bundled samples.
 
 ## Phase 3: Clinic and dentist (TODO)
 - Screens: clinic setup, price list, booking, live token, queue, visit form, tooth chart, tooth detail, plan builder, analytics.
