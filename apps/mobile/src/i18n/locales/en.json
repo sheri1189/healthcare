@@ -1,0 +1,61 @@
+{
+  "common": {
+    "retry": "Try again",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "close": "Close",
+    "loading": "Loading",
+    "offline": "You are offline",
+    "back": "Back"
+  },
+  "home": {
+    "tagline": "Care that continues after the clinic.",
+    "appearance": "Appearance",
+    "language": "Language",
+    "emergency": "Emergency"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "You can change this later in settings.",
+    "reloadNote": "The app restarts when the reading direction changes."
+  },
+  "health": {
+    "title": "Server connection",
+    "ok": "Connected",
+    "degraded": "Partly available",
+    "database": "Database",
+    "supabase": "Account service",
+    "version": "Version {{version}}",
+    "probeOk": "Working",
+    "probeUnavailable": "Not reachable",
+    "probeNotConfigured": "Not set up",
+    "errorTitle": "Cannot reach the server",
+    "errorMessage": "Check that your phone and computer are on the same Wi-Fi and the server is running.",
+    "offlineTitle": "No internet connection",
+    "offlineMessage": "Connect to the internet to check the server.",
+    "emptyTitle": "Server address missing",
+    "emptyMessage": "Set the server address in the app settings file and restart."
+  },
+  "emergency": {
+    "title": "Emergency",
+    "subtitle": "Call for help. This screen works without signing in.",
+    "callRescue": "Call 1122 (Rescue)",
+    "callEdhi": "Call 115 (Edhi)",
+    "callFailed": "This device cannot place calls."
+  },
+  "toast": {
+    "languageChanged": "Language changed"
+  },
+  "consent": {
+    "agree": "I agree",
+    "decline": "Not now"
+  },
+  "select": {
+    "placeholder": "Select"
+  }
+}

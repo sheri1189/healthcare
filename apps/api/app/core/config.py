@@ -1,0 +1,48 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+APP_NAME = "Shifora"
+
+ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=ENV_FILE,
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    app_name: str = APP_NAME
+    database_url: str = ""
+    supabase_url: str = ""
+    supabase_secret_key: SecretStr = SecretStr("")
+    supabase_storage_bucket: str = "documents"
+    gemini_api_key: SecretStr = SecretStr("")
+    gemini_model: str = ""
+    gemini_tier: Literal["free", "paid"] = "free"
+    ai_daily_cap_per_user: int = 10
+
+    @field_validator("database_url")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        value = value.strip()
+        for prefix in ("postgresql://", "postgres://"):
+            if value.startswith(prefix):
+                return "postgresql+asyncpg://" + value[len(prefix) :]
+        return value
+
+    @field_validator("supabase_url")
+    @classmethod
+    def strip_supabase_url(cls, value: str) -> str:
+        return value.strip().rstrip("/")
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

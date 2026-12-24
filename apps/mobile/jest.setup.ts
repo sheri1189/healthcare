@@ -1,0 +1,48 @@
+jest.mock('react-native-reanimated', () => {
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  const builder = (): object => {
+    const proxy: object = new Proxy({}, { get: () => () => proxy });
+    return proxy;
+  };
+  return {
+    __esModule: true,
+    default: { View },
+    ReduceMotion: { System: 'system' },
+    FadeIn: builder(),
+    FadeOut: builder(),
+    FadeInDown: builder(),
+    FadeOutDown: builder(),
+    SlideInDown: builder(),
+    SlideOutDown: builder(),
+    useSharedValue: <T,>(initial: T) => ({ value: initial }),
+    useAnimatedStyle: () => ({}),
+    withRepeat: <T,>(value: T) => value,
+    withTiming: <T,>(value: T) => value,
+  };
+});
+
+jest.mock('expo-sqlite/localStorage/install', () => ({}));
+
+jest.mock('@react-native-community/netinfo', () => ({
+  __esModule: true,
+  default: { addEventListener: jest.fn(() => jest.fn()), fetch: jest.fn() },
+  useNetInfo: jest.fn(() => ({ isConnected: true, isInternetReachable: true })),
+}));
+
+jest.mock('expo-updates', () => ({ reloadAsync: jest.fn(() => Promise.resolve()) }));
+
+const memory = new Map<string, string>();
+
+Object.defineProperty(globalThis, 'localStorage', {
+  configurable: true,
+  value: {
+    getItem: (key: string) => (memory.has(key) ? (memory.get(key) as string) : null),
+    setItem: (key: string, value: string) => {
+      memory.set(key, value);
+    },
+    removeItem: (key: string) => {
+      memory.delete(key);
+    },
+    clear: () => memory.clear(),
+  },
+});

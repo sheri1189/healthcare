@@ -1,0 +1,98 @@
+export type ColorScheme = 'light' | 'dark';
+
+export type ColorTokens = {
+  primary: string;
+  onPrimary: string;
+  primarySoft: string;
+  accent: string;
+  background: string;
+  surface: string;
+  border: string;
+  textPrimary: string;
+  textSecondary: string;
+  success: string;
+  warning: string;
+  danger: string;
+};
+
+export const colors: Record<ColorScheme, ColorTokens> = {
+  light: {
+    primary: '#00736F',
+    onPrimary: '#FFFFFF',
+    primarySoft: '#E0F4F2',
+    accent: '#C94F27',
+    background: '#F5F8F8',
+    surface: '#FFFFFF',
+    border: '#DCE5E6',
+    textPrimary: '#10201F',
+    textSecondary: '#526463',
+    success: '#1B7F3B',
+    warning: '#8A5A00',
+    danger: '#C62F32',
+  },
+  dark: {
+    primary: '#2BBDB8',
+    onPrimary: '#04211F',
+    primarySoft: '#0F3332',
+    accent: '#FF8A63',
+    background: '#0B1216',
+    surface: '#121C22',
+    border: '#24333B',
+    textPrimary: '#EAF2F2',
+    textSecondary: '#9DB1B1',
+    success: '#4FCB74',
+    warning: '#F2B53A',
+    danger: '#FF6B6E',
+  },
+};
+
+export const chartSeries: Record<ColorScheme, readonly [string, string, string, string, string]> = {
+  light: ['#00918F', '#E8663D', '#4A63D0', '#B7791F', '#B0487F'],
+  dark: ['#1FA3A5', '#E06A45', '#6F86E8', '#B98520', '#C9609A'],
+};
+
+export const fontSizes = { xs: 13, sm: 15, md: 17, lg: 20, xl: 24, xxl: 32 } as const;
+
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+
+export const radius = { input: 12, card: 16, pill: 999 } as const;
+
+export const motion = { fast: 150, normal: 200, slow: 250 } as const;
+
+export const touchTarget = 48;
+
+export const fontFamilies = {
+  latin: {
+    regular: 'Inter_400Regular',
+    semibold: 'Inter_600SemiBold',
+    bold: 'Inter_700Bold',
+  },
+  nastaliq: {
+    regular: 'NotoNastaliqUrdu_400Regular',
+    semibold: 'NotoNastaliqUrdu_600SemiBold',
+    bold: 'NotoNastaliqUrdu_700Bold',
+  },
+} as const;
+
+export const lineHeightFactor = { latin: 1.4, nastaliq: 2 } as const;
+
+const channel = (value: number): number => {
+  const scaled = value / 255;
+  return scaled <= 0.03928 ? scaled / 12.92 : Math.pow((scaled + 0.055) / 1.055, 2.4);
+};
+
+export const relativeLuminance = (hex: string): number => {
+  const clean = hex.replace('#', '');
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+
+export const contrastRatio = (foreground: string, background: string): number => {
+  const a = relativeLuminance(foreground);
+  const b = relativeLuminance(background);
+  const lighter = Math.max(a, b);
+  const darker = Math.min(a, b);
+  return (lighter + 0.05) / (darker + 0.05);
+};
