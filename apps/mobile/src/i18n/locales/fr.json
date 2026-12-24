@@ -50,7 +50,11 @@
     "privacy": "Confidentialité et consentements",
     "privacyHint": "Choisir ce que Shifora peut faire",
     "medicines": "Médicaments",
-    "medicinesHint": "Prises et rappels"
+    "medicinesHint": "Prises et rappels",
+    "trends": "Évolution de la santé",
+    "trendsHint": "Graphiques des doses et des mesures",
+    "vitals": "Mesures",
+    "vitalsHint": "Ajouter tension, glycémie et poids"
   },
   "theme": {
     "system": "Système",
@@ -453,5 +457,108 @@
       "source": "Saisi par vous. Vérifiez-le avec l'ordonnance.",
       "edit": "Modifier"
     }
+  },
+  "charts": {
+    "showChart": "Afficher le graphique",
+    "showTable": "Afficher le tableau"
+  },
+  "vitals": {
+    "title": "Mesures",
+    "subtitle": "Mesures de {{name}}",
+    "types": {
+      "blood_pressure": "Tension artérielle",
+      "sugar": "Glycémie",
+      "weight": "Poids"
+    },
+    "fields": {
+      "blood_pressure": {
+        "first": "Systolique (chiffre du haut)",
+        "second": "Diastolique (chiffre du bas)"
+      },
+      "sugar": {
+        "first": "Glycémie"
+      },
+      "weight": {
+        "first": "Poids"
+      }
+    },
+    "placeholders": {
+      "blood_pressure": {
+        "first": "ex. 120",
+        "second": "ex. 80"
+      },
+      "sugar": {
+        "first": "ex. 105"
+      },
+      "weight": {
+        "first": "ex. 68,5"
+      }
+    },
+    "unitHint": "Unité : {{unit}}",
+    "save": "Enregistrer la mesure",
+    "saved": "Mesure enregistrée",
+    "saveError": "Enregistrement impossible. Vérifiez votre connexion et réessayez.",
+    "recentTitle": "Mesures récentes",
+    "emptyTitle": "Aucune mesure pour l'instant",
+    "emptyMessage": "Ajoutez une valeur pour la voir ici et dans vos graphiques.",
+    "delete": "Supprimer la mesure",
+    "deleted": "Mesure supprimée",
+    "deleteError": "Suppression impossible. Réessayez.",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "Connectez-vous à Internet pour ajouter ou voir les mesures.",
+    "loadErrorTitle": "Impossible de charger les mesures",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "errors": {
+      "valueRequired": "Saisissez un nombre",
+      "systolicRange": "La systolique doit être comprise entre 50 et 300",
+      "diastolicRange": "La diastolique doit être comprise entre 30 et 200",
+      "pressureOrder": "La systolique doit être supérieure à la diastolique",
+      "sugarRange": "La glycémie doit être comprise entre 20 et 800",
+      "weightRange": "Le poids doit être compris entre 1 et 400"
+    }
+  },
+  "trends": {
+    "title": "Évolution de la santé",
+    "subtitle": "Graphiques de {{name}}",
+    "range": "{{days}} jours",
+    "adherence": "Observance",
+    "streak": "Série",
+    "days": "jours",
+    "none": "—",
+    "taken": "prises",
+    "adherenceTitle": "Doses par jour",
+    "adherenceSubtitle": "Doses prises, ignorées et manquées",
+    "adherenceEmptyTitle": "Aucun historique de doses",
+    "adherenceEmptyMessage": "Marquez des doses comme prises ou ignorées et votre graphique apparaîtra ici.",
+    "donutTitle": "Résumé des doses",
+    "status": {
+      "taken": "prises",
+      "skipped": "ignorées",
+      "missed": "manquées"
+    },
+    "barReadout": "{{date}} : {{taken}} prises, {{skipped}} ignorées, {{missed}} manquées",
+    "pointReadout": "{{date}} : {{value}} {{unit}}",
+    "blood_pressure": {
+      "title": "Tension artérielle"
+    },
+    "sugar": {
+      "title": "Glycémie"
+    },
+    "weight": {
+      "title": "Poids"
+    },
+    "vitalEmptyTitle": "Aucune valeur sur cette période",
+    "vitalEmptyMessage": "Ajoutez une mesure pour voir l'évolution.",
+    "table": {
+      "date": "Date",
+      "value": "Valeur",
+      "status": "Statut"
+    },
+    "addVital": "Ajouter une mesure",
+    "disclaimer": "Ces graphiques montrent uniquement ce que vous avez saisi. Ce ne sont pas des conseils médicaux.",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "Connectez-vous à Internet pour charger vos graphiques.",
+    "loadErrorTitle": "Impossible de charger les graphiques",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez."
   }
 }

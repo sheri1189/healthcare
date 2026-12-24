@@ -1,4 +1,4 @@
-from datetime import UTC, date, datetime, time, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Annotated
 from uuid import UUID
 
@@ -20,11 +20,10 @@ from app.schemas.medicine import (
     DoseSyncResponse,
 )
 from app.services.audit import record_audit
+from app.services.dose_list import aware, build_doses
 from app.services.dosing import (
     FUTURE_TOLERANCE,
-    local_to_utc,
     occurrences,
-    status_for,
 )
 from app.services.profiles import get_owned_profile
 
@@ -54,10 +53,6 @@ async def _owned_schedule(
     return None if row is None else (row[0], row[1])
 
 
-def _aware(value: datetime) -> datetime:
-    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
-
-
 async def _record(
     session: AsyncSession, user_id: UUID, entry: DoseLogIn, now: datetime
 ) -> tuple[DoseLog, str]:
@@ -65,7 +60,7 @@ async def _record(
     if found is None:
         raise ApiError(404, "schedule_not_found", "This medicine does not exist")
     schedule, item = found
-    due_at = _aware(entry.due_at).replace(microsecond=0)
+    due_at = aware(entry.due_at).replace(microsecond=0)
     valid = occurrences(
         frequency=item.frequency,
         times=list(schedule.times),
@@ -94,7 +89,7 @@ async def _record(
     ).scalar_one_or_none()
     if same_dose is not None:
         return same_dose, "duplicate"
-    acted = min(_aware(entry.acted_at), now) if entry.acted_at else now
+    acted = min(aware(entry.acted_at), now) if entry.acted_at else now
     log = DoseLog(
         schedule_id=schedule.id,
         due_at=due_at,
@@ -120,61 +115,7 @@ async def list_doses(
     if to_date < from_date or (to_date - from_date).days > MAX_RANGE_DAYS:
         raise ApiError(422, "invalid_range", "Choose a range of at most 31 days")
     await get_owned_profile(session, user.id, profile_id)
-    from_utc = local_to_utc(from_date, time(0, 0))
-    to_utc = local_to_utc(to_date + timedelta(days=1), time(0, 0))
-    rows = (
-        await session.execute(
-            select(DoseSchedule, PrescriptionItem)
-            .join(PrescriptionItem, PrescriptionItem.id == DoseSchedule.item_id)
-            .join(Prescription, Prescription.id == PrescriptionItem.prescription_id)
-            .where(
-                Prescription.profile_id == profile_id,
-                Prescription.deleted_at.is_(None),
-                PrescriptionItem.deleted_at.is_(None),
-                DoseSchedule.active.is_(True),
-            )
-        )
-    ).all()
-    logs = {
-        (log.schedule_id, _aware(log.due_at)): log
-        for log in (
-            await session.execute(
-                select(DoseLog).where(
-                    DoseLog.schedule_id.in_([schedule.id for schedule, _ in rows]),
-                    DoseLog.due_at >= from_utc,
-                    DoseLog.due_at < to_utc,
-                )
-            )
-        )
-        .scalars()
-        .all()
-    }
-    now = datetime.now(UTC)
-    doses: list[DoseResponse] = []
-    for schedule, item in rows:
-        for due in occurrences(
-            frequency=item.frequency,
-            times=list(schedule.times),
-            interval_hours=item.interval_hours,
-            weekday=item.weekday,
-            start_date=schedule.start_date,
-            end_date=schedule.end_date,
-            from_utc=from_utc,
-            to_utc=to_utc,
-        ):
-            log = logs.get((schedule.id, due))
-            doses.append(
-                DoseResponse(
-                    schedule_id=schedule.id,
-                    item_id=item.id,
-                    name=item.name,
-                    strength=item.strength,
-                    due_at=due,
-                    status=status_for(log.status if log else None, due, now),
-                    acted_at=log.acted_at if log else None,
-                )
-            )
-    doses.sort(key=lambda dose: dose.due_at)
+    doses = await build_doses(session, profile_id, from_date, to_date, datetime.now(UTC))
     record_audit(session, request, user.id, "dose.list", "profile", profile_id)
     await session.commit()
     return doses[:limit]

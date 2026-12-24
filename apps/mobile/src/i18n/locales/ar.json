@@ -50,7 +50,11 @@
     "privacy": "الخصوصية والموافقات",
     "privacyHint": "اختر ما يمكن لشيفورا فعله",
     "medicines": "الأدوية",
-    "medicinesHint": "الجرعات والتذكيرات"
+    "medicinesHint": "الجرعات والتذكيرات",
+    "trends": "المؤشرات الصحية",
+    "trendsHint": "رسوم بيانية للجرعات والقياسات",
+    "vitals": "القياسات الحيوية",
+    "vitalsHint": "أضف ضغط الدم والسكر والوزن"
   },
   "theme": {
     "system": "النظام",
@@ -453,5 +457,108 @@
       "source": "أدخلته بنفسك. راجعه مع الوصفة.",
       "edit": "تعديل"
     }
+  },
+  "charts": {
+    "showChart": "عرض الرسم البياني",
+    "showTable": "عرض الجدول"
+  },
+  "vitals": {
+    "title": "القياسات الحيوية",
+    "subtitle": "قياسات {{name}}",
+    "types": {
+      "blood_pressure": "ضغط الدم",
+      "sugar": "السكر",
+      "weight": "الوزن"
+    },
+    "fields": {
+      "blood_pressure": {
+        "first": "الانقباضي (الرقم الأعلى)",
+        "second": "الانبساطي (الرقم الأدنى)"
+      },
+      "sugar": {
+        "first": "سكر الدم"
+      },
+      "weight": {
+        "first": "الوزن"
+      }
+    },
+    "placeholders": {
+      "blood_pressure": {
+        "first": "مثال: 120",
+        "second": "مثال: 80"
+      },
+      "sugar": {
+        "first": "مثال: 105"
+      },
+      "weight": {
+        "first": "مثال: 68.5"
+      }
+    },
+    "unitHint": "الوحدة: {{unit}}",
+    "save": "حفظ القياس",
+    "saved": "تم حفظ القياس",
+    "saveError": "تعذر الحفظ. تحقق من اتصالك وحاول مرة أخرى.",
+    "recentTitle": "آخر القياسات",
+    "emptyTitle": "لا توجد قياسات بعد",
+    "emptyMessage": "أضف قراءة لتظهر هنا وفي الرسوم البيانية.",
+    "delete": "حذف القياس",
+    "deleted": "تم حذف القياس",
+    "deleteError": "تعذر الحذف. حاول مرة أخرى.",
+    "offlineTitle": "أنت غير متصل",
+    "offlineMessage": "اتصل بالإنترنت لإضافة القياسات أو عرضها.",
+    "loadErrorTitle": "تعذر تحميل القياسات",
+    "loadErrorMessage": "تحقق من اتصالك وحاول مرة أخرى.",
+    "errors": {
+      "valueRequired": "أدخل رقمًا",
+      "systolicRange": "يجب أن يكون الانقباضي بين 50 و300",
+      "diastolicRange": "يجب أن يكون الانبساطي بين 30 و200",
+      "pressureOrder": "يجب أن يكون الانقباضي أعلى من الانبساطي",
+      "sugarRange": "يجب أن يكون السكر بين 20 و800",
+      "weightRange": "يجب أن يكون الوزن بين 1 و400"
+    }
+  },
+  "trends": {
+    "title": "المؤشرات الصحية",
+    "subtitle": "رسوم بيانية لـ {{name}}",
+    "range": "{{days}} يومًا",
+    "adherence": "الالتزام بالجرعات",
+    "streak": "التتابع",
+    "days": "أيام",
+    "none": "—",
+    "taken": "تم أخذها",
+    "adherenceTitle": "الجرعات حسب اليوم",
+    "adherenceSubtitle": "الجرعات المأخوذة والمتخطاة والفائتة",
+    "adherenceEmptyTitle": "لا يوجد سجل جرعات بعد",
+    "adherenceEmptyMessage": "سجّل الجرعات كمأخوذة أو متخطاة وسيظهر الرسم البياني هنا.",
+    "donutTitle": "ملخص الجرعات",
+    "status": {
+      "taken": "تم أخذها",
+      "skipped": "تم تخطيها",
+      "missed": "فائتة"
+    },
+    "barReadout": "{{date}}: {{taken}} مأخوذة، {{skipped}} متخطاة، {{missed}} فائتة",
+    "pointReadout": "{{date}}: {{value}} {{unit}}",
+    "blood_pressure": {
+      "title": "ضغط الدم"
+    },
+    "sugar": {
+      "title": "سكر الدم"
+    },
+    "weight": {
+      "title": "الوزن"
+    },
+    "vitalEmptyTitle": "لا توجد قراءات في هذه الفترة",
+    "vitalEmptyMessage": "أضف قياسًا لرؤية الاتجاه.",
+    "table": {
+      "date": "التاريخ",
+      "value": "القيمة",
+      "status": "الحالة"
+    },
+    "addVital": "إضافة قياس",
+    "disclaimer": "هذه الرسوم تعرض ما سجّلته فقط. وهي ليست نصيحة طبية.",
+    "offlineTitle": "أنت غير متصل",
+    "offlineMessage": "اتصل بالإنترنت لتحميل الرسوم البيانية.",
+    "loadErrorTitle": "تعذر تحميل الرسوم البيانية",
+    "loadErrorMessage": "تحقق من اتصالك وحاول مرة أخرى."
   }
 }

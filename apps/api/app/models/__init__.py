@@ -6,6 +6,7 @@ from app.models.job import Job
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
 from app.models.user import User
+from app.models.vital import Vital
 
 __all__ = [
     "AuditLog",
@@ -19,4 +20,5 @@ __all__ = [
     "PrescriptionItem",
     "Profile",
     "User",
+    "Vital",
 ]

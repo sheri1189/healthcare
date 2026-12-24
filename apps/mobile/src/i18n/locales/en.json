@@ -50,7 +50,11 @@
     "privacy": "Privacy and consents",
     "privacyHint": "Choose what Shifora may do",
     "medicines": "Medicines",
-    "medicinesHint": "Doses and reminders"
+    "medicinesHint": "Doses and reminders",
+    "trends": "Health trends",
+    "trendsHint": "Charts of doses and measurements",
+    "vitals": "Vitals",
+    "vitalsHint": "Add blood pressure, sugar and weight"
   },
   "theme": {
     "system": "System",
@@ -453,5 +457,108 @@
       "source": "Entered by you. Check it against the prescription.",
       "edit": "Edit"
     }
+  },
+  "charts": {
+    "showChart": "Show chart",
+    "showTable": "Show table"
+  },
+  "vitals": {
+    "title": "Vitals",
+    "subtitle": "Measurements for {{name}}",
+    "types": {
+      "blood_pressure": "Blood pressure",
+      "sugar": "Sugar",
+      "weight": "Weight"
+    },
+    "fields": {
+      "blood_pressure": {
+        "first": "Systolic (upper number)",
+        "second": "Diastolic (lower number)"
+      },
+      "sugar": {
+        "first": "Blood sugar"
+      },
+      "weight": {
+        "first": "Weight"
+      }
+    },
+    "placeholders": {
+      "blood_pressure": {
+        "first": "e.g. 120",
+        "second": "e.g. 80"
+      },
+      "sugar": {
+        "first": "e.g. 105"
+      },
+      "weight": {
+        "first": "e.g. 68.5"
+      }
+    },
+    "unitHint": "Unit: {{unit}}",
+    "save": "Save measurement",
+    "saved": "Measurement saved",
+    "saveError": "Could not save. Check your connection and try again.",
+    "recentTitle": "Recent measurements",
+    "emptyTitle": "No measurements yet",
+    "emptyMessage": "Add a reading to see it here and in your charts.",
+    "delete": "Delete measurement",
+    "deleted": "Measurement deleted",
+    "deleteError": "Could not delete. Try again.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Connect to the internet to add or view measurements.",
+    "loadErrorTitle": "Could not load measurements",
+    "loadErrorMessage": "Check your connection and try again.",
+    "errors": {
+      "valueRequired": "Enter a number",
+      "systolicRange": "Systolic must be between 50 and 300",
+      "diastolicRange": "Diastolic must be between 30 and 200",
+      "pressureOrder": "Systolic must be higher than diastolic",
+      "sugarRange": "Sugar must be between 20 and 800",
+      "weightRange": "Weight must be between 1 and 400"
+    }
+  },
+  "trends": {
+    "title": "Health trends",
+    "subtitle": "Charts for {{name}}",
+    "range": "{{days}} days",
+    "adherence": "Adherence",
+    "streak": "Streak",
+    "days": "days",
+    "none": "—",
+    "taken": "taken",
+    "adherenceTitle": "Doses by day",
+    "adherenceSubtitle": "Taken, skipped and missed doses",
+    "adherenceEmptyTitle": "No dose history yet",
+    "adherenceEmptyMessage": "Mark doses as taken or skipped and your chart will appear here.",
+    "donutTitle": "Dose summary",
+    "status": {
+      "taken": "taken",
+      "skipped": "skipped",
+      "missed": "missed"
+    },
+    "barReadout": "{{date}}: {{taken}} taken, {{skipped}} skipped, {{missed}} missed",
+    "pointReadout": "{{date}}: {{value}} {{unit}}",
+    "blood_pressure": {
+      "title": "Blood pressure"
+    },
+    "sugar": {
+      "title": "Blood sugar"
+    },
+    "weight": {
+      "title": "Weight"
+    },
+    "vitalEmptyTitle": "No readings in this period",
+    "vitalEmptyMessage": "Add a measurement to see the trend.",
+    "table": {
+      "date": "Date",
+      "value": "Value",
+      "status": "Status"
+    },
+    "addVital": "Add measurement",
+    "disclaimer": "These charts only show what you recorded. They are not medical advice.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Connect to the internet to load your charts.",
+    "loadErrorTitle": "Could not load charts",
+    "loadErrorMessage": "Check your connection and try again."
   }
 }

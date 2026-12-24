@@ -5,6 +5,8 @@ import {
   Moon,
   Palette,
   FolderOpen,
+  HeartPulse,
+  LineChart,
   Pill,
   ShieldCheck,
   Sun,
@@ -88,6 +90,18 @@ export default function SettingsScreen() {
             title={t('settings.medicines')}
             subtitle={t('settings.medicinesHint')}
             onPress={() => router.push('/medicines')}
+          />
+          <ListRow
+            icon={HeartPulse}
+            title={t('settings.vitals')}
+            subtitle={t('settings.vitalsHint')}
+            onPress={() => router.push('/vitals')}
+          />
+          <ListRow
+            icon={LineChart}
+            title={t('settings.trends')}
+            subtitle={t('settings.trendsHint')}
+            onPress={() => router.push('/trends')}
           />
           <ListRow
             icon={FolderOpen}

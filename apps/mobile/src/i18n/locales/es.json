@@ -50,7 +50,11 @@
     "privacy": "Privacidad y consentimientos",
     "privacyHint": "Elige qué puede hacer Shifora",
     "medicines": "Medicamentos",
-    "medicinesHint": "Dosis y recordatorios"
+    "medicinesHint": "Dosis y recordatorios",
+    "trends": "Tendencias de salud",
+    "trendsHint": "Gráficos de dosis y mediciones",
+    "vitals": "Mediciones",
+    "vitalsHint": "Añade presión, azúcar y peso"
   },
   "theme": {
     "system": "Sistema",
@@ -453,5 +457,108 @@
       "source": "Lo escribiste tú. Compruébalo con la receta.",
       "edit": "Editar"
     }
+  },
+  "charts": {
+    "showChart": "Mostrar gráfico",
+    "showTable": "Mostrar tabla"
+  },
+  "vitals": {
+    "title": "Mediciones",
+    "subtitle": "Mediciones de {{name}}",
+    "types": {
+      "blood_pressure": "Presión arterial",
+      "sugar": "Azúcar",
+      "weight": "Peso"
+    },
+    "fields": {
+      "blood_pressure": {
+        "first": "Sistólica (número superior)",
+        "second": "Diastólica (número inferior)"
+      },
+      "sugar": {
+        "first": "Azúcar en sangre"
+      },
+      "weight": {
+        "first": "Peso"
+      }
+    },
+    "placeholders": {
+      "blood_pressure": {
+        "first": "p. ej. 120",
+        "second": "p. ej. 80"
+      },
+      "sugar": {
+        "first": "p. ej. 105"
+      },
+      "weight": {
+        "first": "p. ej. 68,5"
+      }
+    },
+    "unitHint": "Unidad: {{unit}}",
+    "save": "Guardar medición",
+    "saved": "Medición guardada",
+    "saveError": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
+    "recentTitle": "Mediciones recientes",
+    "emptyTitle": "Aún no hay mediciones",
+    "emptyMessage": "Añade una lectura para verla aquí y en tus gráficos.",
+    "delete": "Eliminar medición",
+    "deleted": "Medición eliminada",
+    "deleteError": "No se pudo eliminar. Inténtalo de nuevo.",
+    "offlineTitle": "Sin conexión",
+    "offlineMessage": "Conéctate a internet para añadir o ver mediciones.",
+    "loadErrorTitle": "No se pudieron cargar las mediciones",
+    "loadErrorMessage": "Revisa tu conexión e inténtalo de nuevo.",
+    "errors": {
+      "valueRequired": "Introduce un número",
+      "systolicRange": "La sistólica debe estar entre 50 y 300",
+      "diastolicRange": "La diastólica debe estar entre 30 y 200",
+      "pressureOrder": "La sistólica debe ser mayor que la diastólica",
+      "sugarRange": "El azúcar debe estar entre 20 y 800",
+      "weightRange": "El peso debe estar entre 1 y 400"
+    }
+  },
+  "trends": {
+    "title": "Tendencias de salud",
+    "subtitle": "Gráficos de {{name}}",
+    "range": "{{days}} días",
+    "adherence": "Cumplimiento",
+    "streak": "Racha",
+    "days": "días",
+    "none": "—",
+    "taken": "tomadas",
+    "adherenceTitle": "Dosis por día",
+    "adherenceSubtitle": "Dosis tomadas, omitidas y perdidas",
+    "adherenceEmptyTitle": "Aún no hay historial de dosis",
+    "adherenceEmptyMessage": "Marca las dosis como tomadas u omitidas y tu gráfico aparecerá aquí.",
+    "donutTitle": "Resumen de dosis",
+    "status": {
+      "taken": "tomadas",
+      "skipped": "omitidas",
+      "missed": "perdidas"
+    },
+    "barReadout": "{{date}}: {{taken}} tomadas, {{skipped}} omitidas, {{missed}} perdidas",
+    "pointReadout": "{{date}}: {{value}} {{unit}}",
+    "blood_pressure": {
+      "title": "Presión arterial"
+    },
+    "sugar": {
+      "title": "Azúcar en sangre"
+    },
+    "weight": {
+      "title": "Peso"
+    },
+    "vitalEmptyTitle": "No hay lecturas en este periodo",
+    "vitalEmptyMessage": "Añade una medición para ver la tendencia.",
+    "table": {
+      "date": "Fecha",
+      "value": "Valor",
+      "status": "Estado"
+    },
+    "addVital": "Añadir medición",
+    "disclaimer": "Estos gráficos solo muestran lo que registraste. No son consejo médico.",
+    "offlineTitle": "Sin conexión",
+    "offlineMessage": "Conéctate a internet para cargar tus gráficos.",
+    "loadErrorTitle": "No se pudieron cargar los gráficos",
+    "loadErrorMessage": "Revisa tu conexión e inténtalo de nuevo."
   }
 }

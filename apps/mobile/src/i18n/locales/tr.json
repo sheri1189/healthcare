@@ -50,7 +50,11 @@
     "privacy": "Gizlilik ve onaylar",
     "privacyHint": "Shifora'nın neler yapabileceğini seçin",
     "medicines": "İlaçlar",
-    "medicinesHint": "Dozlar ve hatırlatıcılar"
+    "medicinesHint": "Dozlar ve hatırlatıcılar",
+    "trends": "Sağlık eğilimleri",
+    "trendsHint": "Doz ve ölçüm grafikleri",
+    "vitals": "Ölçümler",
+    "vitalsHint": "Tansiyon, şeker ve kilo ekleyin"
   },
   "theme": {
     "system": "Sistem",
@@ -453,5 +457,108 @@
       "source": "Sizin girdiğiniz bilgi. Reçeteyle karşılaştırın.",
       "edit": "Düzenle"
     }
+  },
+  "charts": {
+    "showChart": "Grafiği göster",
+    "showTable": "Tabloyu göster"
+  },
+  "vitals": {
+    "title": "Ölçümler",
+    "subtitle": "{{name}} için ölçümler",
+    "types": {
+      "blood_pressure": "Tansiyon",
+      "sugar": "Şeker",
+      "weight": "Kilo"
+    },
+    "fields": {
+      "blood_pressure": {
+        "first": "Sistolik (üstteki sayı)",
+        "second": "Diyastolik (alttaki sayı)"
+      },
+      "sugar": {
+        "first": "Kan şekeri"
+      },
+      "weight": {
+        "first": "Kilo"
+      }
+    },
+    "placeholders": {
+      "blood_pressure": {
+        "first": "örn. 120",
+        "second": "örn. 80"
+      },
+      "sugar": {
+        "first": "örn. 105"
+      },
+      "weight": {
+        "first": "örn. 68,5"
+      }
+    },
+    "unitHint": "Birim: {{unit}}",
+    "save": "Ölçümü kaydet",
+    "saved": "Ölçüm kaydedildi",
+    "saveError": "Kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "recentTitle": "Son ölçümler",
+    "emptyTitle": "Henüz ölçüm yok",
+    "emptyMessage": "Burada ve grafiklerinizde görmek için bir değer ekleyin.",
+    "delete": "Ölçümü sil",
+    "deleted": "Ölçüm silindi",
+    "deleteError": "Silinemedi. Tekrar deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineMessage": "Ölçüm eklemek veya görmek için internete bağlanın.",
+    "loadErrorTitle": "Ölçümler yüklenemedi",
+    "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "errors": {
+      "valueRequired": "Bir sayı girin",
+      "systolicRange": "Sistolik değer 50 ile 300 arasında olmalı",
+      "diastolicRange": "Diyastolik değer 30 ile 200 arasında olmalı",
+      "pressureOrder": "Sistolik değer diyastolikten yüksek olmalı",
+      "sugarRange": "Şeker değeri 20 ile 800 arasında olmalı",
+      "weightRange": "Kilo 1 ile 400 arasında olmalı"
+    }
+  },
+  "trends": {
+    "title": "Sağlık eğilimleri",
+    "subtitle": "{{name}} için grafikler",
+    "range": "{{days}} gün",
+    "adherence": "Uyum",
+    "streak": "Seri",
+    "days": "gün",
+    "none": "—",
+    "taken": "alındı",
+    "adherenceTitle": "Günlere göre dozlar",
+    "adherenceSubtitle": "Alınan, atlanan ve kaçırılan dozlar",
+    "adherenceEmptyTitle": "Henüz doz geçmişi yok",
+    "adherenceEmptyMessage": "Dozları alındı veya atlandı olarak işaretleyin, grafiğiniz burada görünür.",
+    "donutTitle": "Doz özeti",
+    "status": {
+      "taken": "alındı",
+      "skipped": "atlandı",
+      "missed": "kaçırıldı"
+    },
+    "barReadout": "{{date}}: {{taken}} alındı, {{skipped}} atlandı, {{missed}} kaçırıldı",
+    "pointReadout": "{{date}}: {{value}} {{unit}}",
+    "blood_pressure": {
+      "title": "Tansiyon"
+    },
+    "sugar": {
+      "title": "Kan şekeri"
+    },
+    "weight": {
+      "title": "Kilo"
+    },
+    "vitalEmptyTitle": "Bu dönemde değer yok",
+    "vitalEmptyMessage": "Eğilimi görmek için bir ölçüm ekleyin.",
+    "table": {
+      "date": "Tarih",
+      "value": "Değer",
+      "status": "Durum"
+    },
+    "addVital": "Ölçüm ekle",
+    "disclaimer": "Bu grafikler yalnızca sizin kaydettiklerinizi gösterir. Tıbbi tavsiye değildir.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineMessage": "Grafiklerinizi yüklemek için internete bağlanın.",
+    "loadErrorTitle": "Grafikler yüklenemedi",
+    "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin."
   }
 }

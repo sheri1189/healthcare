@@ -50,7 +50,11 @@
     "privacy": "Datenschutz und Einwilligungen",
     "privacyHint": "Festlegen, was Shifora darf",
     "medicines": "Medikamente",
-    "medicinesHint": "Dosen und Erinnerungen"
+    "medicinesHint": "Dosen und Erinnerungen",
+    "trends": "Gesundheitsverlauf",
+    "trendsHint": "Diagramme zu Dosen und Messwerten",
+    "vitals": "Messwerte",
+    "vitalsHint": "Blutdruck, Blutzucker und Gewicht eintragen"
   },
   "theme": {
     "system": "System",
@@ -453,5 +457,108 @@
       "source": "Von Ihnen eingegeben. Vergleichen Sie es mit dem Rezept.",
       "edit": "Bearbeiten"
     }
+  },
+  "charts": {
+    "showChart": "Diagramm anzeigen",
+    "showTable": "Tabelle anzeigen"
+  },
+  "vitals": {
+    "title": "Messwerte",
+    "subtitle": "Messwerte für {{name}}",
+    "types": {
+      "blood_pressure": "Blutdruck",
+      "sugar": "Blutzucker",
+      "weight": "Gewicht"
+    },
+    "fields": {
+      "blood_pressure": {
+        "first": "Systolisch (obere Zahl)",
+        "second": "Diastolisch (untere Zahl)"
+      },
+      "sugar": {
+        "first": "Blutzucker"
+      },
+      "weight": {
+        "first": "Gewicht"
+      }
+    },
+    "placeholders": {
+      "blood_pressure": {
+        "first": "z. B. 120",
+        "second": "z. B. 80"
+      },
+      "sugar": {
+        "first": "z. B. 105"
+      },
+      "weight": {
+        "first": "z. B. 68,5"
+      }
+    },
+    "unitHint": "Einheit: {{unit}}",
+    "save": "Messwert speichern",
+    "saved": "Messwert gespeichert",
+    "saveError": "Speichern nicht möglich. Prüfe deine Verbindung und versuche es erneut.",
+    "recentTitle": "Letzte Messwerte",
+    "emptyTitle": "Noch keine Messwerte",
+    "emptyMessage": "Füge einen Wert hinzu, um ihn hier und in den Diagrammen zu sehen.",
+    "delete": "Messwert löschen",
+    "deleted": "Messwert gelöscht",
+    "deleteError": "Löschen nicht möglich. Versuche es erneut.",
+    "offlineTitle": "Du bist offline",
+    "offlineMessage": "Verbinde dich mit dem Internet, um Messwerte hinzuzufügen oder anzusehen.",
+    "loadErrorTitle": "Messwerte konnten nicht geladen werden",
+    "loadErrorMessage": "Prüfe deine Verbindung und versuche es erneut.",
+    "errors": {
+      "valueRequired": "Gib eine Zahl ein",
+      "systolicRange": "Systolisch muss zwischen 50 und 300 liegen",
+      "diastolicRange": "Diastolisch muss zwischen 30 und 200 liegen",
+      "pressureOrder": "Systolisch muss höher als diastolisch sein",
+      "sugarRange": "Blutzucker muss zwischen 20 und 800 liegen",
+      "weightRange": "Gewicht muss zwischen 1 und 400 liegen"
+    }
+  },
+  "trends": {
+    "title": "Gesundheitsverlauf",
+    "subtitle": "Diagramme für {{name}}",
+    "range": "{{days}} Tage",
+    "adherence": "Einnahmetreue",
+    "streak": "Serie",
+    "days": "Tage",
+    "none": "—",
+    "taken": "eingenommen",
+    "adherenceTitle": "Dosen pro Tag",
+    "adherenceSubtitle": "Eingenommene, übersprungene und verpasste Dosen",
+    "adherenceEmptyTitle": "Noch kein Dosenverlauf",
+    "adherenceEmptyMessage": "Markiere Dosen als eingenommen oder übersprungen, dann erscheint hier dein Diagramm.",
+    "donutTitle": "Dosenübersicht",
+    "status": {
+      "taken": "eingenommen",
+      "skipped": "übersprungen",
+      "missed": "verpasst"
+    },
+    "barReadout": "{{date}}: {{taken}} eingenommen, {{skipped}} übersprungen, {{missed}} verpasst",
+    "pointReadout": "{{date}}: {{value}} {{unit}}",
+    "blood_pressure": {
+      "title": "Blutdruck"
+    },
+    "sugar": {
+      "title": "Blutzucker"
+    },
+    "weight": {
+      "title": "Gewicht"
+    },
+    "vitalEmptyTitle": "Keine Werte in diesem Zeitraum",
+    "vitalEmptyMessage": "Füge einen Messwert hinzu, um den Verlauf zu sehen.",
+    "table": {
+      "date": "Datum",
+      "value": "Wert",
+      "status": "Status"
+    },
+    "addVital": "Messwert hinzufügen",
+    "disclaimer": "Diese Diagramme zeigen nur, was du eingetragen hast. Sie sind keine medizinische Beratung.",
+    "offlineTitle": "Du bist offline",
+    "offlineMessage": "Verbinde dich mit dem Internet, um deine Diagramme zu laden.",
+    "loadErrorTitle": "Diagramme konnten nicht geladen werden",
+    "loadErrorMessage": "Prüfe deine Verbindung und versuche es erneut."
   }
 }

@@ -26,7 +26,7 @@ Status words: DONE, IN PROGRESS, TODO. A second column says whether the user has
 | C1 Profiles and consents | Migration 0003, `/profiles`, `/consents`, audit log, family screens, switcher, consent screen | DONE | NOT TESTED ON PHONE |
 | C2 Documents | Migration 0004, storage, upload, viewer, delete, tier guard | DONE | NOT TESTED ON PHONE |
 | C3 Medicines and reminders | Migration 0005, presets, local notifications, dose logging, sync | DONE | NOT TESTED ON PHONE |
-| C4 Vitals and charts | Migration 0006, vitals API, charts, table view, adherence analytics | TODO | NOT TESTED ON PHONE |
+| C4 Vitals and charts | Migration 0006, vitals API, charts, table view, adherence analytics | DONE | NOT TESTED ON PHONE |
 | C5 Home widgets and tabs | Real widgets, timeline, tab bar | TODO | NOT TESTED ON PHONE |
 | C6 Emergency card | Editor, QR, offline card | TODO | NOT TESTED ON PHONE |
 | C7 Export and deletion | `/me/export`, `DELETE /me`, purge job | TODO | NOT TESTED ON PHONE |
