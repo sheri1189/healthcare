@@ -2,6 +2,7 @@ import { render } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ToastProvider } from '@/components/ui/Toast';
 import '@/i18n';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
@@ -13,7 +14,9 @@ const metrics = {
 export function renderWithTheme(ui: ReactElement) {
   return render(
     <SafeAreaProvider initialMetrics={metrics}>
-      <ThemeProvider>{ui}</ThemeProvider>
+      <ThemeProvider>
+        <ToastProvider>{ui}</ToastProvider>
+      </ThemeProvider>
     </SafeAreaProvider>,
   );
 }

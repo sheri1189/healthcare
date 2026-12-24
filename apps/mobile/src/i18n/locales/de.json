@@ -286,5 +286,55 @@
       "title": "Familienbenachrichtigungen",
       "body": "Ein von mir gewähltes Familienmitglied darf informiert werden, wenn ich eine Dosis verpasse."
     }
+  },
+  "documents": {
+    "title": "Akten",
+    "subtitle": "Dokumente von {{name}}",
+    "addTitle": "Dokument hinzufügen",
+    "typeLabel": "Dokumenttyp",
+    "camera": "Foto aufnehmen",
+    "gallery": "Foto wählen",
+    "pdf": "PDF wählen",
+    "emptyTitle": "Noch keine Dokumente",
+    "emptyMessage": "Fotografieren Sie ein Rezept oder einen Befund, um es sicher an einem Ort aufzubewahren.",
+    "loadErrorTitle": "Dokumente konnten nicht geladen werden",
+    "loadErrorMessage": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "offlineTitle": "Sie sind offline",
+    "offlineMessage": "Dokumente benötigen eine Internetverbindung.",
+    "uploading": "Wird hochgeladen",
+    "uploaded": "Dokument gespeichert",
+    "uploadError": "Hochladen fehlgeschlagen. Bitte erneut versuchen.",
+    "sample": "Beispiel",
+    "takenOn": "Aufgenommen am {{date}}",
+    "addedOn": "Hinzugefügt am {{date}}",
+    "type": {
+      "prescription": "Rezept",
+      "lab": "Laborbefund",
+      "radiograph": "Röntgenbild",
+      "other": "Sonstiges"
+    },
+    "errors": {
+      "tooLarge": "Diese Datei ist größer als 8 MB",
+      "unsupported": "Nur JPG-, PNG- und PDF-Dateien sind erlaubt",
+      "permissionCamera": "Für ein Foto wird Kamerazugriff benötigt. Sie können ihn in den Handy-Einstellungen erlauben.",
+      "permissionPhotos": "Für die Auswahl eines Bildes wird Fotozugriff benötigt. Sie können ihn in den Handy-Einstellungen erlauben.",
+      "rateLimited": "Zu viele Uploads. Bitte später erneut versuchen.",
+      "consentRequired": "Erlauben Sie zuerst Uploads."
+    },
+    "consentTitle": "Dokument-Uploads erlauben?",
+    "consentBody": "Shifora speichert diese Datei in einem privaten Speicher. Nur Sie können sie öffnen und jederzeit löschen.",
+    "consentAllow": "Erlauben und hochladen",
+    "viewTitle": "Dokument",
+    "openPdf": "PDF öffnen",
+    "delete": "Dokument löschen",
+    "deleteTitle": "Dieses Dokument löschen?",
+    "deleteMessage": "Die Datei wird aus Ihren Akten entfernt.",
+    "deleteConfirm": "Löschen",
+    "deleted": "Dokument gelöscht",
+    "linkHint": "Der Dateilink funktioniert einige Minuten. Öffnen Sie das Dokument erneut, um ihn zu erneuern.",
+    "previewError": "Das Bild konnte nicht angezeigt werden.",
+    "notFound": "Dieses Dokument existiert nicht mehr.",
+    "home": "Akten",
+    "homeHint": "Rezepte, Befunde und Scans"
   }
 }

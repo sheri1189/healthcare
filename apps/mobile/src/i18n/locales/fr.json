@@ -286,5 +286,55 @@
       "title": "Alertes famille",
       "body": "Un proche que je choisis peut être prévenu quand j'oublie une dose."
     }
+  },
+  "documents": {
+    "title": "Dossiers",
+    "subtitle": "Documents de {{name}}",
+    "addTitle": "Ajouter un document",
+    "typeLabel": "Type de document",
+    "camera": "Prendre une photo",
+    "gallery": "Choisir une photo",
+    "pdf": "Choisir un PDF",
+    "emptyTitle": "Aucun document pour l'instant",
+    "emptyMessage": "Photographiez une ordonnance ou un compte rendu pour le garder en sécurité au même endroit.",
+    "loadErrorTitle": "Impossible de charger les documents",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "Les documents nécessitent une connexion internet.",
+    "uploading": "Envoi en cours",
+    "uploaded": "Document enregistré",
+    "uploadError": "Envoi impossible. Réessayez.",
+    "sample": "Exemple",
+    "takenOn": "Pris le {{date}}",
+    "addedOn": "Ajouté le {{date}}",
+    "type": {
+      "prescription": "Ordonnance",
+      "lab": "Analyse de laboratoire",
+      "radiograph": "Radiographie",
+      "other": "Autre"
+    },
+    "errors": {
+      "tooLarge": "Ce fichier dépasse 8 Mo",
+      "unsupported": "Seuls les fichiers JPG, PNG et PDF sont acceptés",
+      "permissionCamera": "L'accès à l'appareil photo est nécessaire. Vous pouvez l'autoriser dans les réglages du téléphone.",
+      "permissionPhotos": "L'accès aux photos est nécessaire. Vous pouvez l'autoriser dans les réglages du téléphone.",
+      "rateLimited": "Trop d'envois. Réessayez plus tard.",
+      "consentRequired": "Autorisez d'abord les envois."
+    },
+    "consentTitle": "Autoriser l'envoi de documents ?",
+    "consentBody": "Shifora conservera ce fichier dans un espace privé. Vous seul pouvez l'ouvrir et vous pouvez le supprimer à tout moment.",
+    "consentAllow": "Autoriser et envoyer",
+    "viewTitle": "Document",
+    "openPdf": "Ouvrir le PDF",
+    "delete": "Supprimer le document",
+    "deleteTitle": "Supprimer ce document ?",
+    "deleteMessage": "Le fichier sera retiré de vos dossiers.",
+    "deleteConfirm": "Supprimer",
+    "deleted": "Document supprimé",
+    "linkHint": "Le lien du fichier fonctionne quelques minutes. Rouvrez le document pour l'actualiser.",
+    "previewError": "L'image n'a pas pu être affichée.",
+    "notFound": "Ce document n'existe plus.",
+    "home": "Dossiers",
+    "homeHint": "Ordonnances, comptes rendus et scans"
   }
 }

@@ -286,5 +286,55 @@
       "title": "Alertas familiares",
       "body": "Se puede avisar a un familiar que elija cuando se me pase una dosis."
     }
+  },
+  "documents": {
+    "title": "Registros",
+    "subtitle": "Documentos de {{name}}",
+    "addTitle": "Añadir un documento",
+    "typeLabel": "Tipo de documento",
+    "camera": "Hacer foto",
+    "gallery": "Elegir foto",
+    "pdf": "Elegir PDF",
+    "emptyTitle": "Aún no hay documentos",
+    "emptyMessage": "Haz una foto de una receta o un informe para guardarlo seguro en un solo lugar.",
+    "loadErrorTitle": "No se pudieron cargar los documentos",
+    "loadErrorMessage": "Comprueba tu conexión e inténtalo de nuevo.",
+    "offlineTitle": "Sin conexión",
+    "offlineMessage": "Los documentos necesitan conexión a internet.",
+    "uploading": "Subiendo",
+    "uploaded": "Documento guardado",
+    "uploadError": "No se pudo subir. Inténtalo de nuevo.",
+    "sample": "Ejemplo",
+    "takenOn": "Tomado el {{date}}",
+    "addedOn": "Añadido el {{date}}",
+    "type": {
+      "prescription": "Receta",
+      "lab": "Informe de laboratorio",
+      "radiograph": "Radiografía",
+      "other": "Otro"
+    },
+    "errors": {
+      "tooLarge": "Este archivo supera los 8 MB",
+      "unsupported": "Solo se permiten archivos JPG, PNG y PDF",
+      "permissionCamera": "Se necesita acceso a la cámara. Puedes permitirlo en los ajustes del teléfono.",
+      "permissionPhotos": "Se necesita acceso a las fotos. Puedes permitirlo en los ajustes del teléfono.",
+      "rateLimited": "Demasiadas subidas. Inténtalo más tarde.",
+      "consentRequired": "Permite primero las subidas."
+    },
+    "consentTitle": "¿Permitir subir documentos?",
+    "consentBody": "Shifora guardará este archivo en almacenamiento privado. Solo tú puedes abrirlo y puedes borrarlo en cualquier momento.",
+    "consentAllow": "Permitir y subir",
+    "viewTitle": "Documento",
+    "openPdf": "Abrir PDF",
+    "delete": "Eliminar documento",
+    "deleteTitle": "¿Eliminar este documento?",
+    "deleteMessage": "El archivo se quitará de tus registros.",
+    "deleteConfirm": "Eliminar",
+    "deleted": "Documento eliminado",
+    "linkHint": "El enlace del archivo funciona unos minutos. Vuelve a abrir el documento para renovarlo.",
+    "previewError": "No se pudo mostrar la imagen.",
+    "notFound": "Este documento ya no existe.",
+    "home": "Registros",
+    "homeHint": "Recetas, informes y escáneres"
   }
 }

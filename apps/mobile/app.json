@@ -36,7 +36,14 @@
       ],
       "expo-sqlite",
       "expo-localization",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Shifora uses the camera only when you take a photo of a document.",
+          "photosPermission": "Shifora reads a photo only when you choose one to add to your records."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

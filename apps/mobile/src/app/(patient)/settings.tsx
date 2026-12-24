@@ -4,6 +4,7 @@ import {
   Monitor,
   Moon,
   Palette,
+  FolderOpen,
   ShieldCheck,
   Sun,
   UserRound,
@@ -81,6 +82,12 @@ export default function SettingsScreen() {
       </Reveal>
       <Reveal index={2}>
         <Card padded={false}>
+          <ListRow
+            icon={FolderOpen}
+            title={t('documents.home')}
+            subtitle={t('documents.homeHint')}
+            onPress={() => router.push('/records')}
+          />
           <ListRow
             icon={Users}
             title={t('settings.family')}

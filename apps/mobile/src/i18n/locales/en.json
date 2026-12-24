@@ -286,5 +286,55 @@
       "title": "Family alerts",
       "body": "A family member I choose may be told when I miss a dose."
     }
+  },
+  "documents": {
+    "title": "Records",
+    "subtitle": "Documents of {{name}}",
+    "addTitle": "Add a document",
+    "typeLabel": "Document type",
+    "camera": "Take photo",
+    "gallery": "Choose photo",
+    "pdf": "Choose PDF",
+    "emptyTitle": "No documents yet",
+    "emptyMessage": "Take a photo of a prescription or report to keep it safe in one place.",
+    "loadErrorTitle": "Could not load documents",
+    "loadErrorMessage": "Check your connection and try again.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Documents need an internet connection.",
+    "uploading": "Uploading",
+    "uploaded": "Document saved",
+    "uploadError": "Could not upload. Try again.",
+    "sample": "Sample",
+    "takenOn": "Taken on {{date}}",
+    "addedOn": "Added on {{date}}",
+    "type": {
+      "prescription": "Prescription",
+      "lab": "Lab report",
+      "radiograph": "Radiograph",
+      "other": "Other"
+    },
+    "errors": {
+      "tooLarge": "This file is larger than 8 MB",
+      "unsupported": "Only JPG, PNG and PDF files are allowed",
+      "permissionCamera": "Camera access is needed to take a photo. You can allow it in your phone settings.",
+      "permissionPhotos": "Photo access is needed to choose a picture. You can allow it in your phone settings.",
+      "rateLimited": "Too many uploads. Please try again later.",
+      "consentRequired": "Allow uploads first."
+    },
+    "consentTitle": "Allow document uploads?",
+    "consentBody": "Shifora will store this file in private storage. Only you can open it, and you can delete it at any time.",
+    "consentAllow": "Allow and upload",
+    "viewTitle": "Document",
+    "openPdf": "Open PDF",
+    "delete": "Delete document",
+    "deleteTitle": "Delete this document?",
+    "deleteMessage": "The file will be removed from your records.",
+    "deleteConfirm": "Delete",
+    "deleted": "Document deleted",
+    "linkHint": "The file link works for a few minutes. Reopen the document to refresh it.",
+    "previewError": "The picture could not be shown.",
+    "notFound": "This document no longer exists.",
+    "home": "Records",
+    "homeHint": "Prescriptions, reports and scans"
   }
 }

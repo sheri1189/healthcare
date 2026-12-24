@@ -286,5 +286,55 @@
       "title": "Aile uyarıları",
       "body": "Bir dozu kaçırdığımda seçtiğim bir aile üyesine haber verilebilir."
     }
+  },
+  "documents": {
+    "title": "Kayıtlar",
+    "subtitle": "{{name}} belgeleri",
+    "addTitle": "Belge ekle",
+    "typeLabel": "Belge türü",
+    "camera": "Fotoğraf çek",
+    "gallery": "Fotoğraf seç",
+    "pdf": "PDF seç",
+    "emptyTitle": "Henüz belge yok",
+    "emptyMessage": "Bir reçetenin veya raporun fotoğrafını çekerek tek yerde güvende tutun.",
+    "loadErrorTitle": "Belgeler yüklenemedi",
+    "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineMessage": "Belgeler internet bağlantısı gerektirir.",
+    "uploading": "Yükleniyor",
+    "uploaded": "Belge kaydedildi",
+    "uploadError": "Yüklenemedi. Tekrar deneyin.",
+    "sample": "Örnek",
+    "takenOn": "{{date}} tarihinde çekildi",
+    "addedOn": "{{date}} tarihinde eklendi",
+    "type": {
+      "prescription": "Reçete",
+      "lab": "Laboratuvar raporu",
+      "radiograph": "Röntgen",
+      "other": "Diğer"
+    },
+    "errors": {
+      "tooLarge": "Bu dosya 8 MB'tan büyük",
+      "unsupported": "Yalnızca JPG, PNG ve PDF dosyalarına izin verilir",
+      "permissionCamera": "Fotoğraf çekmek için kamera erişimi gerekir. Telefon ayarlarından izin verebilirsiniz.",
+      "permissionPhotos": "Resim seçmek için fotoğraf erişimi gerekir. Telefon ayarlarından izin verebilirsiniz.",
+      "rateLimited": "Çok fazla yükleme. Daha sonra tekrar deneyin.",
+      "consentRequired": "Önce yüklemelere izin verin."
+    },
+    "consentTitle": "Belge yüklemeye izin verilsin mi?",
+    "consentBody": "Shifora bu dosyayı özel depolamada saklar. Yalnızca siz açabilirsiniz ve istediğiniz zaman silebilirsiniz.",
+    "consentAllow": "İzin ver ve yükle",
+    "viewTitle": "Belge",
+    "openPdf": "PDF'yi aç",
+    "delete": "Belgeyi sil",
+    "deleteTitle": "Bu belge silinsin mi?",
+    "deleteMessage": "Dosya kayıtlarınızdan kaldırılacak.",
+    "deleteConfirm": "Sil",
+    "deleted": "Belge silindi",
+    "linkHint": "Dosya bağlantısı birkaç dakika çalışır. Yenilemek için belgeyi yeniden açın.",
+    "previewError": "Resim gösterilemedi.",
+    "notFound": "Bu belge artık yok.",
+    "home": "Kayıtlar",
+    "homeHint": "Reçeteler, raporlar ve taramalar"
   }
 }
