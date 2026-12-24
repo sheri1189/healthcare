@@ -81,7 +81,9 @@
     "vitals": "Mediciones",
     "vitalsHint": "Añade presión, azúcar y peso",
     "timeline": "Historial de salud",
-    "timelineHint": "Todo lo que añadiste, lo más reciente primero"
+    "timelineHint": "Todo lo que añadiste, lo más reciente primero",
+    "yourData": "Tus datos",
+    "yourDataHint": "Exportar o eliminar todo"
   },
   "theme": {
     "system": "Sistema",
@@ -653,5 +655,21 @@
       "qrTooLong": "Demasiado texto para un código QR. Acorta o desmarca campos.",
       "empty": "Rellena y marca al menos un campo"
     }
+  },
+  "account": {
+    "title": "Tus datos",
+    "exportHeading": "Descargar una copia",
+    "exportBody": "Obtén todo lo guardado en tu cuenta: perfiles, medicinas, historial de dosis, mediciones y detalles de documentos. Los archivos de los documentos no se incluyen, ábrelos uno a uno en Registros para guardarlos.",
+    "exportButton": "Exportar mis datos",
+    "exportTitle": "Exportación de datos de Shifora",
+    "exportError": "No se pudieron exportar tus datos. Revisa tu conexión e inténtalo de nuevo.",
+    "deleteHeading": "Eliminar cuenta",
+    "deleteBody": "Esto elimina de forma permanente tus perfiles, medicinas, historial de dosis, mediciones, documentos y consentimientos de nuestros servidores, y borra tu acceso. No se puede deshacer. La tarjeta de emergencia de este teléfono también se elimina.",
+    "deleteButton": "Eliminar mi cuenta",
+    "deleteError": "No se pudo eliminar tu cuenta. No se cambió nada. Inténtalo de nuevo.",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmBody": "Todo lo que guardaste en Shifora se borrará para siempre. Exporta una copia antes si quieres conservarla.",
+    "confirmAccept": "Eliminar todo",
+    "offline": "Conéctate a internet para exportar o eliminar tus datos."
   }
 }

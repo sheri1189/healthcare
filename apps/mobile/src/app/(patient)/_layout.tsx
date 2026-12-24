@@ -17,6 +17,7 @@ const TABS: TabDefinition[] = [
 ];
 
 const HIDDEN = [
+  'account',
   'consents',
   'document',
   'family',

@@ -4,6 +4,7 @@ import {
   Monitor,
   Moon,
   Palette,
+  Database,
   HeartPulse,
   History,
   LineChart,
@@ -107,6 +108,12 @@ export default function SettingsScreen() {
             title={t('settings.family')}
             subtitle={t('settings.familyHint')}
             onPress={() => router.push('/family')}
+          />
+          <ListRow
+            icon={Database}
+            title={t('settings.yourData')}
+            subtitle={t('settings.yourDataHint')}
+            onPress={() => router.push('/account')}
           />
           <ListRow
             icon={ShieldCheck}

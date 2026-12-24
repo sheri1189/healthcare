@@ -81,7 +81,9 @@
     "vitals": "Mesures",
     "vitalsHint": "Ajouter tension, glycémie et poids",
     "timeline": "Historique de santé",
-    "timelineHint": "Tout ce que vous avez ajouté, du plus récent au plus ancien"
+    "timelineHint": "Tout ce que vous avez ajouté, du plus récent au plus ancien",
+    "yourData": "Vos données",
+    "yourDataHint": "Tout exporter ou supprimer"
   },
   "theme": {
     "system": "Système",
@@ -653,5 +655,21 @@
       "qrTooLong": "Trop de texte pour un code QR. Raccourcissez ou décochez des champs.",
       "empty": "Remplissez et cochez au moins un champ"
     }
+  },
+  "account": {
+    "title": "Vos données",
+    "exportHeading": "Télécharger une copie",
+    "exportBody": "Obtenez tout ce qui est enregistré pour votre compte : profils, médicaments, historique des doses, mesures et détails des documents. Les fichiers des documents ne sont pas inclus, ouvrez-les un par un dans Dossiers pour les enregistrer.",
+    "exportButton": "Exporter mes données",
+    "exportTitle": "Export de données Shifora",
+    "exportError": "Impossible d'exporter vos données. Vérifiez votre connexion et réessayez.",
+    "deleteHeading": "Supprimer le compte",
+    "deleteBody": "Cela supprime définitivement vos profils, médicaments, historique des doses, mesures, documents et consentements de nos serveurs, et retire votre connexion. C'est irréversible. La carte d'urgence de ce téléphone est aussi supprimée.",
+    "deleteButton": "Supprimer mon compte",
+    "deleteError": "Impossible de supprimer votre compte. Rien n'a été modifié. Réessayez.",
+    "confirmTitle": "Supprimer votre compte ?",
+    "confirmBody": "Tout ce que vous avez enregistré dans Shifora sera effacé définitivement. Exportez d'abord une copie si vous souhaitez la conserver.",
+    "confirmAccept": "Tout supprimer",
+    "offline": "Connectez-vous à Internet pour exporter ou supprimer vos données."
   }
 }

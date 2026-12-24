@@ -81,7 +81,9 @@
     "vitals": "Vitals",
     "vitalsHint": "Add blood pressure, sugar and weight",
     "timeline": "Health timeline",
-    "timelineHint": "Everything you added, newest first"
+    "timelineHint": "Everything you added, newest first",
+    "yourData": "Your data",
+    "yourDataHint": "Export or delete everything"
   },
   "theme": {
     "system": "System",
@@ -653,5 +655,21 @@
       "qrTooLong": "Too much text for a QR code. Shorten or untick some fields.",
       "empty": "Fill in and tick at least one field"
     }
+  },
+  "account": {
+    "title": "Your data",
+    "exportHeading": "Download a copy",
+    "exportBody": "Get everything stored for your account: profiles, medicines, dose history, measurements and document details. Document files are not included, open each one in Records to save it.",
+    "exportButton": "Export my data",
+    "exportTitle": "Shifora data export",
+    "exportError": "Could not export your data. Check your connection and try again.",
+    "deleteHeading": "Delete account",
+    "deleteBody": "This permanently deletes your profiles, medicines, dose history, measurements, documents and consents from our servers, and removes your login. It cannot be undone. The emergency card on this phone is deleted too.",
+    "deleteButton": "Delete my account",
+    "deleteError": "Could not delete your account. Nothing was changed. Try again.",
+    "confirmTitle": "Delete your account?",
+    "confirmBody": "Everything you stored in Shifora will be erased for good. Export a copy first if you want to keep it.",
+    "confirmAccept": "Delete everything",
+    "offline": "Connect to the internet to export or delete your data."
   }
 }

@@ -20,6 +20,7 @@ from app.core.db import get_session
 from app.core.ratelimit import upload_limiter
 from app.main import create_app
 from app.models import Base
+from app.services.accounts import get_auth_admin
 from app.services.storage import get_file_store
 
 TEST_ENV = {
@@ -61,9 +62,25 @@ class MemoryFileStore:
         return f"memory://{path}?expires={seconds}"
 
 
+class FakeAuthAdmin:
+    def __init__(self) -> None:
+        self.deleted: list[UUID] = []
+        self.fail = False
+
+    async def delete_user(self, user_id: UUID) -> None:
+        if self.fail:
+            raise RuntimeError("auth unavailable")
+        self.deleted.append(user_id)
+
+
 @pytest.fixture
 def file_store() -> MemoryFileStore:
     return MemoryFileStore()
+
+
+@pytest.fixture
+def auth_admin() -> FakeAuthAdmin:
+    return FakeAuthAdmin()
 
 
 @pytest.fixture(autouse=True)
@@ -140,6 +157,7 @@ def application(
     signing_keys: tuple[Any, Any],
     session_factory: async_sessionmaker[AsyncSession],
     file_store: MemoryFileStore,
+    auth_admin: FakeAuthAdmin,
 ) -> FastAPI:
     trusted, _ = signing_keys
     app = create_app()
@@ -152,6 +170,7 @@ def application(
     app.dependency_overrides[get_token_verifier] = lambda: verifier
     app.dependency_overrides[get_session] = override_session
     app.dependency_overrides[get_file_store] = lambda: file_store
+    app.dependency_overrides[get_auth_admin] = lambda: auth_admin
     return app
 
 

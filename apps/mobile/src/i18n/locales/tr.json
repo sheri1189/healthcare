@@ -81,7 +81,9 @@
     "vitals": "Ölçümler",
     "vitalsHint": "Tansiyon, şeker ve kilo ekleyin",
     "timeline": "Sağlık geçmişi",
-    "timelineHint": "Eklediğiniz her şey, en yeni en üstte"
+    "timelineHint": "Eklediğiniz her şey, en yeni en üstte",
+    "yourData": "Verileriniz",
+    "yourDataHint": "Her şeyi dışa aktarın veya silin"
   },
   "theme": {
     "system": "Sistem",
@@ -653,5 +655,21 @@
       "qrTooLong": "QR kodu için çok fazla metin. Kısaltın veya bazı alanların işaretini kaldırın.",
       "empty": "En az bir alanı doldurup işaretleyin"
     }
+  },
+  "account": {
+    "title": "Verileriniz",
+    "exportHeading": "Kopya indir",
+    "exportBody": "Hesabınız için saklanan her şeyi alın: profiller, ilaçlar, doz geçmişi, ölçümler ve belge ayrıntıları. Belge dosyaları dahil değildir, kaydetmek için her birini Kayıtlar'da açın.",
+    "exportButton": "Verilerimi dışa aktar",
+    "exportTitle": "Shifora veri dışa aktarımı",
+    "exportError": "Verileriniz dışa aktarılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+    "deleteHeading": "Hesabı sil",
+    "deleteBody": "Bu işlem profillerinizi, ilaçlarınızı, doz geçmişinizi, ölçümlerinizi, belgelerinizi ve onaylarınızı sunucularımızdan kalıcı olarak siler ve girişinizi kaldırır. Geri alınamaz. Bu telefondaki acil durum kartı da silinir.",
+    "deleteButton": "Hesabımı sil",
+    "deleteError": "Hesabınız silinemedi. Hiçbir şey değişmedi. Tekrar deneyin.",
+    "confirmTitle": "Hesabınız silinsin mi?",
+    "confirmBody": "Shifora'da sakladığınız her şey kalıcı olarak silinecek. Saklamak istiyorsanız önce bir kopya dışa aktarın.",
+    "confirmAccept": "Her şeyi sil",
+    "offline": "Verilerinizi dışa aktarmak veya silmek için internete bağlanın."
   }
 }

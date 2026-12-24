@@ -132,3 +132,10 @@ class DoseSyncRequest(BaseModel):
 
 class DoseSyncResponse(BaseModel):
     results: list[DoseLogResult]
+
+
+class DoseLogRow(BaseModel):
+    medicine: str
+    due_at: datetime
+    status: Literal["taken", "skipped"]
+    acted_at: datetime | None

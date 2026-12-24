@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth import AuthUser, get_auth_user
@@ -9,7 +9,10 @@ from app.core.db import get_session
 from app.core.permissions import get_current_user
 from app.models.user import User
 from app.schemas.account import MeResponse, MeUpdate, OnboardRequest
+from app.services.accounts import AuthAdmin, erase_account, export_account, get_auth_admin
+from app.services.audit import record_audit
 from app.services.profiles import ensure_self_profile
+from app.services.storage import FileStore, get_file_store
 
 router = APIRouter(prefix="/me", tags=["account"])
 
@@ -70,3 +73,30 @@ async def update_me(
     await session.commit()
     await session.refresh(user)
     return _response(user, auth_user.email)
+
+
+@router.get("/export")
+async def export_me(
+    request: Request,
+    auth_user: Annotated[AuthUser, Depends(get_auth_user)],
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> dict[str, Any]:
+    payload = await export_account(session, user, auth_user.email)
+    record_audit(session, request, user.id, "account.export", "user", user.id)
+    await session.commit()
+    return payload
+
+
+@router.delete("", status_code=204)
+async def delete_me(
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    store: Annotated[FileStore, Depends(get_file_store)],
+    auth_admin: Annotated[AuthAdmin, Depends(get_auth_admin)],
+) -> Response:
+    record_audit(session, request, user.id, "account.delete", "user", user.id)
+    await erase_account(session, store, auth_admin, user)
+    await session.commit()
+    return Response(status_code=204)

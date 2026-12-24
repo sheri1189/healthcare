@@ -81,7 +81,9 @@
     "vitals": "Messwerte",
     "vitalsHint": "Blutdruck, Blutzucker und Gewicht eintragen",
     "timeline": "Gesundheitsverlauf",
-    "timelineHint": "Alles, was du hinzugefügt hast, neueste zuerst"
+    "timelineHint": "Alles, was du hinzugefügt hast, neueste zuerst",
+    "yourData": "Deine Daten",
+    "yourDataHint": "Alles exportieren oder löschen"
   },
   "theme": {
     "system": "System",
@@ -653,5 +655,21 @@
       "qrTooLong": "Zu viel Text für einen QR-Code. Kürze oder entferne Häkchen.",
       "empty": "Fülle mindestens ein Feld aus und hake es an"
     }
+  },
+  "account": {
+    "title": "Deine Daten",
+    "exportHeading": "Kopie herunterladen",
+    "exportBody": "Erhalte alles, was zu deinem Konto gespeichert ist: Profile, Medikamente, Einnahmeverlauf, Messwerte und Dokumentdetails. Dokumentdateien sind nicht enthalten, öffne sie einzeln unter Unterlagen, um sie zu speichern.",
+    "exportButton": "Meine Daten exportieren",
+    "exportTitle": "Shifora-Datenexport",
+    "exportError": "Export nicht möglich. Prüfe deine Verbindung und versuche es erneut.",
+    "deleteHeading": "Konto löschen",
+    "deleteBody": "Dadurch werden deine Profile, Medikamente, Einnahmeverläufe, Messwerte, Dokumente und Einwilligungen dauerhaft von unseren Servern gelöscht und dein Login entfernt. Das lässt sich nicht rückgängig machen. Die Notfallkarte auf diesem Handy wird ebenfalls gelöscht.",
+    "deleteButton": "Mein Konto löschen",
+    "deleteError": "Konto konnte nicht gelöscht werden. Es wurde nichts geändert. Versuche es erneut.",
+    "confirmTitle": "Konto löschen?",
+    "confirmBody": "Alles, was du in Shifora gespeichert hast, wird endgültig gelöscht. Exportiere vorher eine Kopie, wenn du sie behalten möchtest.",
+    "confirmAccept": "Alles löschen",
+    "offline": "Verbinde dich mit dem Internet, um deine Daten zu exportieren oder zu löschen."
   }
 }
