@@ -1,5 +1,8 @@
+from app.models.audit import AuditLog
 from app.models.base import Base
+from app.models.consent import Consent
 from app.models.job import Job
+from app.models.profile import Profile
 from app.models.user import User
 
-__all__ = ["Base", "Job", "User"]
+__all__ = ["AuditLog", "Base", "Consent", "Job", "Profile", "User"]

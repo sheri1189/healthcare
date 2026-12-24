@@ -9,6 +9,7 @@ from app.core.db import get_session
 from app.core.permissions import get_current_user
 from app.models.user import User
 from app.schemas.account import MeResponse, MeUpdate, OnboardRequest
+from app.services.profiles import ensure_self_profile
 
 router = APIRouter(prefix="/me", tags=["account"])
 
@@ -48,6 +49,8 @@ async def onboard(
         age_confirmed_at=datetime.now(UTC),
     )
     session.add(user)
+    await session.flush()
+    await ensure_self_profile(session, user, auth_user.email)
     await session.commit()
     await session.refresh(user)
     return _response(user, auth_user.email)
