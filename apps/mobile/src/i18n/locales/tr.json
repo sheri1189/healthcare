@@ -30,7 +30,11 @@
     "welcomeSubtitle": "Bakımınız, sakin tek bir yerde.",
     "settingsLabel": "Ayarları aç",
     "emergencyTitle": "Acil yardım",
-    "emergencySubtitle": "1122 veya 115'i istediğiniz zaman arayın"
+    "emergencySubtitle": "1122 veya 115'i istediğiniz zaman arayın",
+    "greetingMorning": "Günaydın",
+    "greetingAfternoon": "İyi günler",
+    "greetingEvening": "İyi akşamlar",
+    "greetingSubtitle": "Bakımınız tek bir sakin yerde."
   },
   "settings": {
     "title": "Ayarlar",
@@ -38,7 +42,9 @@
     "language": "Dil",
     "languageHint": "Uygulama dili ve okuma yönü",
     "account": "Hesap",
-    "signedInAs": "{{email}} olarak giriş yapıldı"
+    "signedInAs": "{{email}} olarak giriş yapıldı",
+    "diagnostics": "Tanılama",
+    "diagnosticsHint": "Uygulamanın sunucuya ulaştığını kontrol edin"
   },
   "theme": {
     "system": "Sistem",

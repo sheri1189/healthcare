@@ -30,7 +30,11 @@
     "welcomeSubtitle": "Your care, in one calm place.",
     "settingsLabel": "Open settings",
     "emergencyTitle": "Emergency help",
-    "emergencySubtitle": "Call 1122 or 115 any time"
+    "emergencySubtitle": "Call 1122 or 115 any time",
+    "greetingMorning": "Good morning",
+    "greetingAfternoon": "Good afternoon",
+    "greetingEvening": "Good evening",
+    "greetingSubtitle": "Your care, in one calm place."
   },
   "settings": {
     "title": "Settings",
@@ -38,7 +42,9 @@
     "language": "Language",
     "languageHint": "App language and reading direction",
     "account": "Account",
-    "signedInAs": "Signed in as {{email}}"
+    "signedInAs": "Signed in as {{email}}",
+    "diagnostics": "Diagnostics",
+    "diagnosticsHint": "Check that the app can reach the server"
   },
   "theme": {
     "system": "System",

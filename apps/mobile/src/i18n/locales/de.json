@@ -30,7 +30,11 @@
     "welcomeSubtitle": "Ihre Versorgung an einem ruhigen Ort.",
     "settingsLabel": "Einstellungen öffnen",
     "emergencyTitle": "Notfallhilfe",
-    "emergencySubtitle": "Rufen Sie jederzeit 1122 oder 115 an"
+    "emergencySubtitle": "Rufen Sie jederzeit 1122 oder 115 an",
+    "greetingMorning": "Guten Morgen",
+    "greetingAfternoon": "Guten Tag",
+    "greetingEvening": "Guten Abend",
+    "greetingSubtitle": "Ihre Gesundheit, an einem ruhigen Ort."
   },
   "settings": {
     "title": "Einstellungen",
@@ -38,7 +42,9 @@
     "language": "Sprache",
     "languageHint": "App-Sprache und Leserichtung",
     "account": "Konto",
-    "signedInAs": "Angemeldet als {{email}}"
+    "signedInAs": "Angemeldet als {{email}}",
+    "diagnostics": "Diagnose",
+    "diagnosticsHint": "Prüfen, ob die App den Server erreicht"
   },
   "theme": {
     "system": "System",

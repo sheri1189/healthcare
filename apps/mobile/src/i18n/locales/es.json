@@ -30,7 +30,11 @@
     "welcomeSubtitle": "Tu atención, en un solo lugar tranquilo.",
     "settingsLabel": "Abrir ajustes",
     "emergencyTitle": "Ayuda de emergencia",
-    "emergencySubtitle": "Llama al 1122 o al 115 en cualquier momento"
+    "emergencySubtitle": "Llama al 1122 o al 115 en cualquier momento",
+    "greetingMorning": "Buenos días",
+    "greetingAfternoon": "Buenas tardes",
+    "greetingEvening": "Buenas noches",
+    "greetingSubtitle": "Tu cuidado, en un solo lugar tranquilo."
   },
   "settings": {
     "title": "Ajustes",
@@ -38,7 +42,9 @@
     "language": "Idioma",
     "languageHint": "Idioma de la app y dirección de lectura",
     "account": "Cuenta",
-    "signedInAs": "Sesión iniciada como {{email}}"
+    "signedInAs": "Sesión iniciada como {{email}}",
+    "diagnostics": "Diagnóstico",
+    "diagnosticsHint": "Comprueba que la app llega al servidor"
   },
   "theme": {
     "system": "Sistema",

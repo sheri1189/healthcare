@@ -30,7 +30,11 @@
     "welcomeSubtitle": "Vos soins, dans un seul endroit serein.",
     "settingsLabel": "Ouvrir les réglages",
     "emergencyTitle": "Aide d'urgence",
-    "emergencySubtitle": "Appelez le 1122 ou le 115 à tout moment"
+    "emergencySubtitle": "Appelez le 1122 ou le 115 à tout moment",
+    "greetingMorning": "Bonjour",
+    "greetingAfternoon": "Bon après-midi",
+    "greetingEvening": "Bonsoir",
+    "greetingSubtitle": "Vos soins, dans un endroit calme."
   },
   "settings": {
     "title": "Réglages",
@@ -38,7 +42,9 @@
     "language": "Langue",
     "languageHint": "Langue de l'application et sens de lecture",
     "account": "Compte",
-    "signedInAs": "Connecté en tant que {{email}}"
+    "signedInAs": "Connecté en tant que {{email}}",
+    "diagnostics": "Diagnostic",
+    "diagnosticsHint": "Vérifier que l'application joint le serveur"
   },
   "theme": {
     "system": "Système",

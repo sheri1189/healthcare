@@ -11,9 +11,11 @@ import {
   Reveal,
   Screen,
   ScreenHeader,
+  SectionHeader,
   SegmentedControl,
   Text,
 } from '@/components/ui';
+import { HealthCard } from '@/features/health/HealthCard';
 import { useSession } from '@/stores/session';
 import { THEME_PREFERENCES, type ThemePreference } from '@/stores/settings';
 import { spacing } from '@/theme/tokens';
@@ -87,6 +89,15 @@ export default function SettingsScreen() {
           />
         </Card>
       </Reveal>
+      <Reveal index={3}>
+        <View style={styles.diagnostics}>
+          <SectionHeader title={t('settings.diagnostics')} />
+          <Text variant="small" tone="secondary">
+            {t('settings.diagnosticsHint')}
+          </Text>
+          <HealthCard />
+        </View>
+      </Reveal>
     </Screen>
   );
 }
@@ -95,6 +106,9 @@ const styles = StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.md,
+  },
+  diagnostics: {
     gap: spacing.md,
   },
   sectionText: {

@@ -30,7 +30,11 @@
     "welcomeSubtitle": "رعايتك في مكان واحد هادئ.",
     "settingsLabel": "فتح الإعدادات",
     "emergencyTitle": "مساعدة طارئة",
-    "emergencySubtitle": "اتصل بالرقم 1122 أو 115 في أي وقت"
+    "emergencySubtitle": "اتصل بالرقم 1122 أو 115 في أي وقت",
+    "greetingMorning": "صباح الخير",
+    "greetingAfternoon": "مساء الخير",
+    "greetingEvening": "مساء الخير",
+    "greetingSubtitle": "رعايتك في مكان واحد وهادئ."
   },
   "settings": {
     "title": "الإعدادات",
@@ -38,7 +42,9 @@
     "language": "اللغة",
     "languageHint": "لغة التطبيق واتجاه القراءة",
     "account": "الحساب",
-    "signedInAs": "تم تسجيل الدخول باسم {{email}}"
+    "signedInAs": "تم تسجيل الدخول باسم {{email}}",
+    "diagnostics": "التشخيص",
+    "diagnosticsHint": "تحقق من وصول التطبيق إلى الخادم"
   },
   "theme": {
     "system": "النظام",

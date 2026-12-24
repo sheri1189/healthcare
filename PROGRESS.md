@@ -22,7 +22,7 @@ Status words: DONE, IN PROGRESS, TODO. A second column says whether the user has
 | 1.1 Auth | Supabase auth, JWT verify, `/me`, onboarding, auth screens | DONE | CONFIRMED (login) |
 | B1 Design system | Button variants, Badge, Input presets, PasswordInput, ProgressRing, skeletons | DONE | NOT TESTED ON PHONE |
 | B2 Auth screens | Branded scaffold, 6-box code input, keyboard handling | DONE | NOT TESTED ON PHONE |
-| B3 Home and Settings | Home without server card, Diagnostics row in Settings | TODO | NOT TESTED ON PHONE |
+| B3 Home and Settings | Home without server card, Diagnostics row in Settings | DONE | NOT TESTED ON PHONE |
 | C1 Profiles and consents | Migration 0003, `/profiles`, `/consents`, audit log, family screens, switcher, consent screen | TODO | NOT TESTED ON PHONE |
 | C2 Documents | Migration 0004, storage, upload, viewer, delete, tier guard | TODO | NOT TESTED ON PHONE |
 | C3 Medicines and reminders | Migration 0005, presets, local notifications, dose logging, sync | TODO | NOT TESTED ON PHONE |

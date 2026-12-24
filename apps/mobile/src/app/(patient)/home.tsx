@@ -14,9 +14,14 @@ import {
   Text,
 } from '@/components/ui';
 import { APP_NAME } from '@/config/app';
-import { HealthCard } from '@/features/health/HealthCard';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+
+const greetingKey = (hour: number): string => {
+  if (hour < 12) return 'home.greetingMorning';
+  if (hour < 18) return 'home.greetingAfternoon';
+  return 'home.greetingEvening';
+};
 
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -46,17 +51,13 @@ export default function HomeScreen() {
       <Reveal index={0}>
         <GradientCard>
           <Text variant="title" weight="bold" tone="onPrimary" accessibilityRole="header">
-            {t('home.welcome', { appName: APP_NAME })}
+            {t(greetingKey(new Date().getHours()))}
           </Text>
-          <Text tone="onPrimary">{t('home.welcomeSubtitle')}</Text>
+          <Text tone="onPrimary">{t('home.greetingSubtitle')}</Text>
         </GradientCard>
       </Reveal>
 
       <Reveal index={1}>
-        <HealthCard />
-      </Reveal>
-
-      <Reveal index={2}>
         <Card padded={false} elevated="sm">
           <ListRow
             icon={Siren}
