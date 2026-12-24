@@ -736,5 +736,22 @@
       "duplicateBody": "{{names}} aynı etken maddeyi içeriyor olabilir. İkisini de almadan önce bir eczacıya danış.",
       "duplicateSample": "Bu kontrol tam bir ilaç veritabanı değil, küçük bir örnek liste kullanır."
     }
+  },
+  "speech": {
+    "title": "Sesli oku",
+    "play": "Dinle",
+    "stop": "Durdur",
+    "noVoice": "Bu telefonda {{language}} için ses yok. Lütfen yukarıdaki büyük yazıyı oku.",
+    "note": "Onayladığın bilgilerden okunur. Başka bir şey eklenmez.",
+    "medicine": "İlaç: {{name}}.",
+    "strength": "Güç: {{strength}}.",
+    "how": "Girdiğin gibi: {{how}}.",
+    "frequencyAt": "{{frequency}}, saat {{times}}",
+    "everyHours": "Her {{hours}} saatte bir",
+    "everyHoursAt": "Her {{hours}} saatte bir, {{times}} itibarıyla",
+    "weeklyAt": "Haftada bir, {{day}} günü saat {{times}}",
+    "timing": "Zamanlama: {{timing}}.",
+    "duration": "{{days}} gün boyunca.",
+    "closing": "Lütfen bunu kâğıt reçetenle karşılaştır."
   }
 }

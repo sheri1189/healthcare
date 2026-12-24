@@ -736,5 +736,22 @@
       "duplicateBody": "{{names}} pueden contener el mismo ingrediente. Pregunta a un farmacéutico antes de tomar ambos.",
       "duplicateSample": "Esta comprobación usa una lista de ejemplo pequeña, no una base de datos completa de medicamentos."
     }
+  },
+  "speech": {
+    "title": "Leer en voz alta",
+    "play": "Escuchar",
+    "stop": "Detener",
+    "noVoice": "Este teléfono no tiene voz para {{language}}. Lee el texto grande de arriba.",
+    "note": "Se lee a partir de los datos que confirmaste. No se añade nada más.",
+    "medicine": "Medicamento: {{name}}.",
+    "strength": "Concentración: {{strength}}.",
+    "how": "Tal como lo introdujiste: {{how}}.",
+    "frequencyAt": "{{frequency}}, a las {{times}}",
+    "everyHours": "Cada {{hours}} horas",
+    "everyHoursAt": "Cada {{hours}} horas, desde las {{times}}",
+    "weeklyAt": "Una vez a la semana, el {{day}} a las {{times}}",
+    "timing": "Momento: {{timing}}.",
+    "duration": "Durante {{days}} días.",
+    "closing": "Comprueba esto con tu receta en papel."
   }
 }

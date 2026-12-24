@@ -736,5 +736,22 @@
       "duplicateBody": "{{names}} enthalten möglicherweise denselben Wirkstoff. Bitte frage eine Apotheke, bevor du beide einnimmst.",
       "duplicateSample": "Diese Prüfung nutzt eine kleine Beispielliste, keine vollständige Arzneimitteldatenbank."
     }
+  },
+  "speech": {
+    "title": "Vorlesen",
+    "play": "Anhören",
+    "stop": "Stopp",
+    "noVoice": "Dieses Telefon hat keine Stimme für {{language}}. Bitte lies den großen Text oben.",
+    "note": "Vorgelesen aus den Angaben, die du bestätigt hast. Es wird nichts hinzugefügt.",
+    "medicine": "Medikament: {{name}}.",
+    "strength": "Stärke: {{strength}}.",
+    "how": "So wie du es eingegeben hast: {{how}}.",
+    "frequencyAt": "{{frequency}}, um {{times}}",
+    "everyHours": "Alle {{hours}} Stunden",
+    "everyHoursAt": "Alle {{hours}} Stunden, ab {{times}}",
+    "weeklyAt": "Einmal pro Woche, {{day}} um {{times}}",
+    "timing": "Zeitpunkt: {{timing}}.",
+    "duration": "Für {{days}} Tage.",
+    "closing": "Bitte prüfe das anhand deines Rezepts auf Papier."
   }
 }

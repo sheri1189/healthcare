@@ -26,6 +26,7 @@ import { flattenMedicines } from '@/features/medicines/schema';
 import { getLocalStore } from '@/features/medicines/store';
 import type { LocalDoseLog } from '@/features/medicines/localStore';
 import { buildDoses } from '@/features/medicines/useTodayDoses';
+import { ReadAloud } from '@/features/speech/ReadAloud';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useFormat } from '@/i18n/format';
 import { spacing } from '@/theme/tokens';
@@ -152,6 +153,9 @@ export default function MedicineScreen() {
             </Card>
           </Reveal>
           <Reveal index={1}>
+            <ReadAloud item={item} />
+          </Reveal>
+          <Reveal index={2}>
             <View style={styles.list}>
               <SectionHeader title={t('medicines.detail.history')} />
               {history.length === 0 ? (

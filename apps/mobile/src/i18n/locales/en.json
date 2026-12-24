@@ -736,5 +736,22 @@
       "duplicateBody": "{{names}} may contain the same ingredient. Please ask a pharmacist before taking both.",
       "duplicateSample": "This check uses a small sample list, not a full medicine database."
     }
+  },
+  "speech": {
+    "title": "Read aloud",
+    "play": "Listen",
+    "stop": "Stop",
+    "noVoice": "This phone has no voice for {{language}}. Please read the large text above.",
+    "note": "Read from the details you confirmed. It adds nothing else.",
+    "medicine": "Medicine: {{name}}.",
+    "strength": "Strength: {{strength}}.",
+    "how": "As you entered it: {{how}}.",
+    "frequencyAt": "{{frequency}}, at {{times}}",
+    "everyHours": "Every {{hours}} hours",
+    "everyHoursAt": "Every {{hours}} hours, starting at {{times}}",
+    "weeklyAt": "Once a week, on {{day}} at {{times}}",
+    "timing": "Timing: {{timing}}.",
+    "duration": "For {{days}} days.",
+    "closing": "Please check this against your paper prescription."
   }
 }

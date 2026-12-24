@@ -736,5 +736,22 @@
       "duplicateBody": "{{names}} peuvent contenir la même substance. Demandez conseil à un pharmacien avant de prendre les deux.",
       "duplicateSample": "Cette vérification utilise une petite liste d'exemple, pas une base de médicaments complète."
     }
+  },
+  "speech": {
+    "title": "Lecture à voix haute",
+    "play": "Écouter",
+    "stop": "Arrêter",
+    "noVoice": "Ce téléphone n'a pas de voix pour {{language}}. Veuillez lire le texte agrandi ci-dessus.",
+    "note": "Lu d'après les détails que vous avez confirmés. Rien n'est ajouté.",
+    "medicine": "Médicament : {{name}}.",
+    "strength": "Dosage indiqué : {{strength}}.",
+    "how": "Tel que vous l'avez saisi : {{how}}.",
+    "frequencyAt": "{{frequency}}, à {{times}}",
+    "everyHours": "Toutes les {{hours}} heures",
+    "everyHoursAt": "Toutes les {{hours}} heures, à partir de {{times}}",
+    "weeklyAt": "Une fois par semaine, le {{day}} à {{times}}",
+    "timing": "Moment : {{timing}}.",
+    "duration": "Pendant {{days}} jours.",
+    "closing": "Veuillez vérifier avec votre ordonnance papier."
   }
 }

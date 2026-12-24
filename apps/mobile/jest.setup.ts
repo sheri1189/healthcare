@@ -72,3 +72,9 @@ Object.defineProperty(globalThis, 'localStorage', {
     clear: () => memory.clear(),
   },
 });
+
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(() => Promise.resolve()),
+  getAvailableVoicesAsync: jest.fn(() => Promise.resolve([])),
+}));
