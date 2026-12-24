@@ -6,6 +6,7 @@ from app.models.extraction import Extraction
 from app.models.job import Job
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
+from app.models.reference import MedicineRef
 from app.models.user import User
 from app.models.vital import Vital
 
@@ -18,6 +19,7 @@ __all__ = [
     "DoseSchedule",
     "Extraction",
     "Job",
+    "MedicineRef",
     "Prescription",
     "PrescriptionItem",
     "Profile",

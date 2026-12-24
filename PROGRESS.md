@@ -41,7 +41,7 @@ Phase 1 is code complete but NOT confirmed on a phone, so it is not marked verif
 | Step | Scope | Status | Phone |
 |---|---|---|---|
 | P2-A AI backend | Migration 0007, DocumentExtractor (Gemini + Mock), JSON schema, hash cache, daily cap, jobs table + APScheduler retries, tier guard, sample documents | DONE | NOT TESTED ON PHONE |
-| P2-B Duplicate salt rule | Curated sample medicine table (migration 0008), rule-based check | TODO | NOT TESTED ON PHONE |
+| P2-B Duplicate salt rule | Curated sample medicine table (migration 0008), rule-based check | DONE | NOT TESTED ON PHONE |
 | P2-C Scan, review and confirm | AI consent, sample picker, capture, extract, review beside image, confirm each medicine | TODO | NOT TESTED ON PHONE |
 | P2-D Read aloud | expo-speech templates in six languages, large-text fallback | TODO | NOT TESTED ON PHONE |
 | P2-E Follow-ups | Migration 0009, day 3, 7, 14 check-ins, local notification | TODO | NOT TESTED ON PHONE |
