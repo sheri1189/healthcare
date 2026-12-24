@@ -13,6 +13,10 @@ def test_tables_registered() -> None:
         "consents",
         "audit_logs",
         "documents",
+        "prescriptions",
+        "prescription_items",
+        "dose_schedules",
+        "dose_logs",
     }
 
 
