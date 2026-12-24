@@ -6,7 +6,14 @@ from app.models import Base, Job, User
 
 
 def test_tables_registered() -> None:
-    assert set(Base.metadata.tables) == {"users", "jobs", "profiles", "consents", "audit_logs"}
+    assert set(Base.metadata.tables) == {
+        "users",
+        "jobs",
+        "profiles",
+        "consents",
+        "audit_logs",
+        "documents",
+    }
 
 
 def test_users_columns() -> None:

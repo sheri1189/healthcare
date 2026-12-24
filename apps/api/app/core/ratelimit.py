@@ -1,0 +1,28 @@
+import time
+from collections import defaultdict, deque
+from uuid import UUID
+
+from app.core.errors import ApiError
+
+
+class RateLimiter:
+    def __init__(self, limit: int, window_seconds: int, code: str) -> None:
+        self._limit = limit
+        self._window = window_seconds
+        self._code = code
+        self._hits: dict[UUID, deque[float]] = defaultdict(deque)
+
+    def check(self, user_id: UUID) -> None:
+        now = time.monotonic()
+        hits = self._hits[user_id]
+        while hits and now - hits[0] > self._window:
+            hits.popleft()
+        if len(hits) >= self._limit:
+            raise ApiError(429, self._code, "Too many requests. Please try again later")
+        hits.append(now)
+
+    def reset(self) -> None:
+        self._hits.clear()
+
+
+upload_limiter = RateLimiter(limit=20, window_seconds=3600, code="upload_rate_limited")

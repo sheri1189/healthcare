@@ -4,7 +4,7 @@ from app import __version__
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
-from app.routers import consents, health, me, profiles
+from app.routers import consents, documents, health, me, profiles
 
 API_PREFIX = "/api/v1"
 
@@ -18,6 +18,7 @@ def create_app() -> FastAPI:
     application.include_router(me.router, prefix=API_PREFIX)
     application.include_router(profiles.router, prefix=API_PREFIX)
     application.include_router(consents.router, prefix=API_PREFIX)
+    application.include_router(documents.router, prefix=API_PREFIX)
     return application
 
 

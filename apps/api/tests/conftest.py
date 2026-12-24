@@ -17,8 +17,10 @@ from sqlalchemy.pool import StaticPool
 from app.core.auth import TokenVerifier, get_token_verifier
 from app.core.config import get_settings
 from app.core.db import get_session
+from app.core.ratelimit import upload_limiter
 from app.main import create_app
 from app.models import Base
+from app.services.storage import get_file_store
 
 TEST_ENV = {
     "DATABASE_URL": "",
@@ -43,6 +45,30 @@ class StaticJwksClient(PyJWKClient):
 
     def get_signing_key_from_jwt(self, token: str | bytes) -> Any:
         return SimpleNamespace(key=self._public_key)
+
+
+class MemoryFileStore:
+    def __init__(self) -> None:
+        self.files: dict[str, tuple[bytes, str]] = {}
+
+    async def put(self, path: str, data: bytes, mime: str) -> None:
+        self.files[path] = (data, mime)
+
+    async def remove(self, path: str) -> None:
+        self.files.pop(path, None)
+
+    async def signed_url(self, path: str, seconds: int = 300) -> str:
+        return f"memory://{path}?expires={seconds}"
+
+
+@pytest.fixture
+def file_store() -> MemoryFileStore:
+    return MemoryFileStore()
+
+
+@pytest.fixture(autouse=True)
+def reset_limiters() -> None:
+    upload_limiter.reset()
 
 
 @pytest.fixture(autouse=True)
@@ -113,6 +139,7 @@ async def session_factory() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
 def application(
     signing_keys: tuple[Any, Any],
     session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
 ) -> FastAPI:
     trusted, _ = signing_keys
     app = create_app()
@@ -124,6 +151,7 @@ def application(
 
     app.dependency_overrides[get_token_verifier] = lambda: verifier
     app.dependency_overrides[get_session] = override_session
+    app.dependency_overrides[get_file_store] = lambda: file_store
     return app
 
 
