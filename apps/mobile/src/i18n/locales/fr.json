@@ -44,7 +44,11 @@
     "account": "Compte",
     "signedInAs": "Connecté en tant que {{email}}",
     "diagnostics": "Diagnostic",
-    "diagnosticsHint": "Vérifier que l'application joint le serveur"
+    "diagnosticsHint": "Vérifier que l'application joint le serveur",
+    "family": "Profils familiaux",
+    "familyHint": "Ajouter et gérer des proches",
+    "privacy": "Confidentialité et consentements",
+    "privacyHint": "Choisir ce que Shifora peut faire"
   },
   "theme": {
     "system": "Système",
@@ -171,5 +175,116 @@
     },
     "haveAccount": "Vous avez déjà un compte ?",
     "codeHint": "Saisissez ou collez le code à 6 chiffres."
+  },
+  "profiles": {
+    "title": "Famille",
+    "subtitle": "Les personnes dont vous gérez le dossier de santé",
+    "add": "Ajouter un proche",
+    "edit": "Modifier le profil",
+    "editTitle": "Modifier le profil",
+    "newTitle": "Nouveau proche",
+    "emptyTitle": "Aucun proche pour l'instant",
+    "emptyMessage": "Ajoutez un parent, un enfant ou toute personne dont vous prenez soin. Leurs dossiers restent séparés.",
+    "you": "Vous",
+    "switcherTitle": "Dossiers de qui ?",
+    "switcherLabel": "Changer de profil. Actuel : {{name}}",
+    "loadErrorTitle": "Impossible de charger la famille",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "Les profils familiaux nécessitent une connexion internet.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement",
+    "delete": "Retirer cette personne",
+    "deleteTitle": "Retirer ce profil ?",
+    "deleteMessage": "Ses dossiers seront masqués dans l'application. Impossible d'annuler depuis le téléphone.",
+    "deleteConfirm": "Retirer",
+    "saved": "Profil enregistré",
+    "removed": "Profil retiré",
+    "saveError": "Enregistrement impossible. Réessayez.",
+    "relation": {
+      "self": "Moi",
+      "spouse": "Conjoint",
+      "child": "Enfant",
+      "parent": "Parent",
+      "sibling": "Frère ou sœur",
+      "other": "Autre"
+    },
+    "sex": {
+      "female": "Femme",
+      "male": "Homme",
+      "other": "Autre"
+    },
+    "fields": {
+      "name": "Nom complet",
+      "relation": "Lien",
+      "birthDate": "Date de naissance",
+      "sex": "Sexe",
+      "bloodGroup": "Groupe sanguin",
+      "allergies": "Allergies",
+      "conditions": "Problèmes de santé",
+      "contactName": "Nom du contact d'urgence",
+      "contactPhone": "Téléphone du contact d'urgence"
+    },
+    "placeholders": {
+      "name": "Comme sur sa pièce d'identité",
+      "birthDate": "AAAA-MM-JJ",
+      "allergies": "Par exemple : poussière, pénicilline",
+      "conditions": "Seulement ce que le médecin a dit",
+      "contactName": "Qui appeler",
+      "contactPhone": "03XX XXXXXXX",
+      "select": "Choisir"
+    },
+    "hints": {
+      "list": "Séparez les éléments par des virgules",
+      "conditions": "Vous le saisissez vous-même. Shifora ne pose aucun diagnostic."
+    },
+    "errors": {
+      "nameRequired": "Saisissez un nom",
+      "relationRequired": "Choisissez un lien",
+      "birthInvalid": "Utilisez le format AAAA-MM-JJ",
+      "birthFuture": "La date de naissance ne peut pas être dans le futur",
+      "underage": "Vous devez avoir 18 ans ou plus pour votre propre profil",
+      "tooMany": "Trop d'éléments",
+      "phoneInvalid": "Saisissez un numéro valide",
+      "contactIncomplete": "Saisissez le nom et le téléphone"
+    },
+    "years_zero": "{{count}} ans",
+    "years_one": "{{count}} an",
+    "years_two": "{{count}} ans",
+    "years_few": "{{count}} ans",
+    "years_many": "{{count}} ans",
+    "years_other": "{{count}} ans"
+  },
+  "consents": {
+    "title": "Confidentialité et consentements",
+    "intro": "Vous décidez de ce que Shifora peut faire de vos dossiers. Vous pouvez changer d'avis à tout moment.",
+    "allow": "Autoriser",
+    "withdraw": "Retirer",
+    "granted": "Autorisé",
+    "notGranted": "Non autorisé",
+    "loadErrorTitle": "Impossible de charger les consentements",
+    "offlineMessage": "Les consentements nécessitent une connexion internet.",
+    "updated": "Consentement mis à jour",
+    "updateError": "Mise à jour impossible. Réessayez.",
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "body": "J'accepte les conditions d'utilisation de Shifora."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "body": "J'ai lu comment Shifora stocke et protège mes données."
+    },
+    "upload_documents": {
+      "title": "Importer des documents",
+      "body": "Shifora peut conserver des photos et fichiers de mes documents dans un espace privé pour que je puisse les revoir."
+    },
+    "share_record": {
+      "title": "Partager des dossiers",
+      "body": "Je peux créer des liens limités dans le temps pour partager un dossier avec la personne de mon choix."
+    },
+    "caregiver_alerts": {
+      "title": "Alertes famille",
+      "body": "Un proche que je choisis peut être prévenu quand j'oublie une dose."
+    }
   }
 }

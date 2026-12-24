@@ -1,4 +1,14 @@
-import { Languages, LogOut, Monitor, Moon, Palette, Sun, UserRound } from 'lucide-react-native';
+import {
+  Languages,
+  LogOut,
+  Monitor,
+  Moon,
+  Palette,
+  ShieldCheck,
+  Sun,
+  UserRound,
+  Users,
+} from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -8,6 +18,7 @@ import {
   Card,
   Icon,
   LanguageSwitcher,
+  ListRow,
   Reveal,
   Screen,
   ScreenHeader,
@@ -69,6 +80,22 @@ export default function SettingsScreen() {
         </Card>
       </Reveal>
       <Reveal index={2}>
+        <Card padded={false}>
+          <ListRow
+            icon={Users}
+            title={t('settings.family')}
+            subtitle={t('settings.familyHint')}
+            onPress={() => router.push('/family')}
+          />
+          <ListRow
+            icon={ShieldCheck}
+            title={t('settings.privacy')}
+            subtitle={t('settings.privacyHint')}
+            onPress={() => router.push('/consents')}
+          />
+        </Card>
+      </Reveal>
+      <Reveal index={3}>
         <Card>
           <View style={styles.sectionHeader}>
             <Icon icon={UserRound} tone="brand" />
@@ -89,7 +116,7 @@ export default function SettingsScreen() {
           />
         </Card>
       </Reveal>
-      <Reveal index={3}>
+      <Reveal index={4}>
         <View style={styles.diagnostics}>
           <SectionHeader title={t('settings.diagnostics')} />
           <Text variant="small" tone="secondary">

@@ -7,6 +7,9 @@ const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn() }),
 }));
+jest.mock('@/features/profiles/ProfileSwitcher', () => ({
+  ProfileSwitcher: () => null,
+}));
 jest.mock('@/lib/useNetwork', () => ({
   useNetwork: () => ({ isOffline: false }),
 }));

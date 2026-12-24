@@ -44,7 +44,11 @@
     "account": "Cuenta",
     "signedInAs": "Sesión iniciada como {{email}}",
     "diagnostics": "Diagnóstico",
-    "diagnosticsHint": "Comprueba que la app llega al servidor"
+    "diagnosticsHint": "Comprueba que la app llega al servidor",
+    "family": "Perfiles familiares",
+    "familyHint": "Añadir y gestionar familiares",
+    "privacy": "Privacidad y consentimientos",
+    "privacyHint": "Elige qué puede hacer Shifora"
   },
   "theme": {
     "system": "Sistema",
@@ -171,5 +175,116 @@
     },
     "haveAccount": "¿Ya tienes una cuenta?",
     "codeHint": "Escribe o pega el código de 6 dígitos."
+  },
+  "profiles": {
+    "title": "Familia",
+    "subtitle": "Personas cuyos registros de salud gestionas",
+    "add": "Añadir familiar",
+    "edit": "Editar perfil",
+    "editTitle": "Editar perfil",
+    "newTitle": "Nuevo familiar",
+    "emptyTitle": "Aún no hay familiares",
+    "emptyMessage": "Añade a un padre, un hijo o a quien cuides. Sus registros se mantienen separados.",
+    "you": "Tú",
+    "switcherTitle": "¿Registros de quién?",
+    "switcherLabel": "Cambiar perfil. Actual: {{name}}",
+    "loadErrorTitle": "No se pudo cargar la familia",
+    "loadErrorMessage": "Comprueba tu conexión e inténtalo de nuevo.",
+    "offlineTitle": "Sin conexión",
+    "offlineMessage": "Los perfiles familiares necesitan conexión a internet.",
+    "save": "Guardar",
+    "saving": "Guardando",
+    "delete": "Quitar a esta persona",
+    "deleteTitle": "¿Quitar este perfil?",
+    "deleteMessage": "Sus registros se ocultarán en la app. No se puede deshacer desde el teléfono.",
+    "deleteConfirm": "Quitar",
+    "saved": "Perfil guardado",
+    "removed": "Perfil quitado",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "relation": {
+      "self": "Yo",
+      "spouse": "Pareja",
+      "child": "Hijo o hija",
+      "parent": "Padre o madre",
+      "sibling": "Hermano o hermana",
+      "other": "Otro"
+    },
+    "sex": {
+      "female": "Mujer",
+      "male": "Hombre",
+      "other": "Otro"
+    },
+    "fields": {
+      "name": "Nombre completo",
+      "relation": "Parentesco",
+      "birthDate": "Fecha de nacimiento",
+      "sex": "Sexo",
+      "bloodGroup": "Grupo sanguíneo",
+      "allergies": "Alergias",
+      "conditions": "Problemas de salud",
+      "contactName": "Nombre del contacto de emergencia",
+      "contactPhone": "Teléfono del contacto de emergencia"
+    },
+    "placeholders": {
+      "name": "Como en su documento",
+      "birthDate": "AAAA-MM-DD",
+      "allergies": "Por ejemplo: polvo, penicilina",
+      "conditions": "Solo lo que dijo el médico",
+      "contactName": "A quién llamar",
+      "contactPhone": "03XX XXXXXXX",
+      "select": "Elegir"
+    },
+    "hints": {
+      "list": "Separa los elementos con comas",
+      "conditions": "Lo escribes tú. Shifora no diagnostica."
+    },
+    "errors": {
+      "nameRequired": "Escribe un nombre",
+      "relationRequired": "Elige un parentesco",
+      "birthInvalid": "Usa el formato AAAA-MM-DD",
+      "birthFuture": "La fecha de nacimiento no puede ser futura",
+      "underage": "Debes tener 18 años o más para tu propio perfil",
+      "tooMany": "Demasiados elementos",
+      "phoneInvalid": "Escribe un teléfono válido",
+      "contactIncomplete": "Escribe el nombre y el teléfono"
+    },
+    "years_zero": "{{count}} años",
+    "years_one": "{{count}} año",
+    "years_two": "{{count}} años",
+    "years_few": "{{count}} años",
+    "years_many": "{{count}} años",
+    "years_other": "{{count}} años"
+  },
+  "consents": {
+    "title": "Privacidad y consentimientos",
+    "intro": "Tú decides qué puede hacer Shifora con tus registros. Puedes cambiar de opinión en cualquier momento.",
+    "allow": "Permitir",
+    "withdraw": "Retirar",
+    "granted": "Permitido",
+    "notGranted": "No permitido",
+    "loadErrorTitle": "No se pudieron cargar los consentimientos",
+    "offlineMessage": "Los consentimientos necesitan conexión a internet.",
+    "updated": "Consentimiento actualizado",
+    "updateError": "No se pudo actualizar. Inténtalo de nuevo.",
+    "terms": {
+      "title": "Términos de uso",
+      "body": "Acepto los términos de uso de Shifora."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "body": "He leído cómo Shifora guarda y protege mis datos."
+    },
+    "upload_documents": {
+      "title": "Subir documentos",
+      "body": "Shifora puede guardar fotos y archivos de mis documentos en almacenamiento privado para que pueda volver a verlos."
+    },
+    "share_record": {
+      "title": "Compartir registros",
+      "body": "Puedo crear enlaces con límite de tiempo para compartir un registro con quien yo elija."
+    },
+    "caregiver_alerts": {
+      "title": "Alertas familiares",
+      "body": "Se puede avisar a un familiar que elija cuando se me pase una dosis."
+    }
   }
 }

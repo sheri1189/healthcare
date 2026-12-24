@@ -44,7 +44,11 @@
     "account": "Konto",
     "signedInAs": "Angemeldet als {{email}}",
     "diagnostics": "Diagnose",
-    "diagnosticsHint": "Prüfen, ob die App den Server erreicht"
+    "diagnosticsHint": "Prüfen, ob die App den Server erreicht",
+    "family": "Familienprofile",
+    "familyHint": "Familienmitglieder hinzufügen und verwalten",
+    "privacy": "Datenschutz und Einwilligungen",
+    "privacyHint": "Festlegen, was Shifora darf"
   },
   "theme": {
     "system": "System",
@@ -171,5 +175,116 @@
     },
     "haveAccount": "Schon ein Konto?",
     "codeHint": "Geben Sie den 6-stelligen Code ein oder fügen Sie ihn ein."
+  },
+  "profiles": {
+    "title": "Familie",
+    "subtitle": "Personen, deren Gesundheitsakten Sie verwalten",
+    "add": "Familienmitglied hinzufügen",
+    "edit": "Profil bearbeiten",
+    "editTitle": "Profil bearbeiten",
+    "newTitle": "Neues Familienmitglied",
+    "emptyTitle": "Noch keine Familienmitglieder",
+    "emptyMessage": "Fügen Sie Eltern, Kinder oder andere Personen hinzu. Ihre Akten bleiben getrennt.",
+    "you": "Sie",
+    "switcherTitle": "Wessen Akten?",
+    "switcherLabel": "Profil wechseln. Aktuell: {{name}}",
+    "loadErrorTitle": "Familie konnte nicht geladen werden",
+    "loadErrorMessage": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "offlineTitle": "Sie sind offline",
+    "offlineMessage": "Familienprofile benötigen eine Internetverbindung.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert",
+    "delete": "Person entfernen",
+    "deleteTitle": "Profil entfernen?",
+    "deleteMessage": "Die Akten werden in der App ausgeblendet. Das lässt sich am Handy nicht rückgängig machen.",
+    "deleteConfirm": "Entfernen",
+    "saved": "Profil gespeichert",
+    "removed": "Profil entfernt",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "relation": {
+      "self": "Ich",
+      "spouse": "Ehepartner",
+      "child": "Kind",
+      "parent": "Elternteil",
+      "sibling": "Geschwister",
+      "other": "Andere"
+    },
+    "sex": {
+      "female": "Weiblich",
+      "male": "Männlich",
+      "other": "Andere"
+    },
+    "fields": {
+      "name": "Vollständiger Name",
+      "relation": "Beziehung",
+      "birthDate": "Geburtsdatum",
+      "sex": "Geschlecht",
+      "bloodGroup": "Blutgruppe",
+      "allergies": "Allergien",
+      "conditions": "Gesundheitszustände",
+      "contactName": "Name des Notfallkontakts",
+      "contactPhone": "Telefon des Notfallkontakts"
+    },
+    "placeholders": {
+      "name": "Wie im Ausweis",
+      "birthDate": "JJJJ-MM-TT",
+      "allergies": "Zum Beispiel: Staub, Penicillin",
+      "conditions": "Nur was der Arzt gesagt hat",
+      "contactName": "Wer angerufen werden soll",
+      "contactPhone": "03XX XXXXXXX",
+      "select": "Auswählen"
+    },
+    "hints": {
+      "list": "Einträge mit Kommas trennen",
+      "conditions": "Sie geben dies selbst ein. Shifora stellt keine Diagnosen."
+    },
+    "errors": {
+      "nameRequired": "Namen eingeben",
+      "relationRequired": "Beziehung wählen",
+      "birthInvalid": "Format JJJJ-MM-TT verwenden",
+      "birthFuture": "Das Geburtsdatum darf nicht in der Zukunft liegen",
+      "underage": "Für Ihr eigenes Profil müssen Sie mindestens 18 sein",
+      "tooMany": "Zu viele Einträge",
+      "phoneInvalid": "Gültige Telefonnummer eingeben",
+      "contactIncomplete": "Name und Telefon eingeben"
+    },
+    "years_zero": "{{count}} Jahre",
+    "years_one": "{{count}} Jahr",
+    "years_two": "{{count}} Jahre",
+    "years_few": "{{count}} Jahre",
+    "years_many": "{{count}} Jahre",
+    "years_other": "{{count}} Jahre"
+  },
+  "consents": {
+    "title": "Datenschutz und Einwilligungen",
+    "intro": "Sie entscheiden, was Shifora mit Ihren Akten tun darf. Sie können Ihre Meinung jederzeit ändern.",
+    "allow": "Erlauben",
+    "withdraw": "Widerrufen",
+    "granted": "Erlaubt",
+    "notGranted": "Nicht erlaubt",
+    "loadErrorTitle": "Einwilligungen konnten nicht geladen werden",
+    "offlineMessage": "Einwilligungen benötigen eine Internetverbindung.",
+    "updated": "Einwilligung aktualisiert",
+    "updateError": "Aktualisierung fehlgeschlagen. Bitte erneut versuchen.",
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "body": "Ich akzeptiere die Nutzungsbedingungen von Shifora."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "body": "Ich habe gelesen, wie Shifora meine Daten speichert und schützt."
+    },
+    "upload_documents": {
+      "title": "Dokumente hochladen",
+      "body": "Shifora darf Fotos und Dateien meiner Dokumente in einem privaten Speicher ablegen, damit ich sie wieder ansehen kann."
+    },
+    "share_record": {
+      "title": "Akten teilen",
+      "body": "Ich darf zeitlich begrenzte Links erstellen, um eine Akte mit einer von mir gewählten Person zu teilen."
+    },
+    "caregiver_alerts": {
+      "title": "Familienbenachrichtigungen",
+      "body": "Ein von mir gewähltes Familienmitglied darf informiert werden, wenn ich eine Dosis verpasse."
+    }
   }
 }

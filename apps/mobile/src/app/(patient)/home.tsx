@@ -14,6 +14,7 @@ import {
   Text,
 } from '@/components/ui';
 import { APP_NAME } from '@/config/app';
+import { ProfileSwitcher } from '@/features/profiles/ProfileSwitcher';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -49,6 +50,10 @@ export default function HomeScreen() {
       }
     >
       <Reveal index={0}>
+        <ProfileSwitcher />
+      </Reveal>
+
+      <Reveal index={1}>
         <GradientCard>
           <Text variant="title" weight="bold" tone="onPrimary" accessibilityRole="header">
             {t(greetingKey(new Date().getHours()))}
@@ -57,7 +62,7 @@ export default function HomeScreen() {
         </GradientCard>
       </Reveal>
 
-      <Reveal index={1}>
+      <Reveal index={2}>
         <Card padded={false} elevated="sm">
           <ListRow
             icon={Siren}

@@ -44,7 +44,11 @@
     "account": "Account",
     "signedInAs": "Signed in as {{email}}",
     "diagnostics": "Diagnostics",
-    "diagnosticsHint": "Check that the app can reach the server"
+    "diagnosticsHint": "Check that the app can reach the server",
+    "family": "Family profiles",
+    "familyHint": "Add and manage family members",
+    "privacy": "Privacy and consents",
+    "privacyHint": "Choose what Shifora may do"
   },
   "theme": {
     "system": "System",
@@ -171,5 +175,116 @@
     },
     "haveAccount": "Already have an account?",
     "codeHint": "Type or paste the 6-digit code."
+  },
+  "profiles": {
+    "title": "Family",
+    "subtitle": "People whose health records you manage",
+    "add": "Add family member",
+    "edit": "Edit profile",
+    "editTitle": "Edit profile",
+    "newTitle": "New family member",
+    "emptyTitle": "No family members yet",
+    "emptyMessage": "Add a parent, a child or anyone you care for. Their records stay separate.",
+    "you": "You",
+    "switcherTitle": "Whose records?",
+    "switcherLabel": "Switch profile. Current: {{name}}",
+    "loadErrorTitle": "Could not load your family",
+    "loadErrorMessage": "Check your connection and try again.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Family profiles need an internet connection.",
+    "save": "Save",
+    "saving": "Saving",
+    "delete": "Remove this person",
+    "deleteTitle": "Remove this profile?",
+    "deleteMessage": "Their records will be hidden from the app. This cannot be undone from the phone.",
+    "deleteConfirm": "Remove",
+    "saved": "Profile saved",
+    "removed": "Profile removed",
+    "saveError": "Could not save. Try again.",
+    "relation": {
+      "self": "Me",
+      "spouse": "Spouse",
+      "child": "Child",
+      "parent": "Parent",
+      "sibling": "Sibling",
+      "other": "Other"
+    },
+    "sex": {
+      "female": "Female",
+      "male": "Male",
+      "other": "Other"
+    },
+    "fields": {
+      "name": "Full name",
+      "relation": "Relation",
+      "birthDate": "Date of birth",
+      "sex": "Sex",
+      "bloodGroup": "Blood group",
+      "allergies": "Allergies",
+      "conditions": "Health conditions",
+      "contactName": "Emergency contact name",
+      "contactPhone": "Emergency contact phone"
+    },
+    "placeholders": {
+      "name": "As written on their ID",
+      "birthDate": "YYYY-MM-DD",
+      "allergies": "For example: dust, penicillin",
+      "conditions": "Only what the doctor told you",
+      "contactName": "Who should be called",
+      "contactPhone": "03XX XXXXXXX",
+      "select": "Choose"
+    },
+    "hints": {
+      "list": "Separate items with commas",
+      "conditions": "You enter this yourself. Shifora does not diagnose."
+    },
+    "errors": {
+      "nameRequired": "Enter a name",
+      "relationRequired": "Choose a relation",
+      "birthInvalid": "Use the format YYYY-MM-DD",
+      "birthFuture": "Date of birth cannot be in the future",
+      "underage": "You must be 18 or older for your own profile",
+      "tooMany": "Too many items",
+      "phoneInvalid": "Enter a valid phone number",
+      "contactIncomplete": "Enter both name and phone"
+    },
+    "years_zero": "{{count}} years",
+    "years_one": "{{count}} year",
+    "years_two": "{{count}} years",
+    "years_few": "{{count}} years",
+    "years_many": "{{count}} years",
+    "years_other": "{{count}} years"
+  },
+  "consents": {
+    "title": "Privacy and consents",
+    "intro": "You decide what Shifora may do with your records. You can change your mind at any time.",
+    "allow": "Allow",
+    "withdraw": "Withdraw",
+    "granted": "Allowed",
+    "notGranted": "Not allowed",
+    "loadErrorTitle": "Could not load consents",
+    "offlineMessage": "Consents need an internet connection.",
+    "updated": "Consent updated",
+    "updateError": "Could not update. Try again.",
+    "terms": {
+      "title": "Terms of use",
+      "body": "I accept the terms of use of Shifora."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "body": "I have read how Shifora stores and protects my data."
+    },
+    "upload_documents": {
+      "title": "Upload documents",
+      "body": "Shifora may store photos and files of my documents in private storage so I can see them again."
+    },
+    "share_record": {
+      "title": "Share records",
+      "body": "I may create time-limited links to share a record with someone I choose."
+    },
+    "caregiver_alerts": {
+      "title": "Family alerts",
+      "body": "A family member I choose may be told when I miss a dose."
+    }
   }
 }

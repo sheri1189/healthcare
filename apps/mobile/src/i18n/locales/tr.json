@@ -44,7 +44,11 @@
     "account": "Hesap",
     "signedInAs": "{{email}} olarak giriş yapıldı",
     "diagnostics": "Tanılama",
-    "diagnosticsHint": "Uygulamanın sunucuya ulaştığını kontrol edin"
+    "diagnosticsHint": "Uygulamanın sunucuya ulaştığını kontrol edin",
+    "family": "Aile profilleri",
+    "familyHint": "Aile üyelerini ekleyin ve yönetin",
+    "privacy": "Gizlilik ve onaylar",
+    "privacyHint": "Shifora'nın neler yapabileceğini seçin"
   },
   "theme": {
     "system": "Sistem",
@@ -171,5 +175,116 @@
     },
     "haveAccount": "Zaten hesabınız var mı?",
     "codeHint": "6 haneli kodu yazın veya yapıştırın."
+  },
+  "profiles": {
+    "title": "Aile",
+    "subtitle": "Sağlık kayıtlarını yönettiğiniz kişiler",
+    "add": "Aile üyesi ekle",
+    "edit": "Profili düzenle",
+    "editTitle": "Profili düzenle",
+    "newTitle": "Yeni aile üyesi",
+    "emptyTitle": "Henüz aile üyesi yok",
+    "emptyMessage": "Ebeveyn, çocuk veya baktığınız biri ekleyin. Kayıtları ayrı kalır.",
+    "you": "Siz",
+    "switcherTitle": "Kimin kayıtları?",
+    "switcherLabel": "Profil değiştir. Şu an: {{name}}",
+    "loadErrorTitle": "Aile yüklenemedi",
+    "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineMessage": "Aile profilleri internet bağlantısı gerektirir.",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor",
+    "delete": "Bu kişiyi kaldır",
+    "deleteTitle": "Bu profil kaldırılsın mı?",
+    "deleteMessage": "Kayıtları uygulamada gizlenecek. Telefondan geri alınamaz.",
+    "deleteConfirm": "Kaldır",
+    "saved": "Profil kaydedildi",
+    "removed": "Profil kaldırıldı",
+    "saveError": "Kaydedilemedi. Tekrar deneyin.",
+    "relation": {
+      "self": "Ben",
+      "spouse": "Eş",
+      "child": "Çocuk",
+      "parent": "Ebeveyn",
+      "sibling": "Kardeş",
+      "other": "Diğer"
+    },
+    "sex": {
+      "female": "Kadın",
+      "male": "Erkek",
+      "other": "Diğer"
+    },
+    "fields": {
+      "name": "Ad soyad",
+      "relation": "Yakınlık",
+      "birthDate": "Doğum tarihi",
+      "sex": "Cinsiyet",
+      "bloodGroup": "Kan grubu",
+      "allergies": "Alerjiler",
+      "conditions": "Sağlık durumları",
+      "contactName": "Acil durum kişisinin adı",
+      "contactPhone": "Acil durum kişisinin telefonu"
+    },
+    "placeholders": {
+      "name": "Kimlikte yazdığı gibi",
+      "birthDate": "YYYY-AA-GG",
+      "allergies": "Örneğin: toz, penisilin",
+      "conditions": "Yalnızca doktorun söylediği",
+      "contactName": "Kim aranmalı",
+      "contactPhone": "03XX XXXXXXX",
+      "select": "Seçin"
+    },
+    "hints": {
+      "list": "Öğeleri virgülle ayırın",
+      "conditions": "Bunu kendiniz girersiniz. Shifora tanı koymaz."
+    },
+    "errors": {
+      "nameRequired": "Bir ad girin",
+      "relationRequired": "Yakınlık seçin",
+      "birthInvalid": "YYYY-AA-GG biçimini kullanın",
+      "birthFuture": "Doğum tarihi gelecekte olamaz",
+      "underage": "Kendi profiliniz için 18 yaşında veya daha büyük olmalısınız",
+      "tooMany": "Çok fazla öğe",
+      "phoneInvalid": "Geçerli bir telefon numarası girin",
+      "contactIncomplete": "Ad ve telefonu girin"
+    },
+    "years_zero": "{{count}} yaş",
+    "years_one": "{{count}} yaş",
+    "years_two": "{{count}} yaş",
+    "years_few": "{{count}} yaş",
+    "years_many": "{{count}} yaş",
+    "years_other": "{{count}} yaş"
+  },
+  "consents": {
+    "title": "Gizlilik ve onaylar",
+    "intro": "Shifora'nın kayıtlarınızla neler yapabileceğine siz karar verirsiniz. İstediğiniz zaman fikrinizi değiştirebilirsiniz.",
+    "allow": "İzin ver",
+    "withdraw": "Geri çek",
+    "granted": "İzin verildi",
+    "notGranted": "İzin verilmedi",
+    "loadErrorTitle": "Onaylar yüklenemedi",
+    "offlineMessage": "Onaylar internet bağlantısı gerektirir.",
+    "updated": "Onay güncellendi",
+    "updateError": "Güncellenemedi. Tekrar deneyin.",
+    "terms": {
+      "title": "Kullanım koşulları",
+      "body": "Shifora kullanım koşullarını kabul ediyorum."
+    },
+    "privacy": {
+      "title": "Gizlilik politikası",
+      "body": "Shifora'nın verilerimi nasıl sakladığını ve koruduğunu okudum."
+    },
+    "upload_documents": {
+      "title": "Belge yükleme",
+      "body": "Shifora, belgelerimin fotoğraf ve dosyalarını tekrar görebilmem için özel depolamada saklayabilir."
+    },
+    "share_record": {
+      "title": "Kayıt paylaşma",
+      "body": "Seçtiğim biriyle bir kaydı paylaşmak için süreli bağlantılar oluşturabilirim."
+    },
+    "caregiver_alerts": {
+      "title": "Aile uyarıları",
+      "body": "Bir dozu kaçırdığımda seçtiğim bir aile üyesine haber verilebilir."
+    }
   }
 }
