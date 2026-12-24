@@ -1,0 +1,44 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+  PASSWORD: ${PASSWORD}
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: More
+- tapOn: Family profiles
+- tapOn: Add family member
+- tapOn: As written on their ID
+- inputText: Maestro Parent
+- hideKeyboard
+- tapOn: Save
+- assertVisible: Profile saved
+- back
+- tapOn: Medicines
+- tapOn: Add medicine
+- tapOn: As written on the prescription
+- inputText: Samplecillin
+- tapOn: For example: 500 mg
+- inputText: 500 mg
+- hideKeyboard
+- tapOn: I checked these details against the prescription
+- tapOn: Save medicine
+- assertVisible: Samplecillin
+- tapOn: Home
+- tapOn: Emergency
+- tapOn: Create card
+- tapOn: Your full name
+- inputText: Maestro Parent
+- hideKeyboard
+- tapOn: Save card
+- assertVisible: QR code with your emergency details

@@ -8,7 +8,7 @@ Status words: DONE, IN PROGRESS, TODO. A second column says whether the user has
 |---|---|---|
 | 0 Foundation | DONE | CONFIRMED |
 | 0.5 UI and six languages | DONE | CONFIRMED |
-| 1 Patient core | IN PROGRESS | see steps |
+| 1 Patient core | DONE (code) | NOT TESTED ON PHONE |
 | 2 AI and follow-up | TODO | - |
 | 3 Clinic and dentist | TODO | - |
 | 4 Network | TODO | - |
@@ -29,8 +29,8 @@ Status words: DONE, IN PROGRESS, TODO. A second column says whether the user has
 | C4 Vitals and charts | Migration 0006, vitals API, charts, table view, adherence analytics | DONE | NOT TESTED ON PHONE |
 | C5 Home widgets and tabs | Real widgets, timeline, tab bar | DONE | NOT TESTED ON PHONE |
 | C6 Emergency card | Editor, QR, offline card | DONE | NOT TESTED ON PHONE |
-| C7 Export and deletion | `/me/export`, `DELETE /me`, purge job | DONE | NOT TESTED ON PHONE |
-| C8 Wrap-up | Seed script, Maestro flow, final checks | TODO | NOT TESTED ON PHONE |
+| C7 Export and deletion | `/me/export`, `DELETE /me` (immediate erase of data and files, login removed) | DONE | NOT TESTED ON PHONE |
+| C8 Wrap-up | Seed script, Maestro flow, final checks | DONE | NOT TESTED ON PHONE |
 
 Manual actions for Phase 1: sync the PC clock, keep the API running with `--reload`, set Supabase email templates to show `{{ .Token }}`, confirm each screen on the phone.
 
