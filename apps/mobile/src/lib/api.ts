@@ -1,4 +1,5 @@
 import { API_BASE_URL, API_PREFIX } from '@/config/app';
+import { getSupabase } from '@/lib/supabase';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -16,9 +17,15 @@ export const isApiConfigured = (): boolean => API_BASE_URL.length > 0;
 
 const REQUEST_TIMEOUT_MS = 8000;
 
-type RequestOptions = {
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+export type RequestOptions = {
+  method?: HttpMethod;
+  body?: unknown;
+  form?: FormData;
   signal?: AbortSignal;
   timeoutMs?: number;
+  authenticated?: boolean;
 };
 
 const readErrorBody = async (response: Response): Promise<{ code: string; message: string }> => {
@@ -37,35 +44,89 @@ const readErrorBody = async (response: Response): Promise<{ code: string; messag
   return { code: 'error', message: 'Request failed' };
 };
 
-export async function apiGet(path: string, options: RequestOptions = {}): Promise<unknown> {
-  if (!isApiConfigured()) {
-    throw new ApiError(0, 'not_configured', 'API address is not set');
+const readAccessToken = async (refresh: boolean): Promise<string | null> => {
+  const supabase = getSupabase();
+  if (!supabase) {
+    return null;
   }
+  if (refresh) {
+    const { data } = await supabase.auth.refreshSession();
+    return data.session?.access_token ?? null;
+  }
+  const { data } = await supabase.auth.getSession();
+  return data.session?.access_token ?? null;
+};
 
+const send = async (
+  path: string,
+  options: RequestOptions,
+  token: string | null,
+): Promise<Response> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? REQUEST_TIMEOUT_MS);
   const outer = options.signal;
   const forwardAbort = () => controller.abort();
   outer?.addEventListener('abort', forwardAbort);
 
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  let body: BodyInit | undefined;
+  if (options.form) {
+    body = options.form;
+  } else if (options.body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify(options.body);
+  }
+
   try {
-    const response = await fetch(`${API_BASE_URL}${API_PREFIX}${path}`, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
+    return await fetch(`${API_BASE_URL}${API_PREFIX}${path}`, {
+      method: options.method ?? 'GET',
+      headers,
+      body,
       signal: controller.signal,
     });
-    if (!response.ok) {
-      const { code, message } = await readErrorBody(response);
-      throw new ApiError(response.status, code, message);
-    }
-    return await response.json();
-  } catch (error) {
-    if (error instanceof ApiError) {
-      throw error;
-    }
+  } catch {
     throw new ApiError(0, 'network', 'Network request failed');
   } finally {
     clearTimeout(timer);
     outer?.removeEventListener('abort', forwardAbort);
   }
+};
+
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  if (!isApiConfigured()) {
+    throw new ApiError(0, 'not_configured', 'API address is not set');
+  }
+
+  const authenticated = options.authenticated ?? true;
+  let token: string | null = null;
+  if (authenticated) {
+    token = await readAccessToken(false);
+    if (!token) {
+      throw new ApiError(401, 'unauthorized', 'Sign in again to continue');
+    }
+  }
+
+  let response = await send(path, options, token);
+  if (response.status === 401 && authenticated) {
+    const refreshed = await readAccessToken(true);
+    if (refreshed) {
+      response = await send(path, options, refreshed);
+    }
+  }
+
+  if (!response.ok) {
+    const { code, message } = await readErrorBody(response);
+    throw new ApiError(response.status, code, message);
+  }
+  if (response.status === 204) {
+    return undefined as T;
+  }
+  return (await response.json()) as T;
+}
+
+export async function apiGet(path: string, options: RequestOptions = {}): Promise<unknown> {
+  return apiRequest<unknown>(path, { ...options, authenticated: false });
 }

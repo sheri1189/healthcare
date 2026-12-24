@@ -1,12 +1,15 @@
 import type { LucideIcon } from 'lucide-react-native';
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
-import { radius, spacing, touchTarget } from '@/theme/tokens';
+import { inputPresets, type InputPresetName } from '@/theme/inputPresets';
+import { control, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Icon } from './Icon';
 import { Text } from './Text';
+
+export type InputRef = RefObject<ComponentRef<typeof TextInput> | null>;
 
 export type InputProps = TextInputProps & {
   label: string;
@@ -14,6 +17,8 @@ export type InputProps = TextInputProps & {
   helper?: string;
   leadingIcon?: LucideIcon;
   trailing?: ReactNode;
+  preset?: InputPresetName;
+  inputRef?: InputRef;
 };
 
 export function Input({
@@ -22,6 +27,8 @@ export function Input({
   helper,
   leadingIcon,
   trailing,
+  preset,
+  inputRef,
   style,
   onFocus,
   onBlur,
@@ -45,7 +52,9 @@ export function Input({
       >
         {leadingIcon ? <Icon icon={leadingIcon} size="sm" tone="secondary" /> : null}
         <TextInput
+          {...(preset ? inputPresets[preset] : null)}
           {...rest}
+          ref={inputRef}
           accessibilityLabel={label}
           accessibilityHint={error ?? helper}
           placeholderTextColor={colors.textSecondary}
@@ -89,7 +98,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   field: {
-    minHeight: touchTarget + 4,
+    minHeight: control.md + 4,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
@@ -98,7 +107,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    minHeight: touchTarget,
+    minHeight: control.md,
     paddingVertical: spacing.sm,
   },
 });

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { DimensionValue, StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   ReduceMotion,
   useAnimatedStyle,
@@ -8,8 +8,10 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { motion, radius } from '@/theme/tokens';
+import { motion, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+
+import { Card } from './Card';
 
 export type SkeletonProps = {
   width?: DimensionValue;
@@ -45,3 +47,37 @@ export function Skeleton({ width = '100%', height = 16, style }: SkeletonProps) 
     />
   );
 }
+
+export function SkeletonRow() {
+  return (
+    <View style={skeletonStyles.row}>
+      <Skeleton width={40} height={40} />
+      <View style={skeletonStyles.lines}>
+        <Skeleton height={16} width="70%" />
+        <Skeleton height={14} width="45%" />
+      </View>
+    </View>
+  );
+}
+
+export function SkeletonCard({ lines = 3 }: { lines?: number }) {
+  return (
+    <Card>
+      {Array.from({ length: lines }, (_, index) => (
+        <Skeleton key={index} height={index === 0 ? 24 : 16} width={index === 0 ? '55%' : '90%'} />
+      ))}
+    </Card>
+  );
+}
+
+const skeletonStyles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  lines: {
+    flex: 1,
+    gap: spacing.sm,
+  },
+});

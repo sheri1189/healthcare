@@ -1,7 +1,14 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  ReduceMotion,
+  useAnimatedProps,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
+import { motion } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 export type ProgressRingProps = {
@@ -19,6 +26,8 @@ export const clampProgress = (value: number): number => {
   return Math.min(1, Math.max(0, value));
 };
 
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
 export function ProgressRing({
   progress,
   size = 96,
@@ -31,6 +40,17 @@ export function ProgressRing({
   const radiusValue = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radiusValue;
   const percent = Math.round(clamped * 100);
+  const shown = useSharedValue(0);
+
+  useEffect(() => {
+    shown.set(
+      withTiming(clamped, { duration: motion.deliberate, reduceMotion: ReduceMotion.System }),
+    );
+  }, [clamped, shown]);
+
+  const animatedProps = useAnimatedProps(() => ({
+    strokeDashoffset: circumference * (1 - shown.get()),
+  }));
 
   return (
     <View
@@ -49,7 +69,7 @@ export function ProgressRing({
           strokeWidth={strokeWidth}
           fill="none"
         />
-        <Circle
+        <AnimatedCircle
           cx={size / 2}
           cy={size / 2}
           r={radiusValue}
@@ -58,7 +78,7 @@ export function ProgressRing({
           strokeLinecap="round"
           fill="none"
           strokeDasharray={`${circumference} ${circumference}`}
-          strokeDashoffset={circumference * (1 - clamped)}
+          animatedProps={animatedProps}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </Svg>

@@ -44,7 +44,7 @@ export function Badge({ label, tone = 'neutral', icon }: BadgeProps) {
       ]}
     >
       <Icon icon={icon ?? defaultIcons[tone]} size="xs" tone={iconTone[tone]} />
-      <Text variant="small" weight="semibold">
+      <Text variant="caption" weight="semibold">
         {label}
       </Text>
     </View>
@@ -57,9 +57,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: spacing.xs,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderRadius: radius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
+    minHeight: 24,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 1,
   },
 });

@@ -1,9 +1,10 @@
-import { Languages, Monitor, Moon, Palette, Sun } from 'lucide-react-native';
+import { Languages, LogOut, Monitor, Moon, Palette, Sun, UserRound } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import {
+  Button,
   Card,
   Icon,
   LanguageSwitcher,
@@ -13,6 +14,7 @@ import {
   SegmentedControl,
   Text,
 } from '@/components/ui';
+import { useSession } from '@/stores/session';
 import { THEME_PREFERENCES, type ThemePreference } from '@/stores/settings';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -23,6 +25,8 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { preference, setPreference } = useTheme();
+  const email = useSession((state) => state.me?.email ?? state.session?.user.email ?? '');
+  const signOut = useSession((state) => state.signOut);
 
   const options = THEME_PREFERENCES.map((value: ThemePreference) => ({
     value,
@@ -32,6 +36,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen
+      languageButton={false}
       header={<ScreenHeader title={t('settings.title')} backLabel={t('common.back')} onBack={() => router.back()} />}
     >
       <Reveal index={0}>
@@ -59,6 +64,27 @@ export default function SettingsScreen() {
             </View>
           </View>
           <LanguageSwitcher />
+        </Card>
+      </Reveal>
+      <Reveal index={2}>
+        <Card>
+          <View style={styles.sectionHeader}>
+            <Icon icon={UserRound} tone="brand" />
+            <View style={styles.sectionText}>
+              <Text variant="heading" weight="semibold" accessibilityRole="header">
+                {t('settings.account')}
+              </Text>
+              <Text variant="small" tone="secondary">
+                {t('settings.signedInAs', { email })}
+              </Text>
+            </View>
+          </View>
+          <Button
+            label={t('auth.signOut')}
+            icon={LogOut}
+            variant="ghost"
+            onPress={() => void signOut()}
+          />
         </Card>
       </Reveal>
     </Screen>

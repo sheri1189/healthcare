@@ -22,7 +22,10 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import '@/i18n';
 import { SplashOverlay, ToastProvider } from '@/components/ui';
+import { reloadApp, startupReloadAllowed } from '@/i18n/rtl';
 import { queryClient } from '@/lib/queryClient';
+import { useSettings } from '@/stores/settings';
+import { useSession } from '@/stores/session';
 import { motion } from '@/theme/tokens';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/theme/useTheme';
@@ -31,6 +34,8 @@ void SplashScreen.preventAutoHideAsync();
 
 function Navigator() {
   const { colors, scheme } = useTheme();
+
+  useEffect(() => useSession.getState().start(), []);
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
@@ -63,9 +68,18 @@ export default function RootLayout() {
   const ready = fontsLoaded || fontError !== null;
 
   useEffect(() => {
-    if (ready) {
-      void SplashScreen.hideAsync();
+    if (!ready) {
+      return undefined;
     }
+    void SplashScreen.hideAsync();
+    const language = useSettings.getState().language;
+    if (!startupReloadAllowed(language)) {
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      void reloadApp(language);
+    }, 600);
+    return () => clearTimeout(timer);
   }, [ready]);
 
   if (!ready) {

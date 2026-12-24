@@ -1,22 +1,24 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { LanguageButton } from './LanguageButton';
 import { OfflineBanner } from './OfflineBanner';
 
 export type ScreenProps = {
   children: ReactNode;
   header?: ReactNode;
   scroll?: boolean;
+  languageButton?: boolean;
 };
 
 const AMBIENT_HEIGHT = 280;
 
-export function Screen({ children, header, scroll = true }: ScreenProps) {
+export function Screen({ children, header, scroll = true, languageButton = true }: ScreenProps) {
   const { colors, gradients } = useTheme();
 
   return (
@@ -27,15 +29,26 @@ export function Screen({ children, header, scroll = true }: ScreenProps) {
         style={[styles.ambient, { height: AMBIENT_HEIGHT }]}
       />
       <OfflineBanner />
-      {header ? <View style={styles.header}>{header}</View> : null}
+      {header || languageButton ? (
+        <View style={styles.header}>
+          <View style={styles.headerContent}>{header}</View>
+          {languageButton ? <LanguageButton /> : null}
+        </View>
+      ) : null}
       {scroll ? (
-        <ScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.root}
         >
-          {children}
-        </ScrollView>
+          <ScrollView
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+            showsVerticalScrollIndicator={false}
+          >
+            {children}
+          </ScrollView>
+        </KeyboardAvoidingView>
       ) : (
         <View style={styles.content}>{children}</View>
       )}
@@ -54,8 +67,14 @@ const styles = StyleSheet.create({
     right: 0,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.sm,
+  },
+  headerContent: {
+    flex: 1,
   },
   content: {
     paddingHorizontal: spacing.xl,

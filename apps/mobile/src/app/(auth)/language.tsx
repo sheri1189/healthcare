@@ -14,11 +14,11 @@ export default function LanguageScreen() {
 
   const onContinue = () => {
     useSettings.getState().setLanguage(language);
-    router.replace('/home');
+    router.replace('/');
   };
 
   return (
-    <Screen>
+    <Screen languageButton={false}>
       <Reveal>
         <GradientCard>
           <Icon icon={Languages} size="xl" tone="onPrimary" />

@@ -2,19 +2,20 @@ import type { LucideIcon } from 'lucide-react-native';
 import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { toneColor, type Tone } from '@/theme/tone';
-import { radius, spacing, touchTarget } from '@/theme/tokens';
+import { control, radius, spacing, type ControlSize } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Icon } from './Icon';
 import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 
 export type ButtonProps = {
   label: string;
   onPress: () => void;
   variant?: ButtonVariant;
+  size?: ControlSize;
   icon?: LucideIcon;
   trailingIcon?: LucideIcon;
   loading?: boolean;
@@ -24,10 +25,17 @@ export type ButtonProps = {
   style?: StyleProp<ViewStyle>;
 };
 
+const paddingBySize: Record<ControlSize, number> = {
+  sm: spacing.lg,
+  md: spacing.xl,
+  lg: spacing.xl,
+};
+
 export function Button({
   label,
   onPress,
   variant = 'primary',
+  size = 'md',
   icon,
   trailingIcon,
   loading = false,
@@ -42,11 +50,13 @@ export function Button({
   const palette: Record<ButtonVariant, { background: string; border: string; tone: Tone }> = {
     primary: { background: colors.primary, border: colors.primary, tone: 'onPrimary' },
     secondary: { background: colors.primarySoft, border: colors.primarySoft, tone: 'brand' },
-    ghost: { background: 'transparent', border: colors.border, tone: 'brand' },
+    outline: { background: 'transparent', border: colors.primary, tone: 'brand' },
+    ghost: { background: 'transparent', border: 'transparent', tone: 'brand' },
     danger: { background: colors.danger, border: colors.danger, tone: 'onPrimary' },
   };
   const current = palette[variant];
   const solid = variant === 'primary' || variant === 'danger';
+  const contentColor = toneColor(colors, current.tone);
 
   return (
     <PressableScale
@@ -61,35 +71,37 @@ export function Button({
         styles.base,
         solid ? elevation('sm') : null,
         {
+          minHeight: control[size],
+          paddingHorizontal: paddingBySize[size],
           backgroundColor: current.background,
           borderColor: current.border,
-          opacity: inactive ? 0.5 : 1,
+          opacity: disabled && !loading ? 0.5 : 1,
           alignSelf: fullWidth ? 'stretch' : 'flex-start',
         },
         style,
       ]}
     >
-      {loading ? (
-        <ActivityIndicator color={toneColor(colors, current.tone)} />
-      ) : (
-        <View style={styles.content}>
-          {icon ? <Icon icon={icon} size="sm" tone={current.tone} /> : null}
-          <Text weight="semibold" tone={current.tone}>
-            {label}
-          </Text>
-          {trailingIcon ? <Icon icon={trailingIcon} size="sm" tone={current.tone} directional /> : null}
-        </View>
-      )}
+      <View style={styles.content}>
+        {loading ? (
+          <ActivityIndicator color={contentColor} />
+        ) : icon ? (
+          <Icon icon={icon} size="sm" tone={current.tone} />
+        ) : null}
+        <Text variant={size === 'sm' ? 'small' : 'body'} weight="semibold" tone={current.tone}>
+          {label}
+        </Text>
+        {trailingIcon && !loading ? (
+          <Icon icon={trailingIcon} size="sm" tone={current.tone} directional />
+        ) : null}
+      </View>
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: touchTarget + 4,
     borderRadius: radius.input,
-    borderWidth: 1,
-    paddingHorizontal: spacing.xl,
+    borderWidth: 1.5,
     paddingVertical: spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',

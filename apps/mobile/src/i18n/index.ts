@@ -10,7 +10,7 @@ import en from './locales/en.json';
 import es from './locales/es.json';
 import fr from './locales/fr.json';
 import tr from './locales/tr.json';
-import { prepareDirection, reloadAllowed, reloadApp } from './rtl';
+import { prepareDirection, reloadApp, resetReloadAttempt } from './rtl';
 
 export const resources = {
   en: { translation: en },
@@ -30,17 +30,16 @@ if (!i18n.isInitialized) {
     returnNull: false,
     react: { useSuspense: false },
   });
-  if (prepareDirection(useSettings.getState().language) && reloadAllowed()) {
-    void reloadApp();
-  }
+  prepareDirection(useSettings.getState().language);
 }
 
 export const changeLanguage = async (language: Language): Promise<boolean> => {
   useSettings.getState().setLanguage(language);
   await changeI18nLanguage(language);
+  resetReloadAttempt();
   const needsReload = prepareDirection(language);
   if (needsReload) {
-    await reloadApp();
+    await reloadApp(language);
   }
   return needsReload;
 };
