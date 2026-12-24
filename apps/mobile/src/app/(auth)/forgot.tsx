@@ -4,17 +4,15 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
-import { Button, Reveal, Screen, ScreenHeader } from '@/components/ui';
-import { AuthTitle } from '@/features/auth/AuthTitle';
+import { Button } from '@/components/ui';
+import { AuthScaffold } from '@/features/auth/AuthScaffold';
 import { FormError } from '@/features/auth/FormError';
 import { FormField } from '@/features/auth/FormField';
 import { requestPasswordReset } from '@/lib/auth';
 import { authErrorKey } from '@/lib/authErrors';
 import { forgotSchema, type ForgotValues } from '@/lib/validation';
 import { useSession } from '@/stores/session';
-import { spacing } from '@/theme/tokens';
 
 export default function ForgotScreen() {
   const { t } = useTranslation();
@@ -26,6 +24,7 @@ export default function ForgotScreen() {
     formState: { isSubmitting },
   } = useForm<ForgotValues>({
     resolver: zodResolver(forgotSchema),
+    mode: 'onBlur',
     defaultValues: { email: '' },
   });
 
@@ -41,37 +40,24 @@ export default function ForgotScreen() {
   });
 
   return (
-    <Screen header={<ScreenHeader backLabel={t('common.back')} onBack={() => router.back()} />}>
-      <Reveal>
-        <AuthTitle
-          icon={KeyRound}
-          title={t('auth.forgotTitle')}
-          subtitle={t('auth.forgotSubtitle')}
-        />
-      </Reveal>
-      <Reveal index={1}>
-        <View style={styles.form}>
-          <FormField
-            control={control}
-            name="email"
-            label={t('auth.email')}
-            leadingIcon={Mail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="email"
-            textContentType="emailAddress"
-          />
-          <FormError message={error} />
-          <Button label={t('auth.sendCode')} loading={isSubmitting} onPress={() => void onSubmit()} />
-        </View>
-      </Reveal>
-    </Screen>
+    <AuthScaffold
+      icon={KeyRound}
+      title={t('auth.forgotTitle')}
+      subtitle={t('auth.forgotSubtitle')}
+      onBack={() => router.back()}
+    >
+      <FormField
+        control={control}
+        name="email"
+        preset="email"
+        label={t('auth.email')}
+        placeholder={t('auth.placeholders.email')}
+        leadingIcon={Mail}
+        returnKeyType="done"
+        onSubmitEditing={() => void onSubmit()}
+      />
+      <FormError message={error} />
+      <Button label={t('auth.sendCode')} size="lg" loading={isSubmitting} onPress={() => void onSubmit()} />
+    </AuthScaffold>
   );
 }
-
-const styles = StyleSheet.create({
-  form: {
-    gap: spacing.lg,
-  },
-});

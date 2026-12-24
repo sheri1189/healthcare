@@ -1,18 +1,11 @@
-import {
-  GraduationCap,
-  Pill,
-  Stethoscope,
-  Smile,
-  User,
-  type LucideIcon,
-} from 'lucide-react-native';
+import { GraduationCap, Pill, Smile, Stethoscope, User, type LucideIcon } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Badge, Button, Card, Checkbox, ListRow, Reveal, Screen } from '@/components/ui';
-import { AuthTitle } from '@/features/auth/AuthTitle';
+import { Badge, Button, Checkbox, ListRow } from '@/components/ui';
+import { AuthScaffold } from '@/features/auth/AuthScaffold';
 import { FormError } from '@/features/auth/FormError';
 import { ApiError } from '@/lib/api';
 import { readAgeConfirmed, useSession, writeAgeConfirmed } from '@/stores/session';
@@ -52,45 +45,37 @@ export default function RoleScreen() {
   };
 
   return (
-    <Screen>
-      <Reveal>
-        <AuthTitle icon={User} title={t('auth.roleTitle')} subtitle={t('auth.roleSubtitle')} />
-      </Reveal>
-      <Reveal index={1}>
-        <Card>
-          {ROLES.map((role) => (
-            <ListRow
-              key={role.key}
-              icon={role.icon}
-              title={t(`auth.${role.key}`)}
-              subtitle={role.active ? t('auth.rolePatientHint') : undefined}
-              selected={role.active}
-              iconTone={role.active ? 'brand' : 'secondary'}
-              trailing={role.active ? undefined : <Badge label={t('auth.comingLater')} tone="neutral" />}
-            />
-          ))}
-        </Card>
-      </Reveal>
-      <Reveal index={2}>
-        <View style={styles.form}>
-          {needsAgeCheck ? (
-            <Checkbox label={t('auth.ageConfirm')} checked={ageConfirmed} onChange={setAgeConfirmed} />
-          ) : null}
-          <FormError message={error} />
-          <Button
-            label={t('common.continue')}
-            loading={saving}
-            disabled={!ageConfirmed}
-            onPress={() => void onContinue()}
+    <AuthScaffold icon={User} title={t('auth.roleTitle')} subtitle={t('auth.roleSubtitle')}>
+      <View style={styles.list}>
+        {ROLES.map((role) => (
+          <ListRow
+            key={role.key}
+            icon={role.icon}
+            title={t(`auth.${role.key}`)}
+            subtitle={role.active ? t('auth.rolePatientHint') : undefined}
+            selected={role.active}
+            iconTone={role.active ? 'brand' : 'secondary'}
+            trailing={role.active ? undefined : <Badge label={t('auth.comingLater')} tone="neutral" />}
           />
-        </View>
-      </Reveal>
-    </Screen>
+        ))}
+      </View>
+      {needsAgeCheck ? (
+        <Checkbox label={t('auth.ageConfirm')} checked={ageConfirmed} onChange={setAgeConfirmed} />
+      ) : null}
+      <FormError message={error} />
+      <Button
+        label={t('common.continue')}
+        size="lg"
+        loading={saving}
+        disabled={!ageConfirmed}
+        onPress={() => void onContinue()}
+      />
+    </AuthScaffold>
   );
 }
 
 const styles = StyleSheet.create({
-  form: {
-    gap: spacing.lg,
+  list: {
+    gap: spacing.xs,
   },
 });

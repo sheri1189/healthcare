@@ -156,6 +156,14 @@
       "good": "Good",
       "strong": "Strong",
       "label": "Password strength: {{level}}"
-    }
+    },
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Your password",
+      "newPassword": "At least 8 characters",
+      "confirmPassword": "Repeat your password"
+    },
+    "haveAccount": "Already have an account?",
+    "codeHint": "Type or paste the 6-digit code."
   }
 }

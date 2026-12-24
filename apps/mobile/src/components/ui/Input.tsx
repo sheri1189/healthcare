@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
+import { announceInputFocus } from '@/lib/focusBus';
 import { inputPresets, type InputPresetName } from '@/theme/inputPresets';
 import { control, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -61,6 +62,7 @@ export function Input({
           selectionColor={colors.primary}
           onFocus={(event) => {
             setFocused(true);
+            announceInputFocus();
             onFocus?.(event);
           }}
           onBlur={(event) => {

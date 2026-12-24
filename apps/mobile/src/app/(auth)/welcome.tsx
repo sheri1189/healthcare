@@ -3,8 +3,8 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, GradientCard, Icon, Reveal, Screen, Text } from '@/components/ui';
-import { APP_NAME } from '@/config/app';
+import { Button } from '@/components/ui';
+import { AuthScaffold } from '@/features/auth/AuthScaffold';
 import { spacing } from '@/theme/tokens';
 
 export default function WelcomeScreen() {
@@ -12,50 +12,37 @@ export default function WelcomeScreen() {
   const router = useRouter();
 
   return (
-    <Screen>
-      <Reveal>
-        <GradientCard>
-          <Icon icon={HeartPulse} size="xl" tone="onPrimary" />
-          <View style={styles.copy}>
-            <Text variant="display" weight="bold" tone="onPrimary" accessibilityRole="header">
-              {APP_NAME}
-            </Text>
-            <Text tone="onPrimary">{t('splash.tagline')}</Text>
-            <Text variant="small" tone="onPrimary">
-              {t('auth.welcomeSubtitle')}
-            </Text>
-          </View>
-        </GradientCard>
-      </Reveal>
-      <Reveal index={1}>
-        <View style={styles.actions}>
-          <Button
-            label={t('auth.createAccount')}
-            icon={UserPlus}
-            onPress={() => router.push('/age')}
-          />
-          <Button
-            label={t('auth.signIn')}
-            icon={LogIn}
-            variant="secondary"
-            onPress={() => router.push('/login')}
-          />
-          <Button
-            label={t('auth.emergencyLink')}
-            icon={Siren}
-            variant="ghost"
-            onPress={() => router.push('/emergency')}
-          />
-        </View>
-      </Reveal>
-    </Screen>
+    <AuthScaffold
+      icon={HeartPulse}
+      title={t('splash.tagline')}
+      subtitle={t('auth.welcomeSubtitle')}
+    >
+      <View style={styles.actions}>
+        <Button
+          label={t('auth.createAccount')}
+          icon={UserPlus}
+          size="lg"
+          onPress={() => router.push('/age')}
+        />
+        <Button
+          label={t('auth.signIn')}
+          icon={LogIn}
+          variant="outline"
+          size="lg"
+          onPress={() => router.push('/login')}
+        />
+        <Button
+          label={t('auth.emergencyLink')}
+          icon={Siren}
+          variant="ghost"
+          onPress={() => router.push('/emergency')}
+        />
+      </View>
+    </AuthScaffold>
   );
 }
 
 const styles = StyleSheet.create({
-  copy: {
-    gap: spacing.sm,
-  },
   actions: {
     gap: spacing.md,
   },

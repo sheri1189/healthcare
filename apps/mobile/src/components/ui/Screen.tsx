@@ -1,11 +1,12 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { KeyboardAwareScrollView } from './KeyboardAwareScrollView';
 import { LanguageButton } from './LanguageButton';
 import { OfflineBanner } from './OfflineBanner';
 
@@ -36,19 +37,9 @@ export function Screen({ children, header, scroll = true, languageButton = true 
         </View>
       ) : null}
       {scroll ? (
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.root}
-        >
-          <ScrollView
-            contentContainerStyle={styles.content}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
-            showsVerticalScrollIndicator={false}
-          >
-            {children}
-          </ScrollView>
-        </KeyboardAvoidingView>
+        <KeyboardAwareScrollView contentContainerStyle={styles.content}>
+          {children}
+        </KeyboardAwareScrollView>
       ) : (
         <View style={styles.content}>{children}</View>
       )}

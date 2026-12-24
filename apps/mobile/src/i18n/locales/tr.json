@@ -156,6 +156,14 @@
       "good": "İyi",
       "strong": "Güçlü",
       "label": "Parola gücü: {{level}}"
-    }
+    },
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Parolanız",
+      "newPassword": "En az 8 karakter",
+      "confirmPassword": "Parolayı tekrarlayın"
+    },
+    "haveAccount": "Zaten hesabınız var mı?",
+    "codeHint": "6 haneli kodu yazın veya yapıştırın."
   }
 }

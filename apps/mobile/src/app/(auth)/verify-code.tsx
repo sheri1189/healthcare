@@ -1,15 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Hash, MailCheck } from 'lucide-react-native';
+import { MailCheck } from 'lucide-react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { Button, Reveal, Screen, ScreenHeader, useToast } from '@/components/ui';
-import { AuthTitle } from '@/features/auth/AuthTitle';
+import { Button, CodeInput, Text, useToast } from '@/components/ui';
+import { AuthScaffold } from '@/features/auth/AuthScaffold';
 import { FormError } from '@/features/auth/FormError';
-import { FormField } from '@/features/auth/FormField';
 import { isCodeKind, resendCode, verifyCode } from '@/lib/auth';
 import { authErrorKey } from '@/lib/authErrors';
 import { CODE_LENGTH, codeSchema, type CodeValues } from '@/lib/validation';
@@ -31,6 +30,7 @@ export default function VerifyCodeScreen() {
   const {
     control,
     handleSubmit,
+    setValue,
     formState: { isSubmitting },
   } = useForm<CodeValues>({
     resolver: zodResolver(codeSchema),
@@ -51,18 +51,21 @@ export default function VerifyCodeScreen() {
     }
   }, [email, kind, router]);
 
-  const onSubmit = handleSubmit(async (values) => {
+  const submit = async (code: string) => {
     if (!email) {
       return;
     }
     setError(null);
     try {
-      await verifyCode(email, values.code, kind);
+      await verifyCode(email, code, kind);
       router.replace(kind === 'recovery' ? '/reset' : '/');
     } catch (caught) {
       setError(t(authErrorKey(caught)));
+      setValue('code', '');
     }
-  });
+  };
+
+  const onSubmit = handleSubmit((values) => submit(values.code));
 
   const onResend = async () => {
     if (!email) {
@@ -82,44 +85,45 @@ export default function VerifyCodeScreen() {
   };
 
   return (
-    <Screen header={<ScreenHeader backLabel={t('common.back')} onBack={() => router.back()} />}>
-      <Reveal>
-        <AuthTitle
-          icon={MailCheck}
-          title={t('auth.verifyTitle')}
-          subtitle={t('auth.verifySubtitle', { email: email ?? '' })}
-        />
-      </Reveal>
-      <Reveal index={1}>
-        <View style={styles.form}>
-          <FormField
-            control={control}
-            name="code"
+    <AuthScaffold
+      icon={MailCheck}
+      title={t('auth.verifyTitle')}
+      subtitle={t('auth.verifySubtitle', { email: email ?? '' })}
+      onBack={() => router.back()}
+    >
+      <Controller
+        control={control}
+        name="code"
+        render={({ field, fieldState }) => (
+          <CodeInput
             label={t('auth.code')}
-            leadingIcon={Hash}
-            keyboardType="number-pad"
-            maxLength={CODE_LENGTH}
-            autoComplete="one-time-code"
-            textContentType="oneTimeCode"
-            autoCorrect={false}
+            length={CODE_LENGTH}
+            value={field.value}
+            onChange={field.onChange}
+            onComplete={(code) => void submit(code)}
+            autoFocus
+            error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
           />
-          <FormError message={error} />
-          <Button label={t('auth.verify')} loading={isSubmitting} onPress={() => void onSubmit()} />
-          <Button
-            label={cooldown > 0 ? t('auth.resendIn', { seconds: cooldown }) : t('auth.resend')}
-            variant="ghost"
-            loading={resending}
-            disabled={cooldown > 0}
-            onPress={() => void onResend()}
-          />
-        </View>
-      </Reveal>
-    </Screen>
+        )}
+      />
+      <Text variant="small" tone="secondary" style={styles.hint}>
+        {t('auth.codeHint')}
+      </Text>
+      <FormError message={error} />
+      <Button label={t('auth.verify')} size="lg" loading={isSubmitting} onPress={() => void onSubmit()} />
+      <Button
+        label={cooldown > 0 ? t('auth.resendIn', { seconds: cooldown }) : t('auth.resend')}
+        variant="outline"
+        loading={resending}
+        disabled={cooldown > 0}
+        onPress={() => void onResend()}
+      />
+    </AuthScaffold>
   );
 }
 
 const styles = StyleSheet.create({
-  form: {
-    gap: spacing.lg,
+  hint: {
+    marginTop: -spacing.sm,
   },
 });

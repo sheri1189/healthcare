@@ -156,6 +156,14 @@
       "good": "Bon",
       "strong": "Fort",
       "label": "Force du mot de passe : {{level}}"
-    }
+    },
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Votre mot de passe",
+      "newPassword": "Au moins 8 caractères",
+      "confirmPassword": "Répétez le mot de passe"
+    },
+    "haveAccount": "Vous avez déjà un compte ?",
+    "codeHint": "Saisissez ou collez le code à 6 chiffres."
   }
 }

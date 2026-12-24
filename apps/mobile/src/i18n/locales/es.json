@@ -156,6 +156,14 @@
       "good": "Buena",
       "strong": "Fuerte",
       "label": "Seguridad de la contraseña: {{level}}"
-    }
+    },
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Tu contraseña",
+      "newPassword": "Al menos 8 caracteres",
+      "confirmPassword": "Repite la contraseña"
+    },
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "codeHint": "Escribe o pega el código de 6 dígitos."
   }
 }

@@ -156,6 +156,14 @@
       "good": "جيدة",
       "strong": "قوية",
       "label": "قوة كلمة المرور: {{level}}"
-    }
+    },
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "كلمة المرور",
+      "newPassword": "8 أحرف على الأقل",
+      "confirmPassword": "أعد كتابة كلمة المرور"
+    },
+    "haveAccount": "لديك حساب بالفعل؟",
+    "codeHint": "اكتب الرمز المكوّن من 6 أرقام أو الصقه."
   }
 }
