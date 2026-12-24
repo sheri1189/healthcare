@@ -1,11 +1,14 @@
+import { X } from 'lucide-react-native';
+import { BlurView } from 'expo-blur';
 import type { ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { motion, radius, spacing } from '@/theme/tokens';
+import { blur, motion, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { IconButton } from './IconButton';
 import { Text } from './Text';
 
 export type BottomSheetProps = {
@@ -17,7 +20,7 @@ export type BottomSheetProps = {
 };
 
 export function BottomSheet({ visible, title, onClose, closeLabel, children }: BottomSheetProps) {
-  const { colors } = useTheme();
+  const { colors, scheme, elevation } = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
@@ -26,8 +29,13 @@ export function BottomSheet({ visible, title, onClose, closeLabel, children }: B
         <Animated.View
           entering={FadeIn.duration(motion.fast).reduceMotion(ReduceMotion.System)}
           exiting={FadeOut.duration(motion.fast).reduceMotion(ReduceMotion.System)}
-          style={styles.backdrop}
+          style={StyleSheet.absoluteFill}
         >
+          <BlurView
+            intensity={blur.sheet}
+            tint={scheme === 'dark' ? 'dark' : 'light'}
+            style={StyleSheet.absoluteFill}
+          />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={closeLabel}
@@ -41,6 +49,7 @@ export function BottomSheet({ visible, title, onClose, closeLabel, children }: B
           accessibilityViewIsModal
           style={[
             styles.sheet,
+            elevation('lg'),
             {
               backgroundColor: colors.surface,
               borderColor: colors.border,
@@ -49,9 +58,12 @@ export function BottomSheet({ visible, title, onClose, closeLabel, children }: B
           ]}
         >
           <View style={[styles.handle, { backgroundColor: colors.border }]} />
-          <Text variant="lead" weight="bold" accessibilityRole="header">
-            {title}
-          </Text>
+          <View style={styles.header}>
+            <Text variant="heading" weight="bold" accessibilityRole="header" style={styles.title}>
+              {title}
+            </Text>
+            <IconButton icon={X} label={closeLabel} onPress={onClose} />
+          </View>
           {children}
         </Animated.View>
       </View>
@@ -64,22 +76,28 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(0,0,0,0.45)',
-  },
   sheet: {
-    borderTopLeftRadius: radius.card,
-    borderTopRightRadius: radius.card,
-    borderWidth: 1,
-    padding: spacing.lg,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.md,
     gap: spacing.md,
-    maxHeight: '80%',
+    maxHeight: '85%',
   },
   handle: {
     alignSelf: 'center',
     width: 48,
     height: 4,
     borderRadius: radius.pill,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+  },
+  title: {
+    flex: 1,
   },
 });

@@ -1,0 +1,86 @@
+{
+  "common": {
+    "retry": "حاول مرة أخرى",
+    "continue": "متابعة",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "loading": "جارٍ التحميل",
+    "offline": "أنت غير متصل بالإنترنت",
+    "back": "رجوع",
+    "search": "بحث",
+    "clear": "مسح"
+  },
+  "splash": {
+    "tagline": "رعاية تستمر بعد زيارة العيادة."
+  },
+  "language": {
+    "title": "اختر لغتك",
+    "subtitle": "يمكنك تغييرها في أي وقت من الإعدادات.",
+    "searchLabel": "ابحث عن اللغات",
+    "searchPlaceholder": "ابحث بالاسم",
+    "noResultsTitle": "لم يتم العثور على لغة",
+    "noResultsMessage": "جرّب تهجئة أخرى أو امسح البحث.",
+    "detected": "تم اكتشافها من هاتفك",
+    "selected": "محددة",
+    "reloadNote": "يُعاد تشغيل التطبيق عند تغيّر اتجاه القراءة.",
+    "change": "تغيير اللغة"
+  },
+  "home": {
+    "welcome": "مرحبًا بك في {{appName}}",
+    "welcomeSubtitle": "رعايتك في مكان واحد هادئ.",
+    "settingsLabel": "فتح الإعدادات",
+    "emergencyTitle": "مساعدة طارئة",
+    "emergencySubtitle": "اتصل بالرقم 1122 أو 115 في أي وقت"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "appearance": "المظهر",
+    "language": "اللغة",
+    "languageHint": "لغة التطبيق واتجاه القراءة"
+  },
+  "theme": {
+    "system": "النظام",
+    "light": "فاتح",
+    "dark": "داكن"
+  },
+  "health": {
+    "title": "الاتصال بالخادم",
+    "ok": "متصل",
+    "degraded": "متاح جزئيًا",
+    "database": "قاعدة البيانات",
+    "supabase": "خدمة الحساب",
+    "version": "الإصدار {{version}}",
+    "probeOk": "يعمل",
+    "probeUnavailable": "غير متاح",
+    "probeNotConfigured": "غير مهيأ",
+    "errorTitle": "تعذّر الوصول إلى الخادم",
+    "errorMessage": "تأكد من أن الهاتف والكمبيوتر على شبكة Wi-Fi نفسها وأن الخادم يعمل.",
+    "offlineTitle": "لا يوجد اتصال بالإنترنت",
+    "offlineMessage": "اتصل بالإنترنت للتحقق من الخادم.",
+    "emptyTitle": "عنوان الخادم مفقود",
+    "emptyMessage": "اكتب عنوان الخادم في ملف إعدادات التطبيق ثم أعد التشغيل.",
+    "servicesWorking_zero": "لا توجد خدمات تعمل",
+    "servicesWorking_one": "خدمة واحدة تعمل",
+    "servicesWorking_two": "خدمتان تعملان",
+    "servicesWorking_few": "{{count}} خدمات تعمل",
+    "servicesWorking_many": "{{count}} خدمة تعمل",
+    "servicesWorking_other": "{{count}} خدمة تعمل",
+    "lastChecked": "آخر فحص: {{time}}",
+    "refresh": "افحص مرة أخرى"
+  },
+  "emergency": {
+    "title": "طوارئ",
+    "subtitle": "اطلب المساعدة. تعمل هذه الشاشة دون تسجيل دخول ودون إنترنت.",
+    "callRescue": "اتصل بالرقم 1122 (الإنقاذ)",
+    "callEdhi": "اتصل بالرقم 115 (إيدهي)",
+    "offlineBadge": "تعمل دون إنترنت",
+    "callFailed": "لا يمكن لهذا الجهاز إجراء مكالمات."
+  },
+  "consent": {
+    "agree": "أوافق",
+    "decline": "ليس الآن"
+  },
+  "select": {
+    "placeholder": "اختر"
+  }
+}

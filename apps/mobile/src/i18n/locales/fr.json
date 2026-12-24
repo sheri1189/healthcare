@@ -1,0 +1,86 @@
+{
+  "common": {
+    "retry": "Réessayer",
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "loading": "Chargement",
+    "offline": "Vous êtes hors ligne",
+    "back": "Retour",
+    "search": "Rechercher",
+    "clear": "Effacer"
+  },
+  "splash": {
+    "tagline": "Des soins qui continuent après la clinique."
+  },
+  "language": {
+    "title": "Choisissez votre langue",
+    "subtitle": "Vous pouvez la modifier à tout moment dans les réglages.",
+    "searchLabel": "Rechercher une langue",
+    "searchPlaceholder": "Rechercher par nom",
+    "noResultsTitle": "Aucune langue trouvée",
+    "noResultsMessage": "Essayez une autre orthographe ou effacez la recherche.",
+    "detected": "Détectée sur votre téléphone",
+    "selected": "Sélectionnée",
+    "reloadNote": "L'application redémarre lorsque le sens de lecture change.",
+    "change": "Changer de langue"
+  },
+  "home": {
+    "welcome": "Bienvenue sur {{appName}}",
+    "welcomeSubtitle": "Vos soins, dans un seul endroit serein.",
+    "settingsLabel": "Ouvrir les réglages",
+    "emergencyTitle": "Aide d'urgence",
+    "emergencySubtitle": "Appelez le 1122 ou le 115 à tout moment"
+  },
+  "settings": {
+    "title": "Réglages",
+    "appearance": "Apparence",
+    "language": "Langue",
+    "languageHint": "Langue de l'application et sens de lecture"
+  },
+  "theme": {
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "health": {
+    "title": "Connexion au serveur",
+    "ok": "Connecté",
+    "degraded": "Partiellement disponible",
+    "database": "Base de données",
+    "supabase": "Service de compte",
+    "version": "Version {{version}}",
+    "probeOk": "Fonctionne",
+    "probeUnavailable": "Injoignable",
+    "probeNotConfigured": "Non configuré",
+    "errorTitle": "Serveur injoignable",
+    "errorMessage": "Vérifiez que votre téléphone et votre ordinateur sont sur le même Wi-Fi et que le serveur fonctionne.",
+    "offlineTitle": "Pas de connexion internet",
+    "offlineMessage": "Connectez-vous à internet pour vérifier le serveur.",
+    "emptyTitle": "Adresse du serveur manquante",
+    "emptyMessage": "Renseignez l'adresse du serveur dans le fichier de configuration de l'application, puis redémarrez.",
+    "servicesWorking_zero": "{{count}} service fonctionne",
+    "servicesWorking_one": "{{count}} service fonctionne",
+    "servicesWorking_two": "{{count}} services fonctionnent",
+    "servicesWorking_few": "{{count}} services fonctionnent",
+    "servicesWorking_many": "{{count}} services fonctionnent",
+    "servicesWorking_other": "{{count}} services fonctionnent",
+    "lastChecked": "Dernière vérification : {{time}}",
+    "refresh": "Vérifier à nouveau"
+  },
+  "emergency": {
+    "title": "Urgence",
+    "subtitle": "Appelez à l'aide. Cet écran fonctionne sans connexion à un compte ni internet.",
+    "callRescue": "Appeler le 1122 (secours)",
+    "callEdhi": "Appeler le 115 (Edhi)",
+    "offlineBadge": "Fonctionne hors ligne",
+    "callFailed": "Cet appareil ne peut pas passer d'appels."
+  },
+  "consent": {
+    "agree": "J'accepte",
+    "decline": "Pas maintenant"
+  },
+  "select": {
+    "placeholder": "Sélectionner"
+  }
+}

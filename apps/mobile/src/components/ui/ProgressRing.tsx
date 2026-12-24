@@ -26,7 +26,7 @@ export function ProgressRing({
   accessibilityLabel,
   children,
 }: ProgressRingProps) {
-  const { colors } = useTheme();
+  const { colors, direction } = useTheme();
   const clamped = clampProgress(progress);
   const radiusValue = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radiusValue;
@@ -40,7 +40,7 @@ export function ProgressRing({
       accessibilityValue={{ min: 0, max: 100, now: percent }}
       style={{ width: size, height: size }}
     >
-      <Svg width={size} height={size} style={styles.svg}>
+      <Svg width={size} height={size} style={[styles.svg, { transform: [{ scaleX: direction }] }]}>
         <Circle
           cx={size / 2}
           cy={size / 2}

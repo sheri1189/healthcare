@@ -1,0 +1,86 @@
+{
+  "common": {
+    "retry": "Reintentar",
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "loading": "Cargando",
+    "offline": "Estás sin conexión",
+    "back": "Volver",
+    "search": "Buscar",
+    "clear": "Borrar"
+  },
+  "splash": {
+    "tagline": "Una atención que continúa después de la clínica."
+  },
+  "language": {
+    "title": "Elige tu idioma",
+    "subtitle": "Puedes cambiarlo en cualquier momento en los ajustes.",
+    "searchLabel": "Buscar idiomas",
+    "searchPlaceholder": "Buscar por nombre",
+    "noResultsTitle": "No se encontró ningún idioma",
+    "noResultsMessage": "Prueba otra ortografía o borra la búsqueda.",
+    "detected": "Detectado en tu teléfono",
+    "selected": "Seleccionado",
+    "reloadNote": "La app se reinicia cuando cambia la dirección de lectura.",
+    "change": "Cambiar idioma"
+  },
+  "home": {
+    "welcome": "Te damos la bienvenida a {{appName}}",
+    "welcomeSubtitle": "Tu atención, en un solo lugar tranquilo.",
+    "settingsLabel": "Abrir ajustes",
+    "emergencyTitle": "Ayuda de emergencia",
+    "emergencySubtitle": "Llama al 1122 o al 115 en cualquier momento"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "appearance": "Apariencia",
+    "language": "Idioma",
+    "languageHint": "Idioma de la app y dirección de lectura"
+  },
+  "theme": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "health": {
+    "title": "Conexión con el servidor",
+    "ok": "Conectado",
+    "degraded": "Parcialmente disponible",
+    "database": "Base de datos",
+    "supabase": "Servicio de cuentas",
+    "version": "Versión {{version}}",
+    "probeOk": "Funciona",
+    "probeUnavailable": "No se puede acceder",
+    "probeNotConfigured": "Sin configurar",
+    "errorTitle": "No se puede acceder al servidor",
+    "errorMessage": "Comprueba que el teléfono y el ordenador estén en la misma red Wi-Fi y que el servidor esté en marcha.",
+    "offlineTitle": "Sin conexión a internet",
+    "offlineMessage": "Conéctate a internet para comprobar el servidor.",
+    "emptyTitle": "Falta la dirección del servidor",
+    "emptyMessage": "Escribe la dirección del servidor en el archivo de configuración de la app y reinicia.",
+    "servicesWorking_zero": "{{count}} servicios funcionan",
+    "servicesWorking_one": "{{count}} servicio funciona",
+    "servicesWorking_two": "{{count}} servicios funcionan",
+    "servicesWorking_few": "{{count}} servicios funcionan",
+    "servicesWorking_many": "{{count}} servicios funcionan",
+    "servicesWorking_other": "{{count}} servicios funcionan",
+    "lastChecked": "Última comprobación: {{time}}",
+    "refresh": "Comprobar de nuevo"
+  },
+  "emergency": {
+    "title": "Emergencia",
+    "subtitle": "Pide ayuda. Esta pantalla funciona sin iniciar sesión y sin internet.",
+    "callRescue": "Llamar al 1122 (rescate)",
+    "callEdhi": "Llamar al 115 (Edhi)",
+    "offlineBadge": "Funciona sin conexión",
+    "callFailed": "Este dispositivo no puede hacer llamadas."
+  },
+  "consent": {
+    "agree": "Acepto",
+    "decline": "Ahora no"
+  },
+  "select": {
+    "placeholder": "Seleccionar"
+  }
+}

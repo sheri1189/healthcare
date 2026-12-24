@@ -1,11 +1,11 @@
-import type { LucideIcon } from 'lucide-react-native';
-import { Inbox } from 'lucide-react-native';
+import { Inbox, type LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
+import { Icon } from './Icon';
 import { Text } from './Text';
 
 export type EmptyStateProps = {
@@ -16,14 +16,21 @@ export type EmptyStateProps = {
   onAction?: () => void;
 };
 
-export function EmptyState({ title, message, icon: Icon = Inbox, actionLabel, onAction }: EmptyStateProps) {
+export function EmptyState({
+  title,
+  message,
+  icon = Inbox,
+  actionLabel,
+  onAction,
+}: EmptyStateProps) {
   const { colors } = useTheme();
+
   return (
     <View accessible accessibilityRole="summary" style={styles.container}>
       <View style={[styles.iconWrap, { backgroundColor: colors.primarySoft }]}>
-        <Icon size={32} color={colors.primary} />
+        <Icon icon={icon} size="lg" tone="brand" />
       </View>
-      <Text variant="lead" weight="semibold" style={styles.centered}>
+      <Text variant="heading" weight="semibold" style={styles.centered}>
         {title}
       </Text>
       {message ? (

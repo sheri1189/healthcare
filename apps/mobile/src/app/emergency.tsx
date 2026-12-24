@@ -1,11 +1,21 @@
-import { Phone } from 'lucide-react-native';
+import { Phone, Siren, WifiOff } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
-import { Button, Screen, Text } from '@/components/ui';
+import {
+  Badge,
+  Button,
+  GradientCard,
+  Icon,
+  Reveal,
+  Screen,
+  ScreenHeader,
+  Text,
+} from '@/components/ui';
 import { EMERGENCY_NUMBERS } from '@/config/app';
+import { warningFeedback } from '@/lib/haptics';
 import { spacing } from '@/theme/tokens';
 
 export default function EmergencyScreen() {
@@ -15,6 +25,7 @@ export default function EmergencyScreen() {
 
   const call = async (number: string) => {
     setFailed(false);
+    warningFeedback();
     try {
       await Linking.openURL(`tel:${number}`);
     } catch {
@@ -23,38 +34,51 @@ export default function EmergencyScreen() {
   };
 
   return (
-    <Screen>
-      <View style={styles.header}>
-        <Text variant="display" weight="bold" tone="danger" accessibilityRole="header">
-          {t('emergency.title')}
-        </Text>
-        <Text tone="secondary">{t('emergency.subtitle')}</Text>
-      </View>
-      <Button
-        label={t('emergency.callRescue')}
-        icon={Phone}
-        variant="danger"
-        onPress={() => void call(EMERGENCY_NUMBERS.rescue)}
-      />
-      <Button
-        label={t('emergency.callEdhi')}
-        icon={Phone}
-        variant="danger"
-        onPress={() => void call(EMERGENCY_NUMBERS.edhi)}
-      />
-      {failed ? (
-        <Text tone="danger" accessibilityLiveRegion="polite">
-          {t('emergency.callFailed')}
-        </Text>
-      ) : null}
-      <Button label={t('common.back')} variant="ghost" onPress={() => router.back()} />
+    <Screen
+      header={<ScreenHeader backLabel={t('common.back')} onBack={() => router.back()} />}
+    >
+      <Reveal index={0}>
+        <GradientCard variant="emergency">
+          <Icon icon={Siren} size="xl" tone="onPrimary" />
+          <View style={styles.copy}>
+            <Text variant="display" weight="bold" tone="onPrimary" accessibilityRole="header">
+              {t('emergency.title')}
+            </Text>
+            <Text tone="onPrimary">{t('emergency.subtitle')}</Text>
+          </View>
+          <Badge tone="neutral" icon={WifiOff} label={t('emergency.offlineBadge')} />
+        </GradientCard>
+      </Reveal>
+      <Reveal index={1}>
+        <View style={styles.actions}>
+          <Button
+            label={t('emergency.callRescue')}
+            icon={Phone}
+            variant="danger"
+            onPress={() => void call(EMERGENCY_NUMBERS.rescue)}
+          />
+          <Button
+            label={t('emergency.callEdhi')}
+            icon={Phone}
+            variant="danger"
+            onPress={() => void call(EMERGENCY_NUMBERS.edhi)}
+          />
+          {failed ? (
+            <Text tone="danger" accessibilityLiveRegion="polite">
+              {t('emergency.callFailed')}
+            </Text>
+          ) : null}
+        </View>
+      </Reveal>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
+  copy: {
     gap: spacing.sm,
-    paddingTop: spacing.md,
+  },
+  actions: {
+    gap: spacing.md,
   },
 });

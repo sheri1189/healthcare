@@ -1,3 +1,7 @@
+from typing import cast
+
+from sqlalchemy import CheckConstraint, Table
+
 from app.models import Base, Job, User
 
 
@@ -34,3 +38,15 @@ def test_jobs_columns() -> None:
         "created_at",
         "updated_at",
     } <= columns
+
+
+def test_language_constraint_lists_supported_languages() -> None:
+    from app.models.user import LANGUAGES
+
+    assert LANGUAGES == ("en", "de", "ar", "fr", "es", "tr")
+    table = cast(Table, User.__table__)
+    names = {
+        str(c.name): str(c.sqltext) for c in table.constraints if isinstance(c, CheckConstraint)
+    }
+    assert "'ur'" not in names["users_language_check"]
+    assert "'tr'" in names["users_language_check"]

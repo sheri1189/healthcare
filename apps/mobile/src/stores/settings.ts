@@ -1,18 +1,14 @@
 import { create } from 'zustand';
 
+import { detectDeviceLanguage, isLanguage, type Language } from '@/i18n/languages';
 import { readString, writeString } from '@/lib/storage';
 
-export type Language = 'en' | 'ur' | 'pa';
 export type ThemePreference = 'system' | 'light' | 'dark';
 
-export const LANGUAGES: readonly Language[] = ['en', 'ur', 'pa'];
 export const THEME_PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
 
 const LANGUAGE_KEY = 'shifora.language';
 const THEME_KEY = 'shifora.theme';
-
-export const isLanguage = (value: string | null): value is Language =>
-  value !== null && (LANGUAGES as readonly string[]).includes(value);
 
 export const isThemePreference = (value: string | null): value is ThemePreference =>
   value !== null && (THEME_PREFERENCES as readonly string[]).includes(value);
@@ -20,6 +16,7 @@ export const isThemePreference = (value: string | null): value is ThemePreferenc
 type SettingsState = {
   language: Language;
   languageChosen: boolean;
+  detectedLanguage: Language;
   themePreference: ThemePreference;
   setLanguage: (language: Language) => void;
   setThemePreference: (preference: ThemePreference) => void;
@@ -27,10 +24,12 @@ type SettingsState = {
 
 const storedLanguage = readString(LANGUAGE_KEY);
 const storedTheme = readString(THEME_KEY);
+const detectedLanguage = detectDeviceLanguage();
 
 export const useSettings = create<SettingsState>((set) => ({
-  language: isLanguage(storedLanguage) ? storedLanguage : 'en',
+  language: isLanguage(storedLanguage) ? storedLanguage : detectedLanguage,
   languageChosen: isLanguage(storedLanguage),
+  detectedLanguage,
   themePreference: isThemePreference(storedTheme) ? storedTheme : 'system',
   setLanguage: (language) => {
     writeString(LANGUAGE_KEY, language);

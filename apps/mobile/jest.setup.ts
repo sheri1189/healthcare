@@ -6,22 +6,47 @@ jest.mock('react-native-reanimated', () => {
   };
   return {
     __esModule: true,
-    default: { View },
+    default: { View, createAnimatedComponent: <T,>(component: T) => component },
     ReduceMotion: { System: 'system' },
     FadeIn: builder(),
     FadeOut: builder(),
     FadeInDown: builder(),
     FadeOutDown: builder(),
+    FadeInUp: builder(),
+    FadeOutUp: builder(),
     SlideInDown: builder(),
     SlideOutDown: builder(),
-    useSharedValue: <T,>(initial: T) => ({ value: initial }),
+    ZoomIn: builder(),
+    useSharedValue: <T,>(initial: T) => {
+      const shared = {
+        value: initial,
+        get: () => shared.value,
+        set: (next: T) => {
+          shared.value = next;
+        },
+      };
+      return shared;
+    },
     useAnimatedStyle: () => ({}),
+    useReducedMotion: () => false,
     withRepeat: <T,>(value: T) => value,
     withTiming: <T,>(value: T) => value,
   };
 });
 
 jest.mock('expo-sqlite/localStorage/install', () => ({}));
+
+jest.mock('expo-localization', () => ({
+  getLocales: jest.fn(() => [{ languageCode: 'en', languageTag: 'en-US' }]),
+}));
+
+jest.mock('expo-haptics', () => ({
+  selectionAsync: jest.fn(() => Promise.resolve()),
+  impactAsync: jest.fn(() => Promise.resolve()),
+  notificationAsync: jest.fn(() => Promise.resolve()),
+  ImpactFeedbackStyle: { Light: 'light' },
+  NotificationFeedbackType: { Warning: 'warning' },
+}));
 
 jest.mock('@react-native-community/netinfo', () => ({
   __esModule: true,

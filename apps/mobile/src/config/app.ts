@@ -1,6 +1,6 @@
 export const APP_NAME = 'Shifora';
-export const APP_TAGLINE = 'Care that continues after the clinic.';
 export const API_PREFIX = '/api/v1';
+export const DISPLAY_TIME_ZONE = 'Asia/Karachi';
 
 const stripTrailingSlash = (value: string | undefined): string => (value ?? '').trim().replace(/\/+$/, '');
 

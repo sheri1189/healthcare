@@ -1,102 +1,93 @@
-import { Moon, Siren, Sun, Smartphone, type LucideIcon } from 'lucide-react-native';
+import { HeartPulse, Settings, Siren } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, LanguageSwitcher, Screen, Text } from '@/components/ui';
+import {
+  Card,
+  GradientCard,
+  Icon,
+  IconButton,
+  ListRow,
+  Reveal,
+  Screen,
+  Text,
+} from '@/components/ui';
 import { APP_NAME } from '@/config/app';
 import { HealthCard } from '@/features/health/HealthCard';
-import { THEME_PREFERENCES, type ThemePreference } from '@/stores/settings';
-import { radius, spacing, touchTarget } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
-
-const themeIcons: Record<ThemePreference, LucideIcon> = {
-  system: Smartphone,
-  light: Sun,
-  dark: Moon,
-};
 
 export default function HomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { colors, preference, setPreference } = useTheme();
+  const { colors } = useTheme();
 
   return (
-    <Screen>
-      <View style={styles.header}>
-        <Text variant="display" weight="bold" tone="brand">
-          {APP_NAME}
-        </Text>
-        <Text tone="secondary">{t('home.tagline')}</Text>
-      </View>
-
-      <HealthCard />
-
-      <Card>
-        <Text variant="lead" weight="bold" accessibilityRole="header">
-          {t('home.appearance')}
-        </Text>
-        <View accessibilityRole="radiogroup" style={styles.themeRow}>
-          {THEME_PREFERENCES.map((option) => {
-            const active = option === preference;
-            const Icon = themeIcons[option];
-            return (
-              <Pressable
-                key={option}
-                accessibilityRole="radio"
-                accessibilityLabel={t(`theme.${option}`)}
-                accessibilityState={{ checked: active }}
-                onPress={() => setPreference(option)}
-                style={[
-                  styles.themePill,
-                  {
-                    borderColor: active ? colors.primary : colors.border,
-                    backgroundColor: active ? colors.primarySoft : colors.surface,
-                  },
-                ]}
-              >
-                <Icon size={18} color={active ? colors.primary : colors.textSecondary} />
-                <Text weight={active ? 'bold' : 'regular'}>{t(`theme.${option}`)}</Text>
-              </Pressable>
-            );
-          })}
+    <Screen
+      header={
+        <View style={styles.topBar}>
+          <View style={styles.brand}>
+            <View style={[styles.mark, { backgroundColor: colors.primarySoft }]}>
+              <Icon icon={HeartPulse} tone="brand" />
+            </View>
+            <Text variant="heading" weight="bold">
+              {APP_NAME}
+            </Text>
+          </View>
+          <IconButton
+            icon={Settings}
+            label={t('home.settingsLabel')}
+            onPress={() => router.push('/settings')}
+          />
         </View>
-      </Card>
+      }
+    >
+      <Reveal index={0}>
+        <GradientCard>
+          <Text variant="title" weight="bold" tone="onPrimary" accessibilityRole="header">
+            {t('home.welcome', { appName: APP_NAME })}
+          </Text>
+          <Text tone="onPrimary">{t('home.welcomeSubtitle')}</Text>
+        </GradientCard>
+      </Reveal>
 
-      <Card>
-        <Text variant="lead" weight="bold" accessibilityRole="header">
-          {t('home.language')}
-        </Text>
-        <LanguageSwitcher />
-      </Card>
+      <Reveal index={1}>
+        <HealthCard />
+      </Reveal>
 
-      <Button
-        label={t('home.emergency')}
-        icon={Siren}
-        variant="danger"
-        onPress={() => router.push('/emergency')}
-      />
+      <Reveal index={2}>
+        <Card padded={false} elevated="sm">
+          <ListRow
+            icon={Siren}
+            iconTone="danger"
+            title={t('home.emergencyTitle')}
+            subtitle={t('home.emergencySubtitle')}
+            onPress={() => router.push('/emergency')}
+          />
+        </Card>
+      </Reveal>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
-    gap: spacing.xs,
-    paddingTop: spacing.md,
-  },
-  themeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  themePill: {
-    minHeight: touchTarget,
+  topBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
-    borderWidth: 1.5,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
+    justifyContent: 'space-between',
+    gap: spacing.md,
+  },
+  brand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  mark: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.input,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

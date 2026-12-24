@@ -1,11 +1,13 @@
-import { CircleAlert, WifiOff, type LucideIcon } from 'lucide-react-native';
+import { CircleAlert, RefreshCw, WifiOff } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { toneColor } from '@/theme/tone';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
+import { Icon } from './Icon';
 import { Text } from './Text';
 
 export type ErrorStateProps = {
@@ -19,15 +21,19 @@ export type ErrorStateProps = {
 export function ErrorState({ title, message, onRetry, retryLabel, offline = false }: ErrorStateProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const Icon: LucideIcon = offline ? WifiOff : CircleAlert;
-  const tone = offline ? colors.textSecondary : colors.danger;
+  const tone = offline ? 'secondary' : 'danger';
 
   return (
     <View accessible accessibilityRole="alert" style={styles.container}>
-      <View style={[styles.iconWrap, { borderColor: tone, backgroundColor: colors.surface }]}>
-        <Icon size={32} color={tone} />
+      <View
+        style={[
+          styles.iconWrap,
+          { borderColor: toneColor(colors, tone), backgroundColor: colors.surface },
+        ]}
+      >
+        <Icon icon={offline ? WifiOff : CircleAlert} size="lg" tone={tone} />
       </View>
-      <Text variant="lead" weight="semibold" style={styles.centered}>
+      <Text variant="heading" weight="semibold" style={styles.centered}>
         {title}
       </Text>
       {message ? (
@@ -38,6 +44,7 @@ export function ErrorState({ title, message, onRetry, retryLabel, offline = fals
       {onRetry ? (
         <Button
           label={retryLabel ?? t('common.retry')}
+          icon={RefreshCw}
           onPress={onRetry}
           variant="secondary"
           fullWidth={false}

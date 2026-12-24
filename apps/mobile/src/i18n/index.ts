@@ -1,42 +1,48 @@
 import i18n, { changeLanguage as changeI18nLanguage, use as registerPlugin } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { useSettings, type Language } from '@/stores/settings';
+import { useSettings } from '@/stores/settings';
 
-import { prepareDirection, reloadApp } from './rtl';
+import { DEFAULT_LANGUAGE, type Language } from './languages';
+import ar from './locales/ar.json';
+import de from './locales/de.json';
 import en from './locales/en.json';
-import pa from './locales/pa.json';
-import ur from './locales/ur.json';
+import es from './locales/es.json';
+import fr from './locales/fr.json';
+import tr from './locales/tr.json';
+import { prepareDirection, reloadAllowed, reloadApp } from './rtl';
 
-export const LANGUAGE_NAMES: Record<Language, string> = {
-  en: 'English',
-  ur: 'اردو',
-  pa: 'پنجابی',
-};
+export const resources = {
+  en: { translation: en },
+  de: { translation: de },
+  ar: { translation: ar },
+  fr: { translation: fr },
+  es: { translation: es },
+  tr: { translation: tr },
+} as const;
 
 if (!i18n.isInitialized) {
   void registerPlugin(initReactI18next).init({
-    resources: {
-      en: { translation: en },
-      ur: { translation: ur },
-      pa: { translation: pa },
-    },
+    resources,
     lng: useSettings.getState().language,
-    fallbackLng: 'en',
+    fallbackLng: DEFAULT_LANGUAGE,
     interpolation: { escapeValue: false },
     returnNull: false,
     react: { useSuspense: false },
   });
-  prepareDirection(useSettings.getState().language);
+  if (prepareDirection(useSettings.getState().language) && reloadAllowed()) {
+    void reloadApp();
+  }
 }
 
-export const changeLanguage = async (language: Language): Promise<void> => {
+export const changeLanguage = async (language: Language): Promise<boolean> => {
   useSettings.getState().setLanguage(language);
   await changeI18nLanguage(language);
   const needsReload = prepareDirection(language);
   if (needsReload) {
     await reloadApp();
   }
+  return needsReload;
 };
 
 export default i18n;

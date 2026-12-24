@@ -1,12 +1,24 @@
+import { BlurView } from 'expo-blur';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from 'lucide-react-native';
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { motion, radius, spacing } from '@/theme/tokens';
+import { toneColor, type Tone } from '@/theme/tone';
+import { blur, motion, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { Icon } from './Icon';
 import { Text } from './Text';
 
 export type ToastTone = 'success' | 'warning' | 'danger' | 'neutral';
@@ -26,10 +38,17 @@ const icons: Record<ToastTone, LucideIcon> = {
   neutral: Info,
 };
 
+const tones: Record<ToastTone, Tone> = {
+  success: 'success',
+  warning: 'warning',
+  danger: 'danger',
+  neutral: 'secondary',
+};
+
 const DISPLAY_MS = 3500;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const { colors } = useTheme();
+  const { colors, scheme, elevation } = useTheme();
   const insets = useSafeAreaInsets();
   const [current, setCurrent] = useState<ToastMessage | null>(null);
   const counter = useRef(0);
@@ -54,8 +73,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const api = useMemo<ToastApi>(() => ({ show }), [show]);
-  const Icon = current ? icons[current.tone] : Info;
-  const toneColor = current ? (current.tone === 'neutral' ? colors.textSecondary : colors[current.tone]) : colors.border;
 
   return (
     <ToastContext.Provider value={api}>
@@ -68,9 +85,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             exiting={FadeOutDown.duration(motion.fast).reduceMotion(ReduceMotion.System)}
             accessibilityLiveRegion="polite"
             accessibilityRole="alert"
-            style={[styles.toast, { backgroundColor: colors.surface, borderColor: toneColor }]}
+            style={[
+              styles.toast,
+              elevation('md'),
+              { borderColor: toneColor(colors, tones[current.tone]), backgroundColor: colors.surface },
+            ]}
           >
-            <Icon size={20} color={toneColor} />
+            <BlurView
+              intensity={blur.toast}
+              tint={scheme === 'dark' ? 'dark' : 'light'}
+              style={StyleSheet.absoluteFill}
+            />
+            <Icon icon={icons[current.tone]} tone={tones[current.tone]} />
             <Text variant="small" weight="semibold" style={styles.message}>
               {current.message}
             </Text>
@@ -105,6 +131,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     maxWidth: 480,
+    overflow: 'hidden',
   },
   message: {
     flexShrink: 1,

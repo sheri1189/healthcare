@@ -1,9 +1,10 @@
-import { isLanguage, isThemePreference, useSettings } from '../settings';
+import { isThemePreference, useSettings } from '../settings';
+import { isLanguage } from '@/i18n/languages';
 
 describe('settings store', () => {
   it('validates language values', () => {
-    expect(isLanguage('ur')).toBe(true);
-    expect(isLanguage('fr')).toBe(false);
+    expect(isLanguage('ar')).toBe(true);
+    expect(isLanguage('ur')).toBe(false);
     expect(isLanguage(null)).toBe(false);
   });
 
@@ -13,10 +14,10 @@ describe('settings store', () => {
   });
 
   it('stores language and marks it as chosen', () => {
-    useSettings.getState().setLanguage('pa');
-    expect(useSettings.getState().language).toBe('pa');
+    useSettings.getState().setLanguage('de');
+    expect(useSettings.getState().language).toBe('de');
     expect(useSettings.getState().languageChosen).toBe(true);
-    expect(globalThis.localStorage.getItem('shifora.language')).toBe('pa');
+    expect(globalThis.localStorage.getItem('shifora.language')).toBe('de');
   });
 
   it('stores theme preference', () => {

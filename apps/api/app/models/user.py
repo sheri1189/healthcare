@@ -16,7 +16,7 @@ ROLES = (
     "pharmacist",
     "admin",
 )
-LANGUAGES = ("en", "ur", "pa")
+LANGUAGES = ("en", "de", "ar", "fr", "es", "tr")
 THEMES = ("system", "light", "dark")
 STATUSES = ("active", "pending", "suspended")
 

@@ -1,11 +1,13 @@
 import { WifiOff } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, { FadeInUp, FadeOutUp, ReduceMotion } from 'react-native-reanimated';
 
 import { useNetwork } from '@/lib/useNetwork';
-import { spacing } from '@/theme/tokens';
+import { motion, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { Icon } from './Icon';
 import { Text } from './Text';
 
 export function OfflineBanner() {
@@ -18,16 +20,18 @@ export function OfflineBanner() {
   }
 
   return (
-    <View
+    <Animated.View
+      entering={FadeInUp.duration(motion.normal).reduceMotion(ReduceMotion.System)}
+      exiting={FadeOutUp.duration(motion.fast).reduceMotion(ReduceMotion.System)}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       style={[styles.banner, { backgroundColor: colors.warning }]}
     >
-      <WifiOff size={18} color={colors.onPrimary} />
+      <Icon icon={WifiOff} size="sm" tone="onPrimary" />
       <Text variant="small" weight="semibold" tone="onPrimary">
         {t('common.offline')}
       </Text>
-    </View>
+    </Animated.View>
   );
 }
 

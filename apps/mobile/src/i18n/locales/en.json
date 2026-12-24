@@ -6,23 +6,42 @@
     "close": "Close",
     "loading": "Loading",
     "offline": "You are offline",
-    "back": "Back"
+    "back": "Go back",
+    "search": "Search",
+    "clear": "Clear"
+  },
+  "splash": {
+    "tagline": "Care that continues after the clinic."
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "You can change it any time in settings.",
+    "searchLabel": "Search languages",
+    "searchPlaceholder": "Search by name",
+    "noResultsTitle": "No language found",
+    "noResultsMessage": "Try another spelling or clear the search.",
+    "detected": "Detected from your phone",
+    "selected": "Selected",
+    "reloadNote": "The app restarts when the reading direction changes.",
+    "change": "Change language"
   },
   "home": {
-    "tagline": "Care that continues after the clinic.",
+    "welcome": "Welcome to {{appName}}",
+    "welcomeSubtitle": "Your care, in one calm place.",
+    "settingsLabel": "Open settings",
+    "emergencyTitle": "Emergency help",
+    "emergencySubtitle": "Call 1122 or 115 any time"
+  },
+  "settings": {
+    "title": "Settings",
     "appearance": "Appearance",
     "language": "Language",
-    "emergency": "Emergency"
+    "languageHint": "App language and reading direction"
   },
   "theme": {
     "system": "System",
     "light": "Light",
     "dark": "Dark"
-  },
-  "language": {
-    "title": "Choose your language",
-    "subtitle": "You can change this later in settings.",
-    "reloadNote": "The app restarts when the reading direction changes."
   },
   "health": {
     "title": "Server connection",
@@ -39,17 +58,23 @@
     "offlineTitle": "No internet connection",
     "offlineMessage": "Connect to the internet to check the server.",
     "emptyTitle": "Server address missing",
-    "emptyMessage": "Set the server address in the app settings file and restart."
+    "emptyMessage": "Set the server address in the app settings file and restart.",
+    "servicesWorking_zero": "{{count}} services are working",
+    "servicesWorking_one": "{{count}} service is working",
+    "servicesWorking_two": "{{count}} services are working",
+    "servicesWorking_few": "{{count}} services are working",
+    "servicesWorking_many": "{{count}} services are working",
+    "servicesWorking_other": "{{count}} services are working",
+    "lastChecked": "Last checked {{time}}",
+    "refresh": "Check again"
   },
   "emergency": {
     "title": "Emergency",
-    "subtitle": "Call for help. This screen works without signing in.",
+    "subtitle": "Call for help. This screen works without signing in or internet.",
     "callRescue": "Call 1122 (Rescue)",
     "callEdhi": "Call 115 (Edhi)",
+    "offlineBadge": "Works offline",
     "callFailed": "This device cannot place calls."
-  },
-  "toast": {
-    "languageChanged": "Language changed"
   },
   "consent": {
     "agree": "I agree",

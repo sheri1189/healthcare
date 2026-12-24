@@ -2,9 +2,9 @@ import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/theme/tokens';
-import { useTheme } from '@/theme/useTheme';
 
 import { Card } from './Card';
+import { Icon } from './Icon';
 import { Text } from './Text';
 
 export type StatTileProps = {
@@ -14,14 +14,13 @@ export type StatTileProps = {
   icon?: LucideIcon;
 };
 
-export function StatTile({ label, value, unit, icon: Icon }: StatTileProps) {
-  const { colors } = useTheme();
+export function StatTile({ label, value, unit, icon }: StatTileProps) {
   const spoken = unit ? `${label}: ${value} ${unit}` : `${label}: ${value}`;
 
   return (
     <Card accessible accessibilityLabel={spoken} style={styles.tile}>
       <View style={styles.header}>
-        {Icon ? <Icon size={18} color={colors.textSecondary} /> : null}
+        {icon ? <Icon icon={icon} size="sm" tone="secondary" /> : null}
         <Text variant="small" tone="secondary">
           {label}
         </Text>

@@ -55,37 +55,36 @@ export const fontSizes = { xs: 13, sm: 15, md: 17, lg: 20, xl: 24, xxl: 32 } as 
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { input: 12, card: 16, pill: 999 } as const;
+export const radius = { input: 12, card: 16, sheet: 24, pill: 999 } as const;
 
 export const motion = { fast: 150, normal: 200, slow: 250 } as const;
 
 export const touchTarget = 48;
 
-export const fontFamilies = {
-  latin: {
-    regular: 'Inter_400Regular',
-    semibold: 'Inter_600SemiBold',
-    bold: 'Inter_700Bold',
-  },
-  nastaliq: {
-    regular: 'NotoNastaliqUrdu_400Regular',
-    semibold: 'NotoNastaliqUrdu_600SemiBold',
-    bold: 'NotoNastaliqUrdu_700Bold',
-  },
-} as const;
+export const ICON_STROKE = 1.75;
 
-export const lineHeightFactor = { latin: 1.4, nastaliq: 2 } as const;
+export const iconSizes = { xs: 16, sm: 20, md: 24, lg: 32, xl: 48 } as const;
+
+export type IconSize = keyof typeof iconSizes;
+
+export const blur = { sheet: 40, toast: 60 } as const;
 
 const channel = (value: number): number => {
   const scaled = value / 255;
   return scaled <= 0.03928 ? scaled / 12.92 : Math.pow((scaled + 0.055) / 1.055, 2.4);
 };
 
-export const relativeLuminance = (hex: string): number => {
+const parseHex = (hex: string): [number, number, number] => {
   const clean = hex.replace('#', '');
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+};
+
+export const relativeLuminance = (hex: string): number => {
+  const [r, g, b] = parseHex(hex);
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 };
 
@@ -95,4 +94,16 @@ export const contrastRatio = (foreground: string, background: string): number =>
   const lighter = Math.max(a, b);
   const darker = Math.min(a, b);
   return (lighter + 0.05) / (darker + 0.05);
+};
+
+export const mixColors = (from: string, to: string, amount: number): string => {
+  const a = parseHex(from);
+  const b = parseHex(to);
+  const mixed = a.map((value, index) => Math.round(value + (b[index] - value) * amount));
+  return `#${mixed.map((value) => value.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+};
+
+export const withAlpha = (hex: string, alpha: number): string => {
+  const [r, g, b] = parseHex(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };

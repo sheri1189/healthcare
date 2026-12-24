@@ -1,13 +1,15 @@
 import { Check, ChevronDown } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { radius, spacing, touchTarget } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { BottomSheet } from './BottomSheet';
+import { Icon } from './Icon';
 import { ListRow } from './ListRow';
+import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 
 export type SelectOption<T extends string> = {
@@ -43,11 +45,13 @@ export function Select<T extends string>({
       <Text variant="small" weight="semibold">
         {label}
       </Text>
-      <Pressable
+      <PressableScale
+        haptic
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${shown}`}
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen(true)}
+        pressedScale={0.99}
         style={[
           styles.field,
           { borderColor: error ? colors.danger : colors.border, backgroundColor: colors.surface },
@@ -56,8 +60,8 @@ export function Select<T extends string>({
         <Text tone={selected ? 'primary' : 'secondary'} style={styles.fieldText}>
           {shown}
         </Text>
-        <ChevronDown size={20} color={colors.textSecondary} />
-      </Pressable>
+        <Icon icon={ChevronDown} size="sm" tone="secondary" />
+      </PressableScale>
       {error ? (
         <Text variant="small" tone="danger" accessibilityLiveRegion="polite">
           {error}
@@ -70,7 +74,9 @@ export function Select<T extends string>({
               key={option.value}
               title={option.label}
               selected={option.value === value}
-              trailing={option.value === value ? <Check size={20} color={colors.primary} /> : <View />}
+              trailing={
+                option.value === value ? <Icon icon={Check} size="sm" tone="brand" /> : <View />
+              }
               onPress={() => {
                 onChange(option.value);
                 setOpen(false);
@@ -88,7 +94,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   field: {
-    minHeight: touchTarget,
+    minHeight: touchTarget + 4,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,

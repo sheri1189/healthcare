@@ -1,0 +1,86 @@
+{
+  "common": {
+    "retry": "Erneut versuchen",
+    "continue": "Weiter",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "loading": "Wird geladen",
+    "offline": "Sie sind offline",
+    "back": "Zurück",
+    "search": "Suchen",
+    "clear": "Löschen"
+  },
+  "splash": {
+    "tagline": "Betreuung, die nach der Praxis weitergeht."
+  },
+  "language": {
+    "title": "Sprache wählen",
+    "subtitle": "Sie können sie jederzeit in den Einstellungen ändern.",
+    "searchLabel": "Sprachen durchsuchen",
+    "searchPlaceholder": "Nach Namen suchen",
+    "noResultsTitle": "Keine Sprache gefunden",
+    "noResultsMessage": "Versuchen Sie eine andere Schreibweise oder löschen Sie die Suche.",
+    "detected": "Von Ihrem Telefon erkannt",
+    "selected": "Ausgewählt",
+    "reloadNote": "Die App startet neu, wenn sich die Leserichtung ändert.",
+    "change": "Sprache ändern"
+  },
+  "home": {
+    "welcome": "Willkommen bei {{appName}}",
+    "welcomeSubtitle": "Ihre Versorgung an einem ruhigen Ort.",
+    "settingsLabel": "Einstellungen öffnen",
+    "emergencyTitle": "Notfallhilfe",
+    "emergencySubtitle": "Rufen Sie jederzeit 1122 oder 115 an"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "appearance": "Darstellung",
+    "language": "Sprache",
+    "languageHint": "App-Sprache und Leserichtung"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "health": {
+    "title": "Serververbindung",
+    "ok": "Verbunden",
+    "degraded": "Teilweise verfügbar",
+    "database": "Datenbank",
+    "supabase": "Kontodienst",
+    "version": "Version {{version}}",
+    "probeOk": "Funktioniert",
+    "probeUnavailable": "Nicht erreichbar",
+    "probeNotConfigured": "Nicht eingerichtet",
+    "errorTitle": "Server nicht erreichbar",
+    "errorMessage": "Prüfen Sie, ob Telefon und Computer im selben WLAN sind und der Server läuft.",
+    "offlineTitle": "Keine Internetverbindung",
+    "offlineMessage": "Verbinden Sie sich mit dem Internet, um den Server zu prüfen.",
+    "emptyTitle": "Serveradresse fehlt",
+    "emptyMessage": "Tragen Sie die Serveradresse in der Konfigurationsdatei der App ein und starten Sie neu.",
+    "servicesWorking_zero": "{{count}} Dienste funktionieren",
+    "servicesWorking_one": "{{count}} Dienst funktioniert",
+    "servicesWorking_two": "{{count}} Dienste funktionieren",
+    "servicesWorking_few": "{{count}} Dienste funktionieren",
+    "servicesWorking_many": "{{count}} Dienste funktionieren",
+    "servicesWorking_other": "{{count}} Dienste funktionieren",
+    "lastChecked": "Zuletzt geprüft: {{time}}",
+    "refresh": "Erneut prüfen"
+  },
+  "emergency": {
+    "title": "Notfall",
+    "subtitle": "Rufen Sie Hilfe. Dieser Bildschirm funktioniert ohne Anmeldung und ohne Internet.",
+    "callRescue": "1122 anrufen (Rettungsdienst)",
+    "callEdhi": "115 anrufen (Edhi)",
+    "offlineBadge": "Funktioniert offline",
+    "callFailed": "Dieses Gerät kann keine Anrufe tätigen."
+  },
+  "consent": {
+    "agree": "Ich stimme zu",
+    "decline": "Nicht jetzt"
+  },
+  "select": {
+    "placeholder": "Auswählen"
+  }
+}

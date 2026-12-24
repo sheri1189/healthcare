@@ -21,6 +21,7 @@ export const initialsOf = (name: string): string => {
 
 export function Avatar({ name, size = 48 }: AvatarProps) {
   const { colors } = useTheme();
+
   return (
     <View
       accessible
@@ -31,7 +32,7 @@ export function Avatar({ name, size = 48 }: AvatarProps) {
         { width: size, height: size, borderRadius: size / 2, backgroundColor: colors.primarySoft },
       ]}
     >
-      <Text weight="semibold" tone="brand" style={{ fontSize: size * 0.38, lineHeight: size }}>
+      <Text variant={size >= 64 ? 'title' : 'body'} weight="bold" tone="brand">
         {initialsOf(name)}
       </Text>
     </View>

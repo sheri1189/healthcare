@@ -1,0 +1,77 @@
+import { Languages, Monitor, Moon, Palette, Sun } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import {
+  Card,
+  Icon,
+  LanguageSwitcher,
+  Reveal,
+  Screen,
+  ScreenHeader,
+  SegmentedControl,
+  Text,
+} from '@/components/ui';
+import { THEME_PREFERENCES, type ThemePreference } from '@/stores/settings';
+import { spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
+
+const themeIcons = { system: Monitor, light: Sun, dark: Moon } as const;
+
+export default function SettingsScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { preference, setPreference } = useTheme();
+
+  const options = THEME_PREFERENCES.map((value: ThemePreference) => ({
+    value,
+    label: t(`theme.${value}`),
+    icon: themeIcons[value],
+  }));
+
+  return (
+    <Screen
+      header={<ScreenHeader title={t('settings.title')} backLabel={t('common.back')} onBack={() => router.back()} />}
+    >
+      <Reveal index={0}>
+        <Card>
+          <View style={styles.sectionHeader}>
+            <Icon icon={Palette} tone="brand" />
+            <Text variant="heading" weight="semibold" accessibilityRole="header">
+              {t('settings.appearance')}
+            </Text>
+          </View>
+          <SegmentedControl value={preference} options={options} onChange={setPreference} />
+        </Card>
+      </Reveal>
+      <Reveal index={1}>
+        <Card>
+          <View style={styles.sectionHeader}>
+            <Icon icon={Languages} tone="brand" />
+            <View style={styles.sectionText}>
+              <Text variant="heading" weight="semibold" accessibilityRole="header">
+                {t('settings.language')}
+              </Text>
+              <Text variant="small" tone="secondary">
+                {t('settings.languageHint')}
+              </Text>
+            </View>
+          </View>
+          <LanguageSwitcher />
+        </Card>
+      </Reveal>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  sectionText: {
+    flex: 1,
+  },
+});

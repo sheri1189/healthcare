@@ -1,27 +1,30 @@
 import { createContext, useCallback, useMemo, type ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, type ViewStyle } from 'react-native';
 
 import { isRtlLanguage } from '@/i18n/rtl';
 import { useSettings, type ThemePreference } from '@/stores/settings';
 
+import { elevationStyle, type ElevationLevel } from './elevation';
+import { gradientsFor, type GradientSet } from './gradients';
+import { colors, type ColorScheme, type ColorTokens } from './tokens';
 import {
-  colors,
-  fontFamilies,
-  lineHeightFactor,
-  type ColorScheme,
-  type ColorTokens,
-} from './tokens';
-
-export type FontWeight = 'regular' | 'semibold' | 'bold';
+  resolveTypography,
+  scriptOf,
+  type FontWeight,
+  type ResolvedTypography,
+  type TypeVariant,
+} from './typography';
 
 export type Theme = {
   scheme: ColorScheme;
   colors: ColorTokens;
+  gradients: GradientSet;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
   isRtl: boolean;
-  fontFamily: (weight: FontWeight) => string;
-  lineHeight: (fontSize: number) => number;
+  direction: 1 | -1;
+  type: (variant: TypeVariant, weight?: FontWeight) => ResolvedTypography;
+  elevation: (level: ElevationLevel) => ViewStyle;
 };
 
 export const ThemeContext = createContext<Theme | null>(null);
@@ -35,29 +38,29 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const scheme: ColorScheme =
     preference === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : preference;
   const isRtl = isRtlLanguage(language);
+  const script = scriptOf(language);
 
-  const fontFamily = useCallback(
-    (weight: FontWeight) => (isRtl ? fontFamilies.nastaliq[weight] : fontFamilies.latin[weight]),
-    [isRtl],
+  const type = useCallback(
+    (variant: TypeVariant, weight: FontWeight = 'regular') =>
+      resolveTypography(variant, weight, script),
+    [script],
   );
 
-  const lineHeight = useCallback(
-    (fontSize: number) =>
-      Math.round(fontSize * (isRtl ? lineHeightFactor.nastaliq : lineHeightFactor.latin)),
-    [isRtl],
-  );
+  const elevation = useCallback((level: ElevationLevel) => elevationStyle(scheme, level), [scheme]);
 
   const value = useMemo<Theme>(
     () => ({
       scheme,
       colors: colors[scheme],
+      gradients: gradientsFor(scheme),
       preference,
       setPreference,
       isRtl,
-      fontFamily,
-      lineHeight,
+      direction: isRtl ? -1 : 1,
+      type,
+      elevation,
     }),
-    [scheme, preference, setPreference, isRtl, fontFamily, lineHeight],
+    [scheme, preference, setPreference, isRtl, type, elevation],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

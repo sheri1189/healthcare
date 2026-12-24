@@ -1,0 +1,86 @@
+{
+  "common": {
+    "retry": "Tekrar dene",
+    "continue": "Devam",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "loading": "Yükleniyor",
+    "offline": "Çevrimdışısınız",
+    "back": "Geri",
+    "search": "Ara",
+    "clear": "Temizle"
+  },
+  "splash": {
+    "tagline": "Klinikten sonra da süren bakım."
+  },
+  "language": {
+    "title": "Dilinizi seçin",
+    "subtitle": "Bunu istediğiniz zaman ayarlardan değiştirebilirsiniz.",
+    "searchLabel": "Dillerde ara",
+    "searchPlaceholder": "Ada göre ara",
+    "noResultsTitle": "Dil bulunamadı",
+    "noResultsMessage": "Başka bir yazım deneyin veya aramayı temizleyin.",
+    "detected": "Telefonunuzdan algılandı",
+    "selected": "Seçili",
+    "reloadNote": "Okuma yönü değiştiğinde uygulama yeniden başlar.",
+    "change": "Dili değiştir"
+  },
+  "home": {
+    "welcome": "{{appName}} uygulamasına hoş geldiniz",
+    "welcomeSubtitle": "Bakımınız, sakin tek bir yerde.",
+    "settingsLabel": "Ayarları aç",
+    "emergencyTitle": "Acil yardım",
+    "emergencySubtitle": "1122 veya 115'i istediğiniz zaman arayın"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "appearance": "Görünüm",
+    "language": "Dil",
+    "languageHint": "Uygulama dili ve okuma yönü"
+  },
+  "theme": {
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
+  "health": {
+    "title": "Sunucu bağlantısı",
+    "ok": "Bağlandı",
+    "degraded": "Kısmen kullanılabilir",
+    "database": "Veritabanı",
+    "supabase": "Hesap hizmeti",
+    "version": "Sürüm {{version}}",
+    "probeOk": "Çalışıyor",
+    "probeUnavailable": "Erişilemiyor",
+    "probeNotConfigured": "Kurulmadı",
+    "errorTitle": "Sunucuya erişilemiyor",
+    "errorMessage": "Telefonunuz ve bilgisayarınızın aynı Wi-Fi ağında olduğunu ve sunucunun çalıştığını kontrol edin.",
+    "offlineTitle": "İnternet bağlantısı yok",
+    "offlineMessage": "Sunucuyu kontrol etmek için internete bağlanın.",
+    "emptyTitle": "Sunucu adresi eksik",
+    "emptyMessage": "Sunucu adresini uygulamanın yapılandırma dosyasına yazın ve yeniden başlatın.",
+    "servicesWorking_zero": "{{count}} hizmet çalışıyor",
+    "servicesWorking_one": "{{count}} hizmet çalışıyor",
+    "servicesWorking_two": "{{count}} hizmet çalışıyor",
+    "servicesWorking_few": "{{count}} hizmet çalışıyor",
+    "servicesWorking_many": "{{count}} hizmet çalışıyor",
+    "servicesWorking_other": "{{count}} hizmet çalışıyor",
+    "lastChecked": "Son kontrol: {{time}}",
+    "refresh": "Tekrar kontrol et"
+  },
+  "emergency": {
+    "title": "Acil durum",
+    "subtitle": "Yardım çağırın. Bu ekran oturum açmadan ve internetsiz çalışır.",
+    "callRescue": "1122'yi ara (kurtarma)",
+    "callEdhi": "115'i ara (Edhi)",
+    "offlineBadge": "Çevrimdışı çalışır",
+    "callFailed": "Bu cihaz arama yapamıyor."
+  },
+  "consent": {
+    "agree": "Kabul ediyorum",
+    "decline": "Şimdi değil"
+  },
+  "select": {
+    "placeholder": "Seç"
+  }
+}

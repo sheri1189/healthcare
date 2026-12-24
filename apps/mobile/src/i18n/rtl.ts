@@ -1,11 +1,14 @@
-import { DevSettings, I18nManager } from 'react-native';
 import * as Updates from 'expo-updates';
+import { DevSettings, I18nManager } from 'react-native';
 
-import type { Language } from '@/stores/settings';
+import { readString, writeString } from '@/lib/storage';
 
-const RTL_LANGUAGES: readonly Language[] = ['ur', 'pa'];
+import { LANGUAGE_INFO, type Language } from './languages';
 
-export const isRtlLanguage = (language: Language): boolean => RTL_LANGUAGES.includes(language);
+const RELOAD_STAMP_KEY = 'shifora.directionReloadAt';
+const RELOAD_GUARD_MS = 15000;
+
+export const isRtlLanguage = (language: Language): boolean => LANGUAGE_INFO[language].rtl;
 
 export const prepareDirection = (language: Language): boolean => {
   const rtl = isRtlLanguage(language);
@@ -18,9 +21,15 @@ export const prepareDirection = (language: Language): boolean => {
 };
 
 export const reloadApp = async (): Promise<void> => {
+  writeString(RELOAD_STAMP_KEY, String(Date.now()));
   try {
     await Updates.reloadAsync();
   } catch {
     DevSettings.reload();
   }
+};
+
+export const reloadAllowed = (): boolean => {
+  const stamp = Number(readString(RELOAD_STAMP_KEY));
+  return !Number.isFinite(stamp) || Date.now() - stamp > RELOAD_GUARD_MS;
 };

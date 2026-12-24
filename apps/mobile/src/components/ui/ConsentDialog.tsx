@@ -1,3 +1,4 @@
+import { ShieldCheck } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -5,6 +6,7 @@ import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
+import { Icon } from './Icon';
 import { Text } from './Text';
 
 export type ConsentDialogProps = {
@@ -27,16 +29,23 @@ export function ConsentDialog({
   declineLabel,
 }: ConsentDialogProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, elevation } = useTheme();
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onDecline} statusBarTranslucent>
       <View style={styles.backdrop}>
         <View
           accessibilityViewIsModal
-          style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          style={[
+            styles.dialog,
+            elevation('lg'),
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
         >
-          <Text variant="lead" weight="bold" accessibilityRole="header">
+          <View style={[styles.iconWrap, { backgroundColor: colors.primarySoft }]}>
+            <Icon icon={ShieldCheck} size="lg" tone="brand" />
+          </View>
+          <Text variant="heading" weight="bold" accessibilityRole="header">
             {title}
           </Text>
           <ScrollView style={styles.body}>
@@ -54,15 +63,22 @@ const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
     justifyContent: 'center',
-    padding: spacing.lg,
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    padding: spacing.xl,
+    backgroundColor: 'rgba(8, 18, 22, 0.55)',
   },
   dialog: {
-    borderRadius: radius.card,
-    borderWidth: 1,
-    padding: spacing.lg,
-    gap: spacing.md,
+    borderRadius: radius.sheet,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: spacing.xl,
+    gap: spacing.lg,
     maxHeight: '85%',
+  },
+  iconWrap: {
+    width: 56,
+    height: 56,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   body: {
     flexGrow: 0,
