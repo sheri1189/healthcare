@@ -51,6 +51,8 @@ export const chartSeries: Record<ColorScheme, readonly [string, string, string, 
   dark: ['#1FA3A5', '#E06A45', '#6F86E8', '#B98520', '#C9609A'],
 };
 
+export const qrColors = { foreground: '#000000', background: '#FFFFFF' } as const;
+
 export const fontSizes = { xs: 13, sm: 15, md: 17, lg: 20, xl: 24, xxl: 32 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;

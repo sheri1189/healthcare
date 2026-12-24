@@ -1,4 +1,4 @@
-import { Phone, Siren, WifiOff } from 'lucide-react-native';
+import { IdCard, Phone, Siren, WifiOff } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,8 @@ import { Linking, StyleSheet, View } from 'react-native';
 import {
   Badge,
   Button,
+  Card,
+  EmptyState,
   GradientCard,
   Icon,
   Reveal,
@@ -15,6 +17,9 @@ import {
   Text,
 } from '@/components/ui';
 import { EMERGENCY_NUMBERS } from '@/config/app';
+import { EmergencyCardView } from '@/features/emergency/EmergencyCardView';
+import { hasContent } from '@/features/emergency/schema';
+import { useEmergencyCard } from '@/features/emergency/store';
 import { warningFeedback } from '@/lib/haptics';
 import { spacing } from '@/theme/tokens';
 
@@ -22,6 +27,7 @@ export default function EmergencyScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const [failed, setFailed] = useState(false);
+  const card = useEmergencyCard((state) => state.card);
 
   const call = async (number: string) => {
     setFailed(false);
@@ -69,6 +75,21 @@ export default function EmergencyScreen() {
             </Text>
           ) : null}
         </View>
+      </Reveal>
+      <Reveal index={2}>
+        {card && hasContent(card) ? (
+          <EmergencyCardView card={card} onEdit={() => router.push('/emergency-card')} />
+        ) : (
+          <Card>
+            <EmptyState
+              icon={IdCard}
+              title={t('emergencyCard.emptyTitle')}
+              message={t('emergencyCard.emptyMessage')}
+              actionLabel={t('emergencyCard.create')}
+              onAction={() => router.push('/emergency-card')}
+            />
+          </Card>
+        )}
       </Reveal>
     </Screen>
   );

@@ -611,5 +611,47 @@
       "radiograph": "Röntgen",
       "other": "Belge"
     }
+  },
+  "emergencyCard": {
+    "title": "Acil durum kartı",
+    "qrLabel": "Acil durum bilgilerinizin QR kodu",
+    "qrHint": "Herkes telefon kamerasıyla okutabilir. Yalnızca seçtiğiniz alanları düz metin olarak gösterir ve uygulama gerektirmez.",
+    "edit": "Kartı düzenle",
+    "editTitle": "Acil durum kartı",
+    "editHint": "Bir müdahale görevlisinin ihtiyaç duyabileceklerini seçin. Yalnızca işaretlediğiniz alanlar QR koduna girer.",
+    "include": "QR kodunda göster",
+    "save": "Kartı kaydet",
+    "saved": "Acil durum kartı kaydedildi",
+    "delete": "Kartı sil",
+    "deleted": "Acil durum kartı silindi",
+    "privacyNote": "Kart yalnızca bu telefonda saklanır. QR kodu okutan herkes işaretli alanları okuyabilir.",
+    "fillFromProfile": "{{name}} profilinden doldur",
+    "emptyTitle": "Henüz acil durum kartı yok",
+    "emptyMessage": "Adınızı, kan grubunuzu, alerjilerinizi ve bir acil durum kişisini ekleyin. Bu telefonda kalır ve çevrimdışı çalışır.",
+    "create": "Kart oluştur",
+    "fields": {
+      "name": "Ad soyad",
+      "bloodGroup": "Kan grubu",
+      "allergies": "Alerjiler",
+      "conditions": "Rahatsızlıklar",
+      "contactName": "Kişi adı",
+      "contactPhone": "Kişi telefonu",
+      "notes": "Notlar"
+    },
+    "placeholders": {
+      "name": "Adınız ve soyadınız",
+      "bloodGroup": "Seçin",
+      "allergies": "örn. penisilin, fıstık",
+      "conditions": "örn. diyabet, astım",
+      "contactName": "Aranacak yakınınız",
+      "contactPhone": "+92 300 0000000",
+      "notes": "Müdahale edenin bilmesi gereken her şey"
+    },
+    "errors": {
+      "tooLong": "Çok uzun",
+      "phoneInvalid": "Geçerli bir telefon numarası girin",
+      "qrTooLong": "QR kodu için çok fazla metin. Kısaltın veya bazı alanların işaretini kaldırın.",
+      "empty": "En az bir alanı doldurup işaretleyin"
+    }
   }
 }

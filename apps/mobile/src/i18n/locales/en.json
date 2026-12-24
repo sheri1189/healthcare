@@ -611,5 +611,47 @@
       "radiograph": "Radiograph",
       "other": "Document"
     }
+  },
+  "emergencyCard": {
+    "title": "Emergency card",
+    "qrLabel": "QR code with your emergency details",
+    "qrHint": "Anyone can scan this with a phone camera. It shows only the fields you chose, as plain text, and needs no app.",
+    "edit": "Edit card",
+    "editTitle": "Emergency card",
+    "editHint": "Choose what a responder may need. Only the fields you tick go into the QR code.",
+    "include": "Show in QR code",
+    "save": "Save card",
+    "saved": "Emergency card saved",
+    "delete": "Delete card",
+    "deleted": "Emergency card deleted",
+    "privacyNote": "The card is stored on this phone only. Anyone who scans the QR code can read the ticked fields.",
+    "fillFromProfile": "Fill from {{name}}'s profile",
+    "emptyTitle": "No emergency card yet",
+    "emptyMessage": "Add your name, blood group, allergies and an emergency contact. It stays on this phone and works offline.",
+    "create": "Create card",
+    "fields": {
+      "name": "Full name",
+      "bloodGroup": "Blood group",
+      "allergies": "Allergies",
+      "conditions": "Conditions",
+      "contactName": "Contact name",
+      "contactPhone": "Contact phone",
+      "notes": "Notes"
+    },
+    "placeholders": {
+      "name": "Your full name",
+      "bloodGroup": "Select",
+      "allergies": "e.g. penicillin, peanuts",
+      "conditions": "e.g. diabetes, asthma",
+      "contactName": "Family member to call",
+      "contactPhone": "+92 300 0000000",
+      "notes": "Anything a responder should know"
+    },
+    "errors": {
+      "tooLong": "Too long",
+      "phoneInvalid": "Enter a valid phone number",
+      "qrTooLong": "Too much text for a QR code. Shorten or untick some fields.",
+      "empty": "Fill in and tick at least one field"
+    }
   }
 }

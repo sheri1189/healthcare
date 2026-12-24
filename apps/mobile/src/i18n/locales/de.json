@@ -611,5 +611,47 @@
       "radiograph": "Röntgenbild",
       "other": "Dokument"
     }
+  },
+  "emergencyCard": {
+    "title": "Notfallkarte",
+    "qrLabel": "QR-Code mit deinen Notfalldaten",
+    "qrHint": "Jeder kann ihn mit der Handykamera scannen. Er zeigt nur die gewählten Felder als Klartext und braucht keine App.",
+    "edit": "Karte bearbeiten",
+    "editTitle": "Notfallkarte",
+    "editHint": "Wähle, was ein Helfer brauchen könnte. Nur angehakte Felder kommen in den QR-Code.",
+    "include": "Im QR-Code anzeigen",
+    "save": "Karte speichern",
+    "saved": "Notfallkarte gespeichert",
+    "delete": "Karte löschen",
+    "deleted": "Notfallkarte gelöscht",
+    "privacyNote": "Die Karte liegt nur auf diesem Handy. Wer den QR-Code scannt, kann die angehakten Felder lesen.",
+    "fillFromProfile": "Aus dem Profil von {{name}} übernehmen",
+    "emptyTitle": "Noch keine Notfallkarte",
+    "emptyMessage": "Trage Namen, Blutgruppe, Allergien und einen Notfallkontakt ein. Sie bleibt auf diesem Handy und funktioniert offline.",
+    "create": "Karte erstellen",
+    "fields": {
+      "name": "Vollständiger Name",
+      "bloodGroup": "Blutgruppe",
+      "allergies": "Allergien",
+      "conditions": "Erkrankungen",
+      "contactName": "Name des Kontakts",
+      "contactPhone": "Telefon des Kontakts",
+      "notes": "Hinweise"
+    },
+    "placeholders": {
+      "name": "Dein vollständiger Name",
+      "bloodGroup": "Auswählen",
+      "allergies": "z. B. Penicillin, Erdnüsse",
+      "conditions": "z. B. Diabetes, Asthma",
+      "contactName": "Angehörige/r zum Anrufen",
+      "contactPhone": "+92 300 0000000",
+      "notes": "Alles, was ein Helfer wissen sollte"
+    },
+    "errors": {
+      "tooLong": "Zu lang",
+      "phoneInvalid": "Gib eine gültige Telefonnummer ein",
+      "qrTooLong": "Zu viel Text für einen QR-Code. Kürze oder entferne Häkchen.",
+      "empty": "Fülle mindestens ein Feld aus und hake es an"
+    }
   }
 }

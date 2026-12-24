@@ -611,5 +611,47 @@
       "radiograph": "Radiographie",
       "other": "Document"
     }
+  },
+  "emergencyCard": {
+    "title": "Carte d'urgence",
+    "qrLabel": "Code QR de vos informations d'urgence",
+    "qrHint": "N'importe qui peut le scanner avec l'appareil photo d'un téléphone. Il n'affiche que les champs choisis, en texte simple, sans application.",
+    "edit": "Modifier la carte",
+    "editTitle": "Carte d'urgence",
+    "editHint": "Choisissez ce dont un secouriste peut avoir besoin. Seuls les champs cochés vont dans le code QR.",
+    "include": "Afficher dans le code QR",
+    "save": "Enregistrer la carte",
+    "saved": "Carte d'urgence enregistrée",
+    "delete": "Supprimer la carte",
+    "deleted": "Carte d'urgence supprimée",
+    "privacyNote": "La carte reste sur ce téléphone uniquement. Toute personne qui scanne le code QR peut lire les champs cochés.",
+    "fillFromProfile": "Remplir avec le profil de {{name}}",
+    "emptyTitle": "Pas encore de carte d'urgence",
+    "emptyMessage": "Ajoutez votre nom, groupe sanguin, allergies et un contact d'urgence. Elle reste sur ce téléphone et fonctionne hors ligne.",
+    "create": "Créer la carte",
+    "fields": {
+      "name": "Nom complet",
+      "bloodGroup": "Groupe sanguin",
+      "allergies": "Allergies",
+      "conditions": "Pathologies",
+      "contactName": "Nom du contact",
+      "contactPhone": "Téléphone du contact",
+      "notes": "Remarques"
+    },
+    "placeholders": {
+      "name": "Votre nom complet",
+      "bloodGroup": "Choisir",
+      "allergies": "ex. pénicilline, arachides",
+      "conditions": "ex. diabète, asthme",
+      "contactName": "Proche à appeler",
+      "contactPhone": "+92 300 0000000",
+      "notes": "Tout ce qu'un secouriste doit savoir"
+    },
+    "errors": {
+      "tooLong": "Trop long",
+      "phoneInvalid": "Saisissez un numéro de téléphone valide",
+      "qrTooLong": "Trop de texte pour un code QR. Raccourcissez ou décochez des champs.",
+      "empty": "Remplissez et cochez au moins un champ"
+    }
   }
 }

@@ -611,5 +611,47 @@
       "radiograph": "Radiografía",
       "other": "Documento"
     }
+  },
+  "emergencyCard": {
+    "title": "Tarjeta de emergencia",
+    "qrLabel": "Código QR con tus datos de emergencia",
+    "qrHint": "Cualquiera puede escanearlo con la cámara del móvil. Muestra solo los campos que elegiste, en texto simple, y no necesita app.",
+    "edit": "Editar tarjeta",
+    "editTitle": "Tarjeta de emergencia",
+    "editHint": "Elige lo que un socorrista puede necesitar. Solo los campos marcados van en el código QR.",
+    "include": "Mostrar en el código QR",
+    "save": "Guardar tarjeta",
+    "saved": "Tarjeta de emergencia guardada",
+    "delete": "Eliminar tarjeta",
+    "deleted": "Tarjeta de emergencia eliminada",
+    "privacyNote": "La tarjeta se guarda solo en este teléfono. Quien escanee el código QR puede leer los campos marcados.",
+    "fillFromProfile": "Rellenar con el perfil de {{name}}",
+    "emptyTitle": "Aún no hay tarjeta de emergencia",
+    "emptyMessage": "Añade tu nombre, grupo sanguíneo, alergias y un contacto de emergencia. Se queda en este teléfono y funciona sin conexión.",
+    "create": "Crear tarjeta",
+    "fields": {
+      "name": "Nombre completo",
+      "bloodGroup": "Grupo sanguíneo",
+      "allergies": "Alergias",
+      "conditions": "Condiciones",
+      "contactName": "Nombre del contacto",
+      "contactPhone": "Teléfono del contacto",
+      "notes": "Notas"
+    },
+    "placeholders": {
+      "name": "Tu nombre completo",
+      "bloodGroup": "Seleccionar",
+      "allergies": "p. ej. penicilina, cacahuetes",
+      "conditions": "p. ej. diabetes, asma",
+      "contactName": "Familiar a quien llamar",
+      "contactPhone": "+92 300 0000000",
+      "notes": "Todo lo que un socorrista deba saber"
+    },
+    "errors": {
+      "tooLong": "Demasiado largo",
+      "phoneInvalid": "Introduce un teléfono válido",
+      "qrTooLong": "Demasiado texto para un código QR. Acorta o desmarca campos.",
+      "empty": "Rellena y marca al menos un campo"
+    }
   }
 }
