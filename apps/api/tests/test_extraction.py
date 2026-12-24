@@ -285,3 +285,66 @@ async def test_other_user_is_denied(
     )
     assert stolen.status_code == 404
     assert profile_b != profile_a
+
+
+async def test_confirmed_ai_prescription_is_unverified_and_linked(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    mock: MockExtractor,
+    session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = await from_sample(client, headers, profile_id, SAMPLE_1)
+    item = {
+        "name": "Samplecillin",
+        "strength": "500 mg",
+        "frequency": "twice_daily",
+        "times": ["08:00", "20:00"],
+        "duration_days": 5,
+    }
+    body = {
+        "profile_id": profile_id,
+        "document_id": document["id"],
+        "confirmed": True,
+        "items": [item],
+    }
+    early = await client.post("/api/v1/prescriptions", json=body, headers=headers)
+    assert early.status_code == 409
+    await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    await run_jobs(session_factory, mock, file_store)
+    unconfirmed = await client.post(
+        "/api/v1/prescriptions", json={**body, "confirmed": False}, headers=headers
+    )
+    assert unconfirmed.status_code == 422
+    assert unconfirmed.json()["code"] == "confirmation_required"
+    created = await client.post("/api/v1/prescriptions", json=body, headers=headers)
+    assert created.status_code == 201
+    assert created.json()["source"] == "ai"
+    assert created.json()["verification_status"] == "unverified"
+    assert created.json()["document_id"] == document["id"]
+    assert created.json()["items"][0]["schedule"] is not None
+
+
+async def test_ai_prescription_with_foreign_document_is_denied(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    user_b: UUID,
+    mock: MockExtractor,
+) -> None:
+    headers_a, profile_a = await onboard(client, make_token, user_a)
+    headers_b, profile_b = await onboard(client, make_token, user_b)
+    document = await from_sample(client, headers_a, profile_a, SAMPLE_1)
+    body = {
+        "profile_id": profile_b,
+        "document_id": document["id"],
+        "confirmed": True,
+        "items": [
+            {"name": "Samplecillin", "frequency": "once_daily", "times": ["08:00"]},
+        ],
+    }
+    response = await client.post("/api/v1/prescriptions", json=body, headers=headers_b)
+    assert response.status_code == 404

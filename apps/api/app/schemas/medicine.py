@@ -53,6 +53,8 @@ class ItemCreate(ItemFields):
 
 class PrescriptionCreate(BaseModel):
     profile_id: UUID
+    document_id: UUID | None = None
+    confirmed: bool = False
     items: list[ItemCreate] = Field(min_length=1, max_length=10)
 
 

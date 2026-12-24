@@ -24,6 +24,8 @@ const HIDDEN = [
   'medicine-form',
   'medicine',
   'profile-form',
+  'review',
+  'scan',
   'timeline',
   'trends',
   'vitals',

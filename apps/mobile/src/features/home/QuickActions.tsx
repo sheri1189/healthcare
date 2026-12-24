@@ -1,4 +1,4 @@
-import { FileText, HeartPulse, Pill, Siren, type LucideIcon } from 'lucide-react-native';
+import { FileText, HeartPulse, Pill, ScanLine, Siren, type LucideIcon } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -12,10 +12,11 @@ type Action = {
   key: string;
   icon: LucideIcon;
   tone: Tone;
-  route: '/medicine-form' | '/vitals' | '/records' | '/emergency';
+  route: '/scan' | '/medicine-form' | '/vitals' | '/records' | '/emergency';
 };
 
 const ACTIONS: Action[] = [
+  { key: 'scan', icon: ScanLine, tone: 'brand', route: '/scan' },
   { key: 'addMedicine', icon: Pill, tone: 'brand', route: '/medicine-form' },
   { key: 'vitals', icon: HeartPulse, tone: 'brand', route: '/vitals' },
   { key: 'records', icon: FileText, tone: 'brand', route: '/records' },

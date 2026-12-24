@@ -97,7 +97,7 @@ export const normalizeTime = (value: string): string | null => {
 export type MedicineFormValues = {
   name: string;
   strength: string;
-  frequency: Frequency;
+  frequency: Frequency | '';
   times: string[];
   intervalHours: string;
   weekday: string;
@@ -122,7 +122,7 @@ export const medicineFormSchema = z
   .object({
     name: z.string().trim().min(1, 'medicines.errors.nameRequired').max(120, 'medicines.errors.nameRequired'),
     strength: z.string().trim().max(40, 'medicines.errors.strengthLong'),
-    frequency: z.enum(FREQUENCIES),
+    frequency: z.enum([...FREQUENCIES, '']),
     times: z.array(z.string()),
     intervalHours: z.string(),
     weekday: z.string(),
@@ -131,6 +131,10 @@ export const medicineFormSchema = z
     confirmed: z.boolean(),
   })
   .superRefine((value, ctx) => {
+    if (value.frequency === '') {
+      ctx.addIssue({ code: 'custom', path: ['frequency'], message: 'medicines.errors.frequencyRequired' });
+      return;
+    }
     const needed = timesPerDay(value.frequency);
     const normalized = value.times.slice(0, needed).map(normalizeTime);
     if (normalized.length < needed || normalized.some((time) => time === null)) {
@@ -161,7 +165,8 @@ export type MedicinePayload = {
 };
 
 export const toMedicinePayload = (values: MedicineFormValues): MedicinePayload => {
-  const needed = timesPerDay(values.frequency);
+  const frequency: Frequency = values.frequency === '' ? 'as_needed' : values.frequency;
+  const needed = timesPerDay(frequency);
   const times = values.times
     .slice(0, needed)
     .map((time) => normalizeTime(time))
@@ -169,10 +174,10 @@ export const toMedicinePayload = (values: MedicineFormValues): MedicinePayload =
   return {
     name: values.name.trim(),
     strength: values.strength.trim() || null,
-    frequency: values.frequency,
+    frequency,
     times,
-    interval_hours: values.frequency === 'every_n_hours' ? Number(values.intervalHours) : null,
-    weekday: values.frequency === 'weekly' ? Number(values.weekday) : null,
+    interval_hours: frequency === 'every_n_hours' ? Number(values.intervalHours) : null,
+    weekday: frequency === 'weekly' ? Number(values.weekday) : null,
     timing: values.timing || null,
     duration_days: values.durationDays ? Number(values.durationDays) : null,
   };

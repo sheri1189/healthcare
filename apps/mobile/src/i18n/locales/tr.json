@@ -58,7 +58,8 @@
       "addMedicine": "İlaç ekle",
       "vitals": "Ölçümler",
       "records": "Kayıtlar",
-      "emergency": "Acil durum"
+      "emergency": "Acil durum",
+      "scan": "Tara"
     }
   },
   "settings": {
@@ -320,6 +321,10 @@
     "caregiver_alerts": {
       "title": "Aile uyarıları",
       "body": "Bir dozu kaçırdığımda seçtiğim bir aile üyesine haber verilebilir."
+    },
+    "ai_extraction": {
+      "title": "Belgeleri yapay zekâ ile oku",
+      "body": "Seçtiğin fotoğraf, üzerindeki metni kopyalayan bir yapay zekâ hizmetine gönderilir. Tavsiye eklemez. Kaydetmeden önce her ayrıntıyı sen kontrol edersin."
     }
   },
   "documents": {
@@ -370,7 +375,8 @@
     "previewError": "Resim gösterilemedi.",
     "notFound": "Bu belge artık yok.",
     "home": "Kayıtlar",
-    "homeHint": "Reçeteler, raporlar ve taramalar"
+    "homeHint": "Reçeteler, raporlar ve taramalar",
+    "scanPrescription": "Reçeteyi oku"
   },
   "medicines": {
     "title": "İlaçlar",
@@ -469,7 +475,8 @@
       "timeInvalid": "Saatleri SS:DD biçiminde girin, örneğin 08:00",
       "timesSame": "Her saat farklı olmalı",
       "durationInvalid": "1 ile 365 arasında tam sayı girin",
-      "confirmRequired": "Bilgileri kontrol ettiğinizi onaylayın"
+      "confirmRequired": "Bilgileri kontrol ettiğinizi onaylayın",
+      "frequencyRequired": "Kâğıtta yazan sıklığı seç"
     },
     "detail": {
       "scheduleTitle": "Program",
@@ -671,5 +678,63 @@
     "confirmBody": "Shifora'da sakladığınız her şey kalıcı olarak silinecek. Saklamak istiyorsanız önce bir kopya dışa aktarın.",
     "confirmAccept": "Her şeyi sil",
     "offline": "Verilerinizi dışa aktarmak veya silmek için internete bağlanın."
+  },
+  "scan": {
+    "title": "Reçeteyi tara",
+    "heading": "Reçeteyi oku",
+    "intro": "Kâğıdın net bir fotoğrafını çek. Uygulama yazılanı kopyalar. Bir şey kaydedilmeden önce her ayrıntıyı sen kontrol edersin.",
+    "reading": "Belge okunuyor…",
+    "readingHint": "Bu birkaç saniye sürebilir. Bu ekranda bekle.",
+    "failedTitle": "Bu belge okunamadı",
+    "failedMessage": "Tekrar dene veya ilaçları elle ekle. Hiçbir şey kaydedilmedi.",
+    "tryAgain": "Tekrar dene",
+    "manualEntry": "İlaçları elle ekle",
+    "offlineTitle": "Çevrimdışısın",
+    "offlineMessage": "Belgeyi okumak için internet gerekir. İlaçları yine de elle ekleyebilirsin.",
+    "samplesTitle": "Örnek dene",
+    "samplesBody": "Bunlar test için uydurulmuş reçetelerdir. Gerçek kişi veya gerçek ilaç değildir.",
+    "samplesError": "Örnekler yüklenemedi.",
+    "safety": "Uygulama yalnızca yazılanı kopyalar. Hangi ilacı ne kadar alacağını asla söylemez.",
+    "consentAllow": "İzin ver ve devam et",
+    "errors": {
+      "freeTier": "Bu test kurulumunda yalnızca yerleşik örnekler okunabilir. İlaçları yine de elle ekleyebilirsin.",
+      "consentRequired": "Lütfen önce belge okumaya izin ver.",
+      "dailyCap": "Bugünkü belge okuma sınırına ulaştın. İlaçları elle ekle veya yarın dene.",
+      "unavailable": "Okuma şu anda kullanılamıyor. İlaçları elle ekle.",
+      "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+      "imageOnly": "Lütfen PDF değil, bir fotoğraf seç."
+    },
+    "review": {
+      "title": "İlaçları kontrol et",
+      "intro": "Her ilacı kâğıtla karşılaştır. Boş alanlar okunamadı: kâğıttan doldur. Her ilacı onaylamadan hiçbir şey kaydedilmez.",
+      "imageToggle": "Fotoğrafı büyüt veya küçült",
+      "imageLabel": "Reçetenin fotoğrafı",
+      "imageHint": "Büyütmek için fotoğrafa dokun.",
+      "unreadable": "Okunamayan bölümler",
+      "medicineNumber": "İlaç {{number}}",
+      "confirmed": "Onaylandı",
+      "confidence": {
+        "low": "Zor okunuyor",
+        "medium": "Dikkatle kontrol et",
+        "high": "Net yazı"
+      },
+      "writtenOnPaper": "Kâğıtta yazan",
+      "howOften": "Yazıldığı gibi sıklık: {{text}}",
+      "unclear": "Bazı ayrıntılar okunamadı. Kâğıttan doldur.",
+      "edit": "Ayrıntıları değiştir",
+      "checked": "Bu ayrıntıları kâğıtla karşılaştırdım",
+      "confirmMedicine": "Bu ilacı onayla",
+      "remove": "İlaç değil, kaldır",
+      "save": "Kaydet ve hatırlatıcıları kur",
+      "saveHint": "Devam etmek için her ilacı onayla.",
+      "saved": "İlaçlar kaydedildi",
+      "saveError": "Kaydedilemedi. Lütfen tekrar dene.",
+      "offlineSave": "Çevrimdışısın. Kaydetmek için internete bağlan.",
+      "noneTitle": "İlaç bulunamadı",
+      "noneMessage": "Bu belgede okunabilir bir şey bulunamadı. İlaçları elle ekleyebilirsin.",
+      "duplicateTitle": "Aynı etken madde iki kez: {{salt}}",
+      "duplicateBody": "{{names}} aynı etken maddeyi içeriyor olabilir. İkisini de almadan önce bir eczacıya danış.",
+      "duplicateSample": "Bu kontrol tam bir ilaç veritabanı değil, küçük bir örnek liste kullanır."
+    }
   }
 }

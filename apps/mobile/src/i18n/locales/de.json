@@ -58,7 +58,8 @@
       "addMedicine": "Medikament hinzufügen",
       "vitals": "Messwerte",
       "records": "Unterlagen",
-      "emergency": "Notfall"
+      "emergency": "Notfall",
+      "scan": "Scannen"
     }
   },
   "settings": {
@@ -320,6 +321,10 @@
     "caregiver_alerts": {
       "title": "Familienbenachrichtigungen",
       "body": "Ein von mir gewähltes Familienmitglied darf informiert werden, wenn ich eine Dosis verpasse."
+    },
+    "ai_extraction": {
+      "title": "Dokumente mit KI lesen",
+      "body": "Das gewählte Foto wird an einen KI-Dienst gesendet, der den Text darauf abschreibt. Er gibt keine Ratschläge. Du prüfst jede Angabe vor dem Speichern."
     }
   },
   "documents": {
@@ -370,7 +375,8 @@
     "previewError": "Das Bild konnte nicht angezeigt werden.",
     "notFound": "Dieses Dokument existiert nicht mehr.",
     "home": "Akten",
-    "homeHint": "Rezepte, Befunde und Scans"
+    "homeHint": "Rezepte, Befunde und Scans",
+    "scanPrescription": "Rezept einlesen"
   },
   "medicines": {
     "title": "Medikamente",
@@ -469,7 +475,8 @@
       "timeInvalid": "Zeiten als HH:MM eingeben, zum Beispiel 08:00",
       "timesSame": "Jede Uhrzeit muss anders sein",
       "durationInvalid": "Ganze Zahl von 1 bis 365 Tagen eingeben",
-      "confirmRequired": "Bestätigen Sie, dass Sie die Angaben geprüft haben"
+      "confirmRequired": "Bestätigen Sie, dass Sie die Angaben geprüft haben",
+      "frequencyRequired": "Wähle, wie oft, wie auf dem Papier geschrieben"
     },
     "detail": {
       "scheduleTitle": "Zeitplan",
@@ -671,5 +678,63 @@
     "confirmBody": "Alles, was du in Shifora gespeichert hast, wird endgültig gelöscht. Exportiere vorher eine Kopie, wenn du sie behalten möchtest.",
     "confirmAccept": "Alles löschen",
     "offline": "Verbinde dich mit dem Internet, um deine Daten zu exportieren oder zu löschen."
+  },
+  "scan": {
+    "title": "Rezept scannen",
+    "heading": "Rezept einlesen",
+    "intro": "Fotografiere das Papier gut lesbar. Die App übernimmt, was dort steht. Du prüfst danach jede Angabe selbst, bevor etwas gespeichert wird.",
+    "reading": "Dokument wird gelesen …",
+    "readingHint": "Das kann einige Sekunden dauern. Bleibe auf diesem Bildschirm.",
+    "failedTitle": "Dokument konnte nicht gelesen werden",
+    "failedMessage": "Versuche es erneut oder gib die Medikamente von Hand ein. Es wurde nichts gespeichert.",
+    "tryAgain": "Erneut versuchen",
+    "manualEntry": "Medikamente von Hand eingeben",
+    "offlineTitle": "Du bist offline",
+    "offlineMessage": "Zum Einlesen ist eine Internetverbindung nötig. Du kannst Medikamente weiterhin von Hand eingeben.",
+    "samplesTitle": "Beispiel ausprobieren",
+    "samplesBody": "Dies sind erfundene Rezepte zum Testen. Es sind keine echten Personen oder echten Medikamente.",
+    "samplesError": "Beispiele konnten nicht geladen werden.",
+    "safety": "Die App übernimmt nur, was geschrieben steht. Sie sagt dir nie, welches Medikament oder wie viel du nehmen sollst.",
+    "consentAllow": "Erlauben und fortfahren",
+    "errors": {
+      "freeTier": "In dieser Testumgebung können nur die eingebauten Beispiele gelesen werden. Du kannst Medikamente weiterhin von Hand eingeben.",
+      "consentRequired": "Bitte erlaube zuerst das Einlesen von Dokumenten.",
+      "dailyCap": "Du hast das Tageslimit für das Einlesen erreicht. Gib Medikamente von Hand ein oder versuche es morgen.",
+      "unavailable": "Das Einlesen ist gerade nicht verfügbar. Gib Medikamente von Hand ein.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "imageOnly": "Bitte wähle ein Foto, kein PDF."
+    },
+    "review": {
+      "title": "Medikamente prüfen",
+      "intro": "Vergleiche jedes Medikament mit dem Papier. Leere Felder waren nicht lesbar: ergänze sie anhand des Papiers. Es wird nichts gespeichert, bis du jedes Medikament bestätigt hast.",
+      "imageToggle": "Foto vergrößern oder verkleinern",
+      "imageLabel": "Foto des Rezepts",
+      "imageHint": "Tippe auf das Foto, um es zu vergrößern.",
+      "unreadable": "Nicht lesbare Stellen",
+      "medicineNumber": "Medikament {{number}}",
+      "confirmed": "Bestätigt",
+      "confidence": {
+        "low": "Schwer lesbar",
+        "medium": "Genau prüfen",
+        "high": "Gut lesbar"
+      },
+      "writtenOnPaper": "Auf dem Papier",
+      "howOften": "Wie oft, wie geschrieben: {{text}}",
+      "unclear": "Einige Angaben waren nicht lesbar. Ergänze sie anhand des Papiers.",
+      "edit": "Angaben ändern",
+      "checked": "Ich habe diese Angaben mit dem Papier verglichen",
+      "confirmMedicine": "Dieses Medikament bestätigen",
+      "remove": "Kein Medikament, entfernen",
+      "save": "Speichern und Erinnerungen setzen",
+      "saveHint": "Bestätige jedes Medikament, um fortzufahren.",
+      "saved": "Medikamente gespeichert",
+      "saveError": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+      "offlineSave": "Du bist offline. Verbinde dich mit dem Internet, um zu speichern.",
+      "noneTitle": "Keine Medikamente gefunden",
+      "noneMessage": "Auf diesem Dokument wurde nichts Lesbares gefunden. Du kannst Medikamente von Hand eingeben.",
+      "duplicateTitle": "Gleicher Wirkstoff doppelt: {{salt}}",
+      "duplicateBody": "{{names}} enthalten möglicherweise denselben Wirkstoff. Bitte frage eine Apotheke, bevor du beide einnimmst.",
+      "duplicateSample": "Diese Prüfung nutzt eine kleine Beispielliste, keine vollständige Arzneimitteldatenbank."
+    }
   }
 }

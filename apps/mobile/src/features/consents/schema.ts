@@ -6,6 +6,7 @@ export const CONSENT_TYPES = [
   'upload_documents',
   'share_record',
   'caregiver_alerts',
+  'ai_extraction',
 ] as const;
 
 export type ConsentType = (typeof CONSENT_TYPES)[number];

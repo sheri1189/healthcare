@@ -58,7 +58,8 @@
       "addMedicine": "Ajouter un médicament",
       "vitals": "Mesures",
       "records": "Dossiers",
-      "emergency": "Urgence"
+      "emergency": "Urgence",
+      "scan": "Scanner"
     }
   },
   "settings": {
@@ -320,6 +321,10 @@
     "caregiver_alerts": {
       "title": "Alertes famille",
       "body": "Un proche que je choisis peut être prévenu quand j'oublie une dose."
+    },
+    "ai_extraction": {
+      "title": "Lire les documents avec l'IA",
+      "body": "La photo choisie est envoyée à un service d'IA qui recopie le texte. Il n'ajoute aucun conseil. Vous vérifiez chaque détail avant d'enregistrer."
     }
   },
   "documents": {
@@ -370,7 +375,8 @@
     "previewError": "L'image n'a pas pu être affichée.",
     "notFound": "Ce document n'existe plus.",
     "home": "Dossiers",
-    "homeHint": "Ordonnances, comptes rendus et scans"
+    "homeHint": "Ordonnances, comptes rendus et scans",
+    "scanPrescription": "Lire une ordonnance"
   },
   "medicines": {
     "title": "Médicaments",
@@ -469,7 +475,8 @@
       "timeInvalid": "Saisissez les heures au format HH:MM, par exemple 08:00",
       "timesSame": "Chaque heure doit être différente",
       "durationInvalid": "Saisissez un nombre entier de jours entre 1 et 365",
-      "confirmRequired": "Confirmez que vous avez vérifié les informations"
+      "confirmRequired": "Confirmez que vous avez vérifié les informations",
+      "frequencyRequired": "Choisissez la fréquence indiquée sur le papier"
     },
     "detail": {
       "scheduleTitle": "Planning",
@@ -671,5 +678,63 @@
     "confirmBody": "Tout ce que vous avez enregistré dans Shifora sera effacé définitivement. Exportez d'abord une copie si vous souhaitez la conserver.",
     "confirmAccept": "Tout supprimer",
     "offline": "Connectez-vous à Internet pour exporter ou supprimer vos données."
+  },
+  "scan": {
+    "title": "Scanner l'ordonnance",
+    "heading": "Lire une ordonnance",
+    "intro": "Prenez une photo nette du papier. L'application recopie ce qui est écrit. Vous vérifiez ensuite chaque détail avant tout enregistrement.",
+    "reading": "Lecture du document…",
+    "readingHint": "Cela peut prendre quelques secondes. Restez sur cet écran.",
+    "failedTitle": "Impossible de lire ce document",
+    "failedMessage": "Réessayez ou saisissez les médicaments à la main. Rien n'a été enregistré.",
+    "tryAgain": "Réessayer",
+    "manualEntry": "Saisir les médicaments à la main",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "La lecture d'un document nécessite une connexion internet. Vous pouvez toujours saisir les médicaments à la main.",
+    "samplesTitle": "Essayer un exemple",
+    "samplesBody": "Ce sont des ordonnances fictives pour les tests. Ce ne sont ni de vraies personnes ni de vrais médicaments.",
+    "samplesError": "Impossible de charger les exemples.",
+    "safety": "L'application recopie seulement ce qui est écrit. Elle ne dit jamais quel médicament prendre ni en quelle quantité.",
+    "consentAllow": "Autoriser et continuer",
+    "errors": {
+      "freeTier": "Dans cette configuration de test, seuls les exemples intégrés peuvent être lus. Vous pouvez toujours saisir les médicaments à la main.",
+      "consentRequired": "Autorisez d'abord la lecture des documents.",
+      "dailyCap": "Vous avez atteint la limite du jour. Saisissez les médicaments à la main ou réessayez demain.",
+      "unavailable": "La lecture n'est pas disponible pour le moment. Saisissez les médicaments à la main.",
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "imageOnly": "Choisissez une photo, pas un PDF."
+    },
+    "review": {
+      "title": "Vérifier les médicaments",
+      "intro": "Comparez chaque médicament avec le papier. Les champs vides étaient illisibles : remplissez-les d'après le papier. Rien n'est enregistré avant la confirmation de chaque médicament.",
+      "imageToggle": "Agrandir ou réduire la photo",
+      "imageLabel": "Photo de l'ordonnance",
+      "imageHint": "Touchez la photo pour l'agrandir.",
+      "unreadable": "Parties illisibles",
+      "medicineNumber": "Médicament {{number}}",
+      "confirmed": "Confirmé",
+      "confidence": {
+        "low": "Difficile à lire",
+        "medium": "À vérifier avec soin",
+        "high": "Texte net"
+      },
+      "writtenOnPaper": "Écrit sur le papier",
+      "howOften": "Fréquence telle qu'écrite : {{text}}",
+      "unclear": "Certains détails étaient illisibles. Remplissez-les d'après le papier.",
+      "edit": "Modifier les détails",
+      "checked": "J'ai vérifié ces détails avec le papier",
+      "confirmMedicine": "Confirmer ce médicament",
+      "remove": "Pas un médicament, retirer",
+      "save": "Enregistrer et activer les rappels",
+      "saveHint": "Confirmez chaque médicament pour continuer.",
+      "saved": "Médicaments enregistrés",
+      "saveError": "Échec de l'enregistrement. Veuillez réessayer.",
+      "offlineSave": "Vous êtes hors ligne. Connectez-vous à internet pour enregistrer.",
+      "noneTitle": "Aucun médicament trouvé",
+      "noneMessage": "Rien de lisible n'a été trouvé sur ce document. Vous pouvez saisir les médicaments à la main.",
+      "duplicateTitle": "Même substance deux fois : {{salt}}",
+      "duplicateBody": "{{names}} peuvent contenir la même substance. Demandez conseil à un pharmacien avant de prendre les deux.",
+      "duplicateSample": "Cette vérification utilise une petite liste d'exemple, pas une base de médicaments complète."
+    }
   }
 }

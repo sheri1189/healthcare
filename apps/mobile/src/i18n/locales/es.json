@@ -58,7 +58,8 @@
       "addMedicine": "Añadir medicina",
       "vitals": "Mediciones",
       "records": "Registros",
-      "emergency": "Emergencia"
+      "emergency": "Emergencia",
+      "scan": "Escanear"
     }
   },
   "settings": {
@@ -320,6 +321,10 @@
     "caregiver_alerts": {
       "title": "Alertas familiares",
       "body": "Se puede avisar a un familiar que elija cuando se me pase una dosis."
+    },
+    "ai_extraction": {
+      "title": "Leer documentos con IA",
+      "body": "La foto que elijas se envía a un servicio de IA que copia el texto. No añade consejos. Revisas cada dato antes de guardar."
     }
   },
   "documents": {
@@ -370,7 +375,8 @@
     "previewError": "No se pudo mostrar la imagen.",
     "notFound": "Este documento ya no existe.",
     "home": "Registros",
-    "homeHint": "Recetas, informes y escáneres"
+    "homeHint": "Recetas, informes y escáneres",
+    "scanPrescription": "Leer una receta"
   },
   "medicines": {
     "title": "Medicamentos",
@@ -469,7 +475,8 @@
       "timeInvalid": "Escribe las horas como HH:MM, por ejemplo 08:00",
       "timesSame": "Cada hora debe ser distinta",
       "durationInvalid": "Escribe un número entero de días entre 1 y 365",
-      "confirmRequired": "Confirma que has comprobado los datos"
+      "confirmRequired": "Confirma que has comprobado los datos",
+      "frequencyRequired": "Elige la frecuencia indicada en el papel"
     },
     "detail": {
       "scheduleTitle": "Horario",
@@ -671,5 +678,63 @@
     "confirmBody": "Todo lo que guardaste en Shifora se borrará para siempre. Exporta una copia antes si quieres conservarla.",
     "confirmAccept": "Eliminar todo",
     "offline": "Conéctate a internet para exportar o eliminar tus datos."
+  },
+  "scan": {
+    "title": "Escanear receta",
+    "heading": "Leer una receta",
+    "intro": "Haz una foto clara del papel. La app copia lo que está escrito. Después revisas cada dato tú mismo antes de guardar nada.",
+    "reading": "Leyendo el documento…",
+    "readingHint": "Puede tardar unos segundos. Espera en esta pantalla.",
+    "failedTitle": "No se pudo leer este documento",
+    "failedMessage": "Inténtalo de nuevo o añade los medicamentos a mano. No se guardó nada.",
+    "tryAgain": "Intentar de nuevo",
+    "manualEntry": "Añadir medicamentos a mano",
+    "offlineTitle": "Estás sin conexión",
+    "offlineMessage": "Leer un documento requiere conexión a internet. Aún puedes añadir medicamentos a mano.",
+    "samplesTitle": "Probar un ejemplo",
+    "samplesBody": "Son recetas inventadas para pruebas. No son personas ni medicamentos reales.",
+    "samplesError": "No se pudieron cargar los ejemplos.",
+    "safety": "La app solo copia lo que está escrito. Nunca te dice qué medicamento tomar ni cuánto.",
+    "consentAllow": "Permitir y continuar",
+    "errors": {
+      "freeTier": "En esta configuración de prueba solo se pueden leer los ejemplos incluidos. Aún puedes añadir medicamentos a mano.",
+      "consentRequired": "Primero permite la lectura de documentos.",
+      "dailyCap": "Llegaste al límite de hoy. Añade medicamentos a mano o inténtalo mañana.",
+      "unavailable": "La lectura no está disponible ahora. Añade medicamentos a mano.",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "imageOnly": "Elige una foto, no un PDF."
+    },
+    "review": {
+      "title": "Revisar medicamentos",
+      "intro": "Compara cada medicamento con el papel. Los campos vacíos no se pudieron leer: complétalos desde el papel. No se guarda nada hasta confirmar cada medicamento.",
+      "imageToggle": "Ampliar o reducir la foto",
+      "imageLabel": "Foto de la receta",
+      "imageHint": "Toca la foto para ampliarla.",
+      "unreadable": "Partes que no se pudieron leer",
+      "medicineNumber": "Medicamento {{number}}",
+      "confirmed": "Confirmado",
+      "confidence": {
+        "low": "Difícil de leer",
+        "medium": "Revisar con cuidado",
+        "high": "Texto claro"
+      },
+      "writtenOnPaper": "Escrito en el papel",
+      "howOften": "Frecuencia tal como está escrita: {{text}}",
+      "unclear": "Algunos datos no se pudieron leer. Complétalos desde el papel.",
+      "edit": "Cambiar datos",
+      "checked": "He comparado estos datos con el papel",
+      "confirmMedicine": "Confirmar este medicamento",
+      "remove": "No es un medicamento, quitar",
+      "save": "Guardar y crear recordatorios",
+      "saveHint": "Confirma cada medicamento para continuar.",
+      "saved": "Medicamentos guardados",
+      "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+      "offlineSave": "Estás sin conexión. Conéctate a internet para guardar.",
+      "noneTitle": "No se encontraron medicamentos",
+      "noneMessage": "No se encontró nada legible en este documento. Puedes añadir medicamentos a mano.",
+      "duplicateTitle": "Mismo ingrediente dos veces: {{salt}}",
+      "duplicateBody": "{{names}} pueden contener el mismo ingrediente. Pregunta a un farmacéutico antes de tomar ambos.",
+      "duplicateSample": "Esta comprobación usa una lista de ejemplo pequeña, no una base de datos completa de medicamentos."
+    }
   }
 }

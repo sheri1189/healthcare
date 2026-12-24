@@ -1,0 +1,78 @@
+import { z } from 'zod';
+
+import {
+  DEFAULT_TIMES,
+  TIMINGS,
+  type MedicineFormValues,
+  type Timing,
+} from '@/features/medicines/schema';
+
+export const extractedItemSchema = z.object({
+  raw_text: z.string(),
+  name: z.string().nullable(),
+  strength: z.string().nullable(),
+  frequency: z.string().nullable(),
+  timing: z.string().nullable(),
+  duration_days: z.number().nullable(),
+  confidence: z.enum(['low', 'medium', 'high']),
+});
+
+export const extractionResultSchema = z.object({
+  document_type: z.enum(['prescription', 'lab_report', 'unknown']),
+  items: z.array(extractedItemSchema),
+  unreadable_parts: z.array(z.string()),
+});
+
+export const extractionSchema = z.object({
+  id: z.string(),
+  document_id: z.string(),
+  status: z.enum(['pending', 'done', 'failed']),
+  cached: z.boolean(),
+  provider: z.string(),
+  result: extractionResultSchema.nullable(),
+  error: z.string().nullable(),
+  created_at: z.string(),
+});
+
+export const sampleSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+});
+
+export const duplicateCheckSchema = z.object({
+  alerts: z.array(z.object({ salt: z.string(), names: z.array(z.string()) })),
+  data_source: z.string(),
+});
+
+export type ExtractedItem = z.infer<typeof extractedItemSchema>;
+export type Extraction = z.infer<typeof extractionSchema>;
+export type Sample = z.infer<typeof sampleSchema>;
+export type DuplicateCheck = z.infer<typeof duplicateCheckSchema>;
+
+export const POLL_INTERVAL_MS = 2000;
+
+export const toReviewFormValues = (item: ExtractedItem): MedicineFormValues => {
+  const timing = TIMINGS.find((value) => value === item.timing?.trim().toLowerCase().replace(/[\s-]+/g, '_'));
+  return {
+    name: item.name ?? '',
+    strength: item.strength ?? '',
+    frequency: '',
+    times: DEFAULT_TIMES[1],
+    intervalHours: '8',
+    weekday: '0',
+    timing: (timing ?? '') as Timing | '',
+    durationDays: item.duration_days ? String(item.duration_days) : '',
+    confirmed: false,
+  };
+};
+
+export const writtenOnPaper = (item: ExtractedItem): string | null => {
+  const parts = [item.frequency, item.timing].filter(
+    (value): value is string => value !== null && value.trim() !== '',
+  );
+  return parts.length > 0 ? parts.join(' · ') : null;
+};
+
+export const allConfirmed = (confirmed: Record<number, unknown>, kept: number[]): boolean =>
+  kept.length > 0 && kept.every((index) => confirmed[index] !== undefined);

@@ -58,7 +58,8 @@
       "addMedicine": "Add medicine",
       "vitals": "Vitals",
       "records": "Records",
-      "emergency": "Emergency"
+      "emergency": "Emergency",
+      "scan": "Scan"
     }
   },
   "settings": {
@@ -320,6 +321,10 @@
     "caregiver_alerts": {
       "title": "Family alerts",
       "body": "A family member I choose may be told when I miss a dose."
+    },
+    "ai_extraction": {
+      "title": "Read documents with AI",
+      "body": "The photo you choose is sent to an AI service that copies the text on it. It adds no advice. You check every detail before saving."
     }
   },
   "documents": {
@@ -370,7 +375,8 @@
     "previewError": "The picture could not be shown.",
     "notFound": "This document no longer exists.",
     "home": "Records",
-    "homeHint": "Prescriptions, reports and scans"
+    "homeHint": "Prescriptions, reports and scans",
+    "scanPrescription": "Read a prescription"
   },
   "medicines": {
     "title": "Medicines",
@@ -469,7 +475,8 @@
       "timeInvalid": "Enter times as HH:MM, for example 08:00",
       "timesSame": "Each time must be different",
       "durationInvalid": "Enter a whole number of days from 1 to 365",
-      "confirmRequired": "Confirm that you checked the details"
+      "confirmRequired": "Confirm that you checked the details",
+      "frequencyRequired": "Choose how often, as written on the paper"
     },
     "detail": {
       "scheduleTitle": "Schedule",
@@ -671,5 +678,63 @@
     "confirmBody": "Everything you stored in Shifora will be erased for good. Export a copy first if you want to keep it.",
     "confirmAccept": "Delete everything",
     "offline": "Connect to the internet to export or delete your data."
+  },
+  "scan": {
+    "title": "Scan prescription",
+    "heading": "Read a prescription",
+    "intro": "Take a clear photo of the paper. The app copies what is written. You then check every detail yourself before anything is saved.",
+    "reading": "Reading the document…",
+    "readingHint": "This can take a few seconds. You can wait on this screen.",
+    "failedTitle": "Could not read this document",
+    "failedMessage": "Try again, or add the medicines by hand. Nothing was saved.",
+    "tryAgain": "Try again",
+    "manualEntry": "Add medicines by hand",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Reading a document needs an internet connection. You can still add medicines by hand.",
+    "samplesTitle": "Try a sample",
+    "samplesBody": "These are made-up prescriptions for testing. They are not real people or real medicines.",
+    "samplesError": "Samples could not be loaded.",
+    "safety": "The app only copies what is written. It never tells you which medicine to take or how much.",
+    "consentAllow": "Allow and continue",
+    "errors": {
+      "freeTier": "In this test setup only the built-in samples can be read. You can still add medicines by hand.",
+      "consentRequired": "Please allow reading documents first.",
+      "dailyCap": "You reached today's limit for reading documents. Add medicines by hand or try tomorrow.",
+      "unavailable": "Reading is not available right now. Add medicines by hand.",
+      "generic": "Something went wrong. Please try again.",
+      "imageOnly": "Please choose a photo, not a PDF."
+    },
+    "review": {
+      "title": "Check medicines",
+      "intro": "Compare each medicine with the paper. Empty fields could not be read: fill them in from the paper. Nothing is saved until you confirm every medicine.",
+      "imageToggle": "Enlarge or shrink the photo",
+      "imageLabel": "Photo of the prescription",
+      "imageHint": "Tap the photo to enlarge it.",
+      "unreadable": "Parts that could not be read",
+      "medicineNumber": "Medicine {{number}}",
+      "confirmed": "Confirmed",
+      "confidence": {
+        "low": "Hard to read",
+        "medium": "Check carefully",
+        "high": "Clear text"
+      },
+      "writtenOnPaper": "Written on paper",
+      "howOften": "How often, as written: {{text}}",
+      "unclear": "Some details could not be read. Fill them in from the paper.",
+      "edit": "Change details",
+      "checked": "I checked these details against the paper",
+      "confirmMedicine": "Confirm this medicine",
+      "remove": "Not a medicine, remove",
+      "save": "Save and set reminders",
+      "saveHint": "Confirm every medicine to continue.",
+      "saved": "Medicines saved",
+      "saveError": "Could not save. Please try again.",
+      "offlineSave": "You are offline. Connect to the internet to save.",
+      "noneTitle": "No medicines found",
+      "noneMessage": "Nothing readable was found on this document. You can add medicines by hand.",
+      "duplicateTitle": "Same ingredient twice: {{salt}}",
+      "duplicateBody": "{{names}} may contain the same ingredient. Please ask a pharmacist before taking both.",
+      "duplicateSample": "This check uses a small sample list, not a full medicine database."
+    }
   }
 }

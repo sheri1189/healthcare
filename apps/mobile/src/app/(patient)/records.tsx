@@ -1,4 +1,4 @@
-import { Camera, FileUp, Images } from 'lucide-react-native';
+import { Camera, FileUp, Images, ScanLine } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -190,6 +190,12 @@ export default function RecordsScreen() {
       {profile ? (
         <Text tone="secondary">{t('documents.subtitle', { name: profile.name })}</Text>
       ) : null}
+      <Button
+        label={t('documents.scanPrescription')}
+        icon={ScanLine}
+        size="lg"
+        onPress={() => router.push('/scan')}
+      />
       <Card>
         <Text variant="heading" weight="semibold" accessibilityRole="header">
           {t('documents.addTitle')}

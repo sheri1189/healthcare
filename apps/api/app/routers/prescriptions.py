@@ -10,12 +10,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.models.document import Document
 from app.models.medicine import DoseSchedule, Prescription, PrescriptionItem
 from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.medicine import ItemFields, ItemUpdate, PrescriptionCreate, PrescriptionResponse
 from app.services.audit import record_audit
 from app.services.dosing import end_date_for
+from app.services.extraction import latest_extraction
 from app.services.medicines import (
     build_item,
     build_schedule,
@@ -81,8 +83,28 @@ async def create_prescription(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> PrescriptionResponse:
     await get_owned_profile(session, user.id, body.profile_id)
+    source = "manual"
+    if body.document_id is not None:
+        if not body.confirmed:
+            raise ApiError(
+                422, "confirmation_required", "Confirm each medicine against the paper first"
+            )
+        document = await session.get(Document, body.document_id)
+        if (
+            document is None
+            or document.deleted_at is not None
+            or document.profile_id != body.profile_id
+        ):
+            raise ApiError(404, "document_not_found", "This document does not exist")
+        extraction = await latest_extraction(session, document.id)
+        if extraction is None or extraction.status != "done":
+            raise ApiError(409, "extraction_not_ready", "This document has not been read yet")
+        source = "ai"
     prescription = Prescription(
-        profile_id=body.profile_id, source="manual", verification_status="unverified"
+        profile_id=body.profile_id,
+        document_id=body.document_id,
+        source=source,
+        verification_status="unverified",
     )
     session.add(prescription)
     await session.flush()
