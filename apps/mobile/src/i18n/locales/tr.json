@@ -34,7 +34,32 @@
     "greetingMorning": "Günaydın",
     "greetingAfternoon": "İyi günler",
     "greetingEvening": "İyi akşamlar",
-    "greetingSubtitle": "Bakımınız tek bir sakin yerde."
+    "greetingSubtitle": "Bakımınız tek bir sakin yerde.",
+    "seeAll": "Tümünü gör",
+    "quickTitle": "Hızlı işlemler",
+    "recentTitle": "Son hareketler",
+    "nextDose": {
+      "label": "Sonraki doz",
+      "emptyTitle": "Henüz ilaç yok",
+      "emptyMessage": "İlacı reçetede yazdığı gibi ekleyin, Shifora size hatırlatsın.",
+      "noneToday": "Bugün doz yok",
+      "noneTodayHint": "Bugün için planlanmış bir şey yok.",
+      "allDone": "Tüm dozlar tamam",
+      "allDoneHint": "Şu anda bekleyen başka bir şey yok."
+    },
+    "adherence": {
+      "title": "Uyum",
+      "subtitle": "Son 7 gün",
+      "noData": "Uyumunuzu görmek için dozları işaretleyin.",
+      "accessibility": "Son 7 günde yüzde {{percent}} uyum",
+      "streak": "{{days}} günlük seri"
+    },
+    "quick": {
+      "addMedicine": "İlaç ekle",
+      "vitals": "Ölçümler",
+      "records": "Kayıtlar",
+      "emergency": "Acil durum"
+    }
   },
   "settings": {
     "title": "Ayarlar",
@@ -54,7 +79,9 @@
     "trends": "Sağlık eğilimleri",
     "trendsHint": "Doz ve ölçüm grafikleri",
     "vitals": "Ölçümler",
-    "vitalsHint": "Tansiyon, şeker ve kilo ekleyin"
+    "vitalsHint": "Tansiyon, şeker ve kilo ekleyin",
+    "timeline": "Sağlık geçmişi",
+    "timelineHint": "Eklediğiniz her şey, en yeni en üstte"
   },
   "theme": {
     "system": "Sistem",
@@ -560,5 +587,29 @@
     "offlineMessage": "Grafiklerinizi yüklemek için internete bağlanın.",
     "loadErrorTitle": "Grafikler yüklenemedi",
     "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "records": "Kayıtlar",
+    "medicines": "İlaçlar",
+    "more": "Daha fazla"
+  },
+  "timeline": {
+    "title": "Sağlık geçmişi",
+    "subtitle": "{{name}} için hareketler",
+    "emptyTitle": "Henüz bir şey yok",
+    "emptyMessage": "Eklediğiniz reçeteler, raporlar ve ölçümler burada görünür.",
+    "loadMore": "Daha fazla yükle",
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineMessage": "Geçmişi yüklemek için internete bağlanın.",
+    "loadErrorTitle": "Geçmiş yüklenemedi",
+    "loadErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "medicine": "İlaçlar eklendi",
+    "document": {
+      "prescription": "Reçete",
+      "lab": "Laboratuvar raporu",
+      "radiograph": "Röntgen",
+      "other": "Belge"
+    }
   }
 }

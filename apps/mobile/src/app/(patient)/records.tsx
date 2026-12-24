@@ -183,7 +183,7 @@ export default function RecordsScreen() {
     <Screen
       languageButton={false}
       header={
-        <ScreenHeader title={t('documents.title')} backLabel={t('common.back')} onBack={() => router.back()} />
+        <ScreenHeader title={t('documents.title')} />
       }
     >
       <ProfileSwitcher />

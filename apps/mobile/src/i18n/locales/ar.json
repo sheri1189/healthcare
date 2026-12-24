@@ -34,7 +34,32 @@
     "greetingMorning": "صباح الخير",
     "greetingAfternoon": "مساء الخير",
     "greetingEvening": "مساء الخير",
-    "greetingSubtitle": "رعايتك في مكان واحد وهادئ."
+    "greetingSubtitle": "رعايتك في مكان واحد وهادئ.",
+    "seeAll": "عرض الكل",
+    "quickTitle": "إجراءات سريعة",
+    "recentTitle": "آخر النشاطات",
+    "nextDose": {
+      "label": "الجرعة التالية",
+      "emptyTitle": "لا توجد أدوية بعد",
+      "emptyMessage": "أضف الدواء تمامًا كما هو مكتوب في الوصفة وسيذكّرك Shifora.",
+      "noneToday": "لا جرعات اليوم",
+      "noneTodayHint": "لا يوجد شيء مجدول لليوم.",
+      "allDone": "اكتملت كل الجرعات حاليًا",
+      "allDoneHint": "لا يوجد شيء مستحق الآن."
+    },
+    "adherence": {
+      "title": "الالتزام بالجرعات",
+      "subtitle": "آخر 7 أيام",
+      "noData": "سجّل الجرعات لترى التزامك.",
+      "accessibility": "الالتزام {{percent}} بالمئة خلال آخر 7 أيام",
+      "streak": "{{days}} أيام متتالية"
+    },
+    "quick": {
+      "addMedicine": "إضافة دواء",
+      "vitals": "القياسات",
+      "records": "السجلات",
+      "emergency": "الطوارئ"
+    }
   },
   "settings": {
     "title": "الإعدادات",
@@ -54,7 +79,9 @@
     "trends": "المؤشرات الصحية",
     "trendsHint": "رسوم بيانية للجرعات والقياسات",
     "vitals": "القياسات الحيوية",
-    "vitalsHint": "أضف ضغط الدم والسكر والوزن"
+    "vitalsHint": "أضف ضغط الدم والسكر والوزن",
+    "timeline": "السجل الصحي",
+    "timelineHint": "كل ما أضفته، الأحدث أولًا"
   },
   "theme": {
     "system": "النظام",
@@ -560,5 +587,29 @@
     "offlineMessage": "اتصل بالإنترنت لتحميل الرسوم البيانية.",
     "loadErrorTitle": "تعذر تحميل الرسوم البيانية",
     "loadErrorMessage": "تحقق من اتصالك وحاول مرة أخرى."
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "records": "السجلات",
+    "medicines": "الأدوية",
+    "more": "المزيد"
+  },
+  "timeline": {
+    "title": "السجل الصحي",
+    "subtitle": "نشاط {{name}}",
+    "emptyTitle": "لا يوجد شيء بعد",
+    "emptyMessage": "الوصفات والتقارير والقياسات التي تضيفها ستظهر هنا.",
+    "loadMore": "تحميل المزيد",
+    "offlineTitle": "أنت غير متصل",
+    "offlineMessage": "اتصل بالإنترنت لتحميل السجل.",
+    "loadErrorTitle": "تعذر تحميل السجل",
+    "loadErrorMessage": "تحقق من اتصالك وحاول مرة أخرى.",
+    "medicine": "تمت إضافة أدوية",
+    "document": {
+      "prescription": "وصفة طبية",
+      "lab": "تقرير مخبري",
+      "radiograph": "صورة أشعة",
+      "other": "مستند"
+    }
   }
 }

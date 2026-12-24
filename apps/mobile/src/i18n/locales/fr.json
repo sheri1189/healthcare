@@ -34,7 +34,32 @@
     "greetingMorning": "Bonjour",
     "greetingAfternoon": "Bon après-midi",
     "greetingEvening": "Bonsoir",
-    "greetingSubtitle": "Vos soins, dans un endroit calme."
+    "greetingSubtitle": "Vos soins, dans un endroit calme.",
+    "seeAll": "Tout voir",
+    "quickTitle": "Actions rapides",
+    "recentTitle": "Activité récente",
+    "nextDose": {
+      "label": "Prochaine dose",
+      "emptyTitle": "Aucun médicament pour l'instant",
+      "emptyMessage": "Ajoutez un médicament exactement comme sur l'ordonnance et Shifora vous le rappellera.",
+      "noneToday": "Aucune dose aujourd'hui",
+      "noneTodayHint": "Rien n'est prévu aujourd'hui.",
+      "allDone": "Toutes les doses sont faites",
+      "allDoneHint": "Rien d'autre n'est dû pour le moment."
+    },
+    "adherence": {
+      "title": "Observance",
+      "subtitle": "7 derniers jours",
+      "noData": "Marquez vos doses pour voir votre observance.",
+      "accessibility": "Observance de {{percent}} pour cent sur les 7 derniers jours",
+      "streak": "Série de {{days}} jours"
+    },
+    "quick": {
+      "addMedicine": "Ajouter un médicament",
+      "vitals": "Mesures",
+      "records": "Dossiers",
+      "emergency": "Urgence"
+    }
   },
   "settings": {
     "title": "Réglages",
@@ -54,7 +79,9 @@
     "trends": "Évolution de la santé",
     "trendsHint": "Graphiques des doses et des mesures",
     "vitals": "Mesures",
-    "vitalsHint": "Ajouter tension, glycémie et poids"
+    "vitalsHint": "Ajouter tension, glycémie et poids",
+    "timeline": "Historique de santé",
+    "timelineHint": "Tout ce que vous avez ajouté, du plus récent au plus ancien"
   },
   "theme": {
     "system": "Système",
@@ -560,5 +587,29 @@
     "offlineMessage": "Connectez-vous à Internet pour charger vos graphiques.",
     "loadErrorTitle": "Impossible de charger les graphiques",
     "loadErrorMessage": "Vérifiez votre connexion et réessayez."
+  },
+  "nav": {
+    "home": "Accueil",
+    "records": "Dossiers",
+    "medicines": "Médicaments",
+    "more": "Plus"
+  },
+  "timeline": {
+    "title": "Historique de santé",
+    "subtitle": "Activité de {{name}}",
+    "emptyTitle": "Rien pour l'instant",
+    "emptyMessage": "Les ordonnances, comptes rendus et mesures que vous ajoutez apparaîtront ici.",
+    "loadMore": "Charger plus",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineMessage": "Connectez-vous à Internet pour charger l'historique.",
+    "loadErrorTitle": "Impossible de charger l'historique",
+    "loadErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "medicine": "Médicaments ajoutés",
+    "document": {
+      "prescription": "Ordonnance",
+      "lab": "Analyse",
+      "radiograph": "Radiographie",
+      "other": "Document"
+    }
   }
 }

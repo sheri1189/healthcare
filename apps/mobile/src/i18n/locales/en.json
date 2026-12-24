@@ -34,7 +34,32 @@
     "greetingMorning": "Good morning",
     "greetingAfternoon": "Good afternoon",
     "greetingEvening": "Good evening",
-    "greetingSubtitle": "Your care, in one calm place."
+    "greetingSubtitle": "Your care, in one calm place.",
+    "seeAll": "See all",
+    "quickTitle": "Quick actions",
+    "recentTitle": "Recent activity",
+    "nextDose": {
+      "label": "Next dose",
+      "emptyTitle": "No medicines yet",
+      "emptyMessage": "Add a medicine exactly as written on the prescription and Shifora will remind you.",
+      "noneToday": "No doses today",
+      "noneTodayHint": "Nothing is scheduled for today.",
+      "allDone": "All doses done for now",
+      "allDoneHint": "Nothing else is due right now."
+    },
+    "adherence": {
+      "title": "Adherence",
+      "subtitle": "Last 7 days",
+      "noData": "Mark doses to see your adherence.",
+      "accessibility": "Adherence {{percent}} percent over the last 7 days",
+      "streak": "{{days}}-day streak"
+    },
+    "quick": {
+      "addMedicine": "Add medicine",
+      "vitals": "Vitals",
+      "records": "Records",
+      "emergency": "Emergency"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -54,7 +79,9 @@
     "trends": "Health trends",
     "trendsHint": "Charts of doses and measurements",
     "vitals": "Vitals",
-    "vitalsHint": "Add blood pressure, sugar and weight"
+    "vitalsHint": "Add blood pressure, sugar and weight",
+    "timeline": "Health timeline",
+    "timelineHint": "Everything you added, newest first"
   },
   "theme": {
     "system": "System",
@@ -560,5 +587,29 @@
     "offlineMessage": "Connect to the internet to load your charts.",
     "loadErrorTitle": "Could not load charts",
     "loadErrorMessage": "Check your connection and try again."
+  },
+  "nav": {
+    "home": "Home",
+    "records": "Records",
+    "medicines": "Medicines",
+    "more": "More"
+  },
+  "timeline": {
+    "title": "Health timeline",
+    "subtitle": "Activity for {{name}}",
+    "emptyTitle": "Nothing here yet",
+    "emptyMessage": "Prescriptions, reports and measurements you add will appear here.",
+    "loadMore": "Load more",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Connect to the internet to load the timeline.",
+    "loadErrorTitle": "Could not load the timeline",
+    "loadErrorMessage": "Check your connection and try again.",
+    "medicine": "Medicines added",
+    "document": {
+      "prescription": "Prescription",
+      "lab": "Lab report",
+      "radiograph": "Radiograph",
+      "other": "Document"
+    }
   }
 }

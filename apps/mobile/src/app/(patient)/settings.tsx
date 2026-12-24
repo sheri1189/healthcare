@@ -4,10 +4,9 @@ import {
   Monitor,
   Moon,
   Palette,
-  FolderOpen,
   HeartPulse,
+  History,
   LineChart,
-  Pill,
   ShieldCheck,
   Sun,
   UserRound,
@@ -54,7 +53,7 @@ export default function SettingsScreen() {
   return (
     <Screen
       languageButton={false}
-      header={<ScreenHeader title={t('settings.title')} backLabel={t('common.back')} onBack={() => router.back()} />}
+      header={<ScreenHeader title={t('settings.title')} />}
     >
       <Reveal index={0}>
         <Card>
@@ -86,12 +85,6 @@ export default function SettingsScreen() {
       <Reveal index={2}>
         <Card padded={false}>
           <ListRow
-            icon={Pill}
-            title={t('settings.medicines')}
-            subtitle={t('settings.medicinesHint')}
-            onPress={() => router.push('/medicines')}
-          />
-          <ListRow
             icon={HeartPulse}
             title={t('settings.vitals')}
             subtitle={t('settings.vitalsHint')}
@@ -104,10 +97,10 @@ export default function SettingsScreen() {
             onPress={() => router.push('/trends')}
           />
           <ListRow
-            icon={FolderOpen}
-            title={t('documents.home')}
-            subtitle={t('documents.homeHint')}
-            onPress={() => router.push('/records')}
+            icon={History}
+            title={t('settings.timeline')}
+            subtitle={t('settings.timelineHint')}
+            onPress={() => router.push('/timeline')}
           />
           <ListRow
             icon={Users}

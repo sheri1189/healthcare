@@ -135,7 +135,7 @@ export default function MedicinesScreen() {
     <Screen
       languageButton={false}
       header={
-        <ScreenHeader title={t('medicines.title')} backLabel={t('common.back')} onBack={() => router.back()} />
+        <ScreenHeader title={t('medicines.title')} />
       }
     >
       <ProfileSwitcher />

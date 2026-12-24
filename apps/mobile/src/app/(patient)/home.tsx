@@ -1,20 +1,35 @@
-import { HeartPulse, Settings, Siren } from 'lucide-react-native';
+import { HeartPulse } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import {
-  Card,
-  GradientCard,
+  ErrorState,
   Icon,
-  IconButton,
-  ListRow,
   Reveal,
   Screen,
+  SectionHeader,
+  SkeletonCard,
+  SkeletonRow,
   Text,
+  useToast,
 } from '@/components/ui';
 import { APP_NAME } from '@/config/app';
+import { AdherenceWidget } from '@/features/home/AdherenceWidget';
+import { NextDoseCard } from '@/features/home/NextDoseCard';
+import { QuickActions } from '@/features/home/QuickActions';
+import { useMedicines } from '@/features/medicines/api';
+import { DoseRow } from '@/features/medicines/DoseRow';
+import { snoozeReminder } from '@/features/medicines/engine';
+import { flattenMedicines } from '@/features/medicines/schema';
+import { useTodayDoses } from '@/features/medicines/useTodayDoses';
+import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { ProfileSwitcher } from '@/features/profiles/ProfileSwitcher';
+import { useRecentTimeline } from '@/features/timeline/api';
+import { TimelineList } from '@/features/timeline/TimelineList';
+import { usePatientAnalytics } from '@/features/vitals/api';
+import { useNetwork } from '@/lib/useNetwork';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -27,7 +42,110 @@ const greetingKey = (hour: number): string => {
 export default function HomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
   const { colors } = useTheme();
+  const { isOffline } = useNetwork();
+  const { profile } = useActiveProfile();
+  const [hour] = useState(() => new Date().getHours());
+  const medicines = useMedicines(profile?.id);
+  const { doses, act, nowMs } = useTodayDoses(profile?.id, medicines.data);
+  const analytics = usePatientAnalytics(profile?.id, 7);
+  const recent = useRecentTimeline(profile?.id, 5);
+
+  const onSnooze = async () => {
+    const scheduled = await snoozeReminder();
+    toast.show(
+      t(scheduled ? 'medicines.snoozed' : 'medicines.reminders.unavailable'),
+      scheduled ? 'success' : 'warning',
+    );
+  };
+
+  const renderMedicines = () => {
+    if (medicines.data) {
+      const hasMedicines = flattenMedicines(medicines.data).length > 0;
+      return (
+        <>
+          <Reveal index={2}>
+            <NextDoseCard
+              hasMedicines={hasMedicines}
+              doses={doses}
+              onAdd={() => router.push('/medicine-form')}
+              onTaken={(dose) => void act(dose, 'taken')}
+            />
+          </Reveal>
+          {doses.length > 0 ? (
+            <Reveal index={3}>
+              <View style={styles.section}>
+                <SectionHeader
+                  title={t('medicines.todayTitle')}
+                  actionLabel={t('home.seeAll')}
+                  onAction={() => router.push('/medicines')}
+                />
+                {doses.map((dose) => (
+                  <DoseRow
+                    key={dose.key}
+                    dose={dose}
+                    nowMs={nowMs}
+                    onTaken={() => void act(dose, 'taken')}
+                    onSkip={() => void act(dose, 'skipped')}
+                    onSnooze={() => void onSnooze()}
+                  />
+                ))}
+              </View>
+            </Reveal>
+          ) : null}
+        </>
+      );
+    }
+    if (isOffline) {
+      return (
+        <ErrorState offline title={t('medicines.offlineTitle')} message={t('medicines.offlineMessage')} />
+      );
+    }
+    if (medicines.isPending || !profile) {
+      return (
+        <View accessibilityLabel={t('common.loading')} accessibilityLiveRegion="polite" style={styles.section}>
+          <SkeletonCard />
+          <SkeletonRow />
+        </View>
+      );
+    }
+    return (
+      <ErrorState
+        title={t('medicines.loadErrorTitle')}
+        message={t('medicines.loadErrorMessage')}
+        onRetry={() => void medicines.refetch()}
+      />
+    );
+  };
+
+  const renderAdherence = () => {
+    if (analytics.data) {
+      return <AdherenceWidget analytics={analytics.data} onPress={() => router.push('/trends')} />;
+    }
+    if (analytics.isPending && profile && !isOffline) {
+      return <SkeletonCard />;
+    }
+    return null;
+  };
+
+  const renderRecent = () => {
+    if (!recent.data || recent.data.items.length === 0) {
+      return null;
+    }
+    return (
+      <Reveal index={6}>
+        <View style={styles.section}>
+          <SectionHeader
+            title={t('home.recentTitle')}
+            actionLabel={t('home.seeAll')}
+            onAction={() => router.push('/timeline')}
+          />
+          <TimelineList events={recent.data.items} />
+        </View>
+      </Reveal>
+    );
+  };
 
   return (
     <Screen
@@ -41,11 +159,6 @@ export default function HomeScreen() {
               {APP_NAME}
             </Text>
           </View>
-          <IconButton
-            icon={Settings}
-            label={t('home.settingsLabel')}
-            onPress={() => router.push('/settings')}
-          />
         </View>
       }
     >
@@ -54,30 +167,34 @@ export default function HomeScreen() {
       </Reveal>
 
       <Reveal index={1}>
-        <GradientCard>
-          <Text variant="title" weight="bold" tone="onPrimary" accessibilityRole="header">
-            {t(greetingKey(new Date().getHours()))}
+        <View>
+          <Text variant="title" weight="bold" accessibilityRole="header">
+            {t(greetingKey(hour))}
           </Text>
-          <Text tone="onPrimary">{t('home.greetingSubtitle')}</Text>
-        </GradientCard>
+          <Text tone="secondary">{t('home.greetingSubtitle')}</Text>
+        </View>
       </Reveal>
 
-      <Reveal index={2}>
-        <Card padded={false} elevated="sm">
-          <ListRow
-            icon={Siren}
-            iconTone="danger"
-            title={t('home.emergencyTitle')}
-            subtitle={t('home.emergencySubtitle')}
-            onPress={() => router.push('/emergency')}
-          />
-        </Card>
+      {renderMedicines()}
+
+      <Reveal index={4}>{renderAdherence()}</Reveal>
+
+      <Reveal index={5}>
+        <View style={styles.section}>
+          <SectionHeader title={t('home.quickTitle')} />
+          <QuickActions />
+        </View>
       </Reveal>
+
+      {renderRecent()}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  section: {
+    gap: spacing.md,
+  },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -34,7 +34,32 @@
     "greetingMorning": "Guten Morgen",
     "greetingAfternoon": "Guten Tag",
     "greetingEvening": "Guten Abend",
-    "greetingSubtitle": "Ihre Gesundheit, an einem ruhigen Ort."
+    "greetingSubtitle": "Ihre Gesundheit, an einem ruhigen Ort.",
+    "seeAll": "Alle ansehen",
+    "quickTitle": "Schnellzugriff",
+    "recentTitle": "Letzte Aktivität",
+    "nextDose": {
+      "label": "Nächste Dosis",
+      "emptyTitle": "Noch keine Medikamente",
+      "emptyMessage": "Füge ein Medikament genau so hinzu, wie es auf dem Rezept steht, und Shifora erinnert dich.",
+      "noneToday": "Heute keine Dosen",
+      "noneTodayHint": "Für heute ist nichts geplant.",
+      "allDone": "Alle Dosen erledigt",
+      "allDoneHint": "Im Moment ist nichts mehr fällig."
+    },
+    "adherence": {
+      "title": "Einnahmetreue",
+      "subtitle": "Letzte 7 Tage",
+      "noData": "Markiere Dosen, um deine Einnahmetreue zu sehen.",
+      "accessibility": "Einnahmetreue {{percent}} Prozent in den letzten 7 Tagen",
+      "streak": "{{days}} Tage in Folge"
+    },
+    "quick": {
+      "addMedicine": "Medikament hinzufügen",
+      "vitals": "Messwerte",
+      "records": "Unterlagen",
+      "emergency": "Notfall"
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -54,7 +79,9 @@
     "trends": "Gesundheitsverlauf",
     "trendsHint": "Diagramme zu Dosen und Messwerten",
     "vitals": "Messwerte",
-    "vitalsHint": "Blutdruck, Blutzucker und Gewicht eintragen"
+    "vitalsHint": "Blutdruck, Blutzucker und Gewicht eintragen",
+    "timeline": "Gesundheitsverlauf",
+    "timelineHint": "Alles, was du hinzugefügt hast, neueste zuerst"
   },
   "theme": {
     "system": "System",
@@ -560,5 +587,29 @@
     "offlineMessage": "Verbinde dich mit dem Internet, um deine Diagramme zu laden.",
     "loadErrorTitle": "Diagramme konnten nicht geladen werden",
     "loadErrorMessage": "Prüfe deine Verbindung und versuche es erneut."
+  },
+  "nav": {
+    "home": "Start",
+    "records": "Unterlagen",
+    "medicines": "Medikamente",
+    "more": "Mehr"
+  },
+  "timeline": {
+    "title": "Gesundheitsverlauf",
+    "subtitle": "Aktivität für {{name}}",
+    "emptyTitle": "Noch nichts vorhanden",
+    "emptyMessage": "Rezepte, Befunde und Messwerte, die du hinzufügst, erscheinen hier.",
+    "loadMore": "Mehr laden",
+    "offlineTitle": "Du bist offline",
+    "offlineMessage": "Verbinde dich mit dem Internet, um den Verlauf zu laden.",
+    "loadErrorTitle": "Verlauf konnte nicht geladen werden",
+    "loadErrorMessage": "Prüfe deine Verbindung und versuche es erneut.",
+    "medicine": "Medikamente hinzugefügt",
+    "document": {
+      "prescription": "Rezept",
+      "lab": "Laborbefund",
+      "radiograph": "Röntgenbild",
+      "other": "Dokument"
+    }
   }
 }

@@ -34,7 +34,32 @@
     "greetingMorning": "Buenos días",
     "greetingAfternoon": "Buenas tardes",
     "greetingEvening": "Buenas noches",
-    "greetingSubtitle": "Tu cuidado, en un solo lugar tranquilo."
+    "greetingSubtitle": "Tu cuidado, en un solo lugar tranquilo.",
+    "seeAll": "Ver todo",
+    "quickTitle": "Acciones rápidas",
+    "recentTitle": "Actividad reciente",
+    "nextDose": {
+      "label": "Próxima dosis",
+      "emptyTitle": "Aún no hay medicinas",
+      "emptyMessage": "Añade una medicina tal como está escrita en la receta y Shifora te lo recordará.",
+      "noneToday": "Hoy no hay dosis",
+      "noneTodayHint": "No hay nada programado para hoy.",
+      "allDone": "Todas las dosis hechas",
+      "allDoneHint": "Ahora no hay nada pendiente."
+    },
+    "adherence": {
+      "title": "Cumplimiento",
+      "subtitle": "Últimos 7 días",
+      "noData": "Marca tus dosis para ver tu cumplimiento.",
+      "accessibility": "Cumplimiento del {{percent}} por ciento en los últimos 7 días",
+      "streak": "Racha de {{days}} días"
+    },
+    "quick": {
+      "addMedicine": "Añadir medicina",
+      "vitals": "Mediciones",
+      "records": "Registros",
+      "emergency": "Emergencia"
+    }
   },
   "settings": {
     "title": "Ajustes",
@@ -54,7 +79,9 @@
     "trends": "Tendencias de salud",
     "trendsHint": "Gráficos de dosis y mediciones",
     "vitals": "Mediciones",
-    "vitalsHint": "Añade presión, azúcar y peso"
+    "vitalsHint": "Añade presión, azúcar y peso",
+    "timeline": "Historial de salud",
+    "timelineHint": "Todo lo que añadiste, lo más reciente primero"
   },
   "theme": {
     "system": "Sistema",
@@ -560,5 +587,29 @@
     "offlineMessage": "Conéctate a internet para cargar tus gráficos.",
     "loadErrorTitle": "No se pudieron cargar los gráficos",
     "loadErrorMessage": "Revisa tu conexión e inténtalo de nuevo."
+  },
+  "nav": {
+    "home": "Inicio",
+    "records": "Registros",
+    "medicines": "Medicinas",
+    "more": "Más"
+  },
+  "timeline": {
+    "title": "Historial de salud",
+    "subtitle": "Actividad de {{name}}",
+    "emptyTitle": "Aún no hay nada",
+    "emptyMessage": "Las recetas, informes y mediciones que añadas aparecerán aquí.",
+    "loadMore": "Cargar más",
+    "offlineTitle": "Sin conexión",
+    "offlineMessage": "Conéctate a internet para cargar el historial.",
+    "loadErrorTitle": "No se pudo cargar el historial",
+    "loadErrorMessage": "Revisa tu conexión e inténtalo de nuevo.",
+    "medicine": "Medicinas añadidas",
+    "document": {
+      "prescription": "Receta",
+      "lab": "Análisis",
+      "radiograph": "Radiografía",
+      "other": "Documento"
+    }
   }
 }
