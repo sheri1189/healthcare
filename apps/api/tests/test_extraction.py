@@ -304,6 +304,14 @@ async def test_confirmed_ai_prescription_is_unverified_and_linked(
         "frequency": "twice_daily",
         "times": ["08:00", "20:00"],
         "duration_days": 5,
+        "confirmed_fields": [
+            "name",
+            "strength",
+            "frequency",
+            "timing",
+            "duration_days",
+            "times",
+        ],
     }
     body = {
         "profile_id": profile_id,
@@ -320,6 +328,12 @@ async def test_confirmed_ai_prescription_is_unverified_and_linked(
     )
     assert unconfirmed.status_code == 422
     assert unconfirmed.json()["code"] == "confirmation_required"
+    partial_item = {**item, "confirmed_fields": ["name", "frequency"]}
+    partial = await client.post(
+        "/api/v1/prescriptions", json={**body, "items": [partial_item]}, headers=headers
+    )
+    assert partial.status_code == 422
+    assert partial.json()["code"] == "confirmation_required"
     created = await client.post("/api/v1/prescriptions", json=body, headers=headers)
     assert created.status_code == 201
     assert created.json()["source"] == "ai"
@@ -343,7 +357,19 @@ async def test_ai_prescription_with_foreign_document_is_denied(
         "document_id": document["id"],
         "confirmed": True,
         "items": [
-            {"name": "Samplecillin", "frequency": "once_daily", "times": ["08:00"]},
+            {
+                "name": "Samplecillin",
+                "frequency": "once_daily",
+                "times": ["08:00"],
+                "confirmed_fields": [
+                    "name",
+                    "strength",
+                    "frequency",
+                    "timing",
+                    "duration_days",
+                    "times",
+                ],
+            },
         ],
     }
     response = await client.post("/api/v1/prescriptions", json=body, headers=headers_b)

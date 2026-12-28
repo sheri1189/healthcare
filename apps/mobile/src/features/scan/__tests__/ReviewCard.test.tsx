@@ -40,11 +40,52 @@ describe('ReviewCard', () => {
     expect(await findByText('Some details could not be read. Fill them in from the paper.')).toBeTruthy();
   });
 
-  it('does not confirm until the frequency is chosen and the paper check is ticked', async () => {
+  it('does not confirm until every field is confirmed against the paper', async () => {
     const { findByText, getByText, onConfirm } = await setup();
     fireEvent.press(await findByText('Confirm this medicine'));
-    await waitFor(() => expect(getByText('Choose how often, as written on the paper')).toBeTruthy());
+    await waitFor(() =>
+      expect(getByText('Confirm every field against the paper first')).toBeTruthy(),
+    );
     expect(onConfirm).not.toHaveBeenCalled();
+  });
+
+  it('confirms only after each field is ticked, and sends the confirmed fields', async () => {
+    const { findByText, findByLabelText, getByRole, onConfirm } = await setup();
+    await fireEvent.press(await findByLabelText('How often: Choose'));
+    await fireEvent.press(await findByText('Twice a day'));
+    for (const label of [
+      'Medicine name: Examplefen',
+      'Strength: empty',
+      'How often: Twice a day',
+      'With food: empty',
+      'Number of days: empty',
+      'Reminder times: 08:00, 20:00',
+    ]) {
+      await fireEvent.press(getByRole('checkbox', { name: label }));
+    }
+    fireEvent.press(await findByText('Confirm this medicine'));
+    await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(1));
+    expect(onConfirm.mock.calls[0][0]).toMatchObject({
+      name: 'Examplefen',
+      frequency: 'twice_daily',
+      confirmed_fields: ['name', 'strength', 'frequency', 'timing', 'duration_days', 'times'],
+    });
+  });
+
+  it('unconfirms a field when its value is edited after ticking', async () => {
+    const { findByDisplayValue, findByLabelText, getByLabelText } = await setup();
+    await fireEvent.press(await findByLabelText('Medicine name: Examplefen'));
+    await waitFor(() =>
+      expect(getByLabelText('Medicine name: Examplefen').props.accessibilityState.checked).toBe(
+        true,
+      ),
+    );
+    fireEvent.changeText(await findByDisplayValue('Examplefen'), 'Examplefen forte');
+    await waitFor(() =>
+      expect(
+        getByLabelText('Medicine name: Examplefen forte').props.accessibilityState.checked,
+      ).toBe(false),
+    );
   });
 
   it('shows the confirmed state with an edit action', async () => {

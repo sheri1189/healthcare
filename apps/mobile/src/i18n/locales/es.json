@@ -736,7 +736,11 @@
       "noneMessage": "No se encontró nada legible en este documento. Puedes añadir medicamentos a mano.",
       "duplicateTitle": "Mismo ingrediente dos veces: {{salt}}",
       "duplicateBody": "{{names}} pueden contener el mismo ingrediente. Pregunta a un farmacéutico antes de tomar ambos.",
-      "duplicateSample": "Esta comprobación usa una lista de ejemplo pequeña, no una base de datos completa de medicamentos."
+      "duplicateSample": "Esta comprobación usa una lista de ejemplo pequeña, no una base de datos completa de medicamentos.",
+      "confirmEachField": "Comprueba cada campo con el papel, uno por uno",
+      "confirmField": "{{field}}: {{value}}",
+      "fieldEmpty": "vacío",
+      "fieldsRequired": "Confirma primero cada campo con el papel"
     }
   },
   "speech": {

@@ -736,7 +736,11 @@
       "noneMessage": "Auf diesem Dokument wurde nichts Lesbares gefunden. Du kannst Medikamente von Hand eingeben.",
       "duplicateTitle": "Gleicher Wirkstoff doppelt: {{salt}}",
       "duplicateBody": "{{names}} enthalten möglicherweise denselben Wirkstoff. Bitte frage eine Apotheke, bevor du beide einnimmst.",
-      "duplicateSample": "Diese Prüfung nutzt eine kleine Beispielliste, keine vollständige Arzneimitteldatenbank."
+      "duplicateSample": "Diese Prüfung nutzt eine kleine Beispielliste, keine vollständige Arzneimitteldatenbank.",
+      "confirmEachField": "Prüfen Sie jedes Feld einzeln mit dem Papier",
+      "confirmField": "{{field}}: {{value}}",
+      "fieldEmpty": "leer",
+      "fieldsRequired": "Bestätigen Sie zuerst jedes Feld mit dem Papier"
     }
   },
   "speech": {

@@ -2,6 +2,9 @@ import { medicineFormSchema } from '@/features/medicines/schema';
 
 import {
   allConfirmed,
+  allFieldsConfirmed,
+  relevantReviewFields,
+  reviewFieldValue,
   extractionSchema,
   toReviewFormValues,
   writtenOnPaper,
@@ -88,5 +91,43 @@ describe('extractionSchema', () => {
       created_at: '2026-01-01T00:00:00Z',
     });
     expect(parsed.status).toBe('pending');
+  });
+});
+
+describe('per-field confirmation', () => {
+  const values = {
+    ...toReviewFormValues(item({})),
+    frequency: 'twice_daily' as const,
+    times: ['08:00', '20:00'],
+  };
+
+  it('requires every field including reminder times for a scheduled medicine', () => {
+    expect(relevantReviewFields(values)).toEqual([
+      'name',
+      'strength',
+      'frequency',
+      'timing',
+      'duration_days',
+      'times',
+    ]);
+  });
+
+  it('adds interval or weekday only for those frequencies and no times when as needed', () => {
+    expect(relevantReviewFields({ ...values, frequency: 'every_n_hours' })).toContain(
+      'interval_hours',
+    );
+    expect(relevantReviewFields({ ...values, frequency: 'weekly' })).toContain('weekday');
+    expect(relevantReviewFields({ ...values, frequency: 'as_needed' })).not.toContain('times');
+  });
+
+  it('is complete only when each field was confirmed at its current value', () => {
+    const confirmed = Object.fromEntries(
+      relevantReviewFields(values).map((field) => [field, reviewFieldValue(field, values)]),
+    );
+    expect(allFieldsConfirmed(values, confirmed)).toBe(true);
+    expect(allFieldsConfirmed({ ...values, strength: '100 mg' }, confirmed)).toBe(false);
+    const missing = { ...confirmed };
+    delete missing.timing;
+    expect(allFieldsConfirmed(values, missing)).toBe(false);
   });
 });

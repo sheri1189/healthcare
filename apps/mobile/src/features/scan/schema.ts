@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
+import { timesPerDay } from '@/features/medicines/dosePlan';
 import {
   DEFAULT_TIMES,
   TIMINGS,
+  type ConfirmableField,
   type MedicineFormValues,
   type Timing,
 } from '@/features/medicines/schema';
@@ -76,3 +78,48 @@ export const writtenOnPaper = (item: ExtractedItem): string | null => {
 
 export const allConfirmed = (confirmed: Record<number, unknown>, kept: number[]): boolean =>
   kept.length > 0 && kept.every((index) => confirmed[index] !== undefined);
+
+export const relevantReviewFields = (values: MedicineFormValues): ConfirmableField[] => {
+  const fields: ConfirmableField[] = ['name', 'strength', 'frequency', 'timing', 'duration_days'];
+  if (values.frequency !== '' && timesPerDay(values.frequency) > 0) {
+    fields.push('times');
+  }
+  if (values.frequency === 'every_n_hours') {
+    fields.push('interval_hours');
+  }
+  if (values.frequency === 'weekly') {
+    fields.push('weekday');
+  }
+  return fields;
+};
+
+export const reviewFieldValue = (field: ConfirmableField, values: MedicineFormValues): string => {
+  switch (field) {
+    case 'name':
+      return values.name.trim();
+    case 'strength':
+      return values.strength.trim();
+    case 'frequency':
+      return values.frequency;
+    case 'timing':
+      return values.timing;
+    case 'duration_days':
+      return values.durationDays.trim();
+    case 'times':
+      return values.times
+        .slice(0, values.frequency === '' ? 0 : timesPerDay(values.frequency))
+        .join(', ');
+    case 'interval_hours':
+      return values.intervalHours;
+    case 'weekday':
+      return values.weekday;
+  }
+};
+
+export const allFieldsConfirmed = (
+  values: MedicineFormValues,
+  confirmedValues: Partial<Record<ConfirmableField, string>>,
+): boolean =>
+  relevantReviewFields(values).every(
+    (field) => confirmedValues[field] === reviewFieldValue(field, values),
+  );

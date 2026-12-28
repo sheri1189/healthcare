@@ -29,7 +29,13 @@ env:
     index: 1
 - tapOn: How often
 - tapOn: Twice a day
-- tapOn: I checked these details against the paper
+- assertVisible: Check every field against the paper, one by one
+- tapOn: 'Medicine name: Samplecillin'
+- tapOn: 'Strength: 500 mg'
+- tapOn: 'How often: Twice a day'
+- tapOn: 'With food: empty'
+- tapOn: 'Number of days: 5'
+- tapOn: 'Reminder times: 08:00, 20:00'
 - tapOn: Confirm this medicine
 - assertVisible: Confirmed
 - scrollUntilVisible:
@@ -37,7 +43,7 @@ env:
 - tapOn: Save and set reminders
 - assertVisible: Medicines saved
 - tapOn:
-    text: Examplefen
+    text: Samplecillin
     index: 0
 - assertVisible: Read aloud
 - assertVisible: Please check this against your paper prescription.

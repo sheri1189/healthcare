@@ -12,6 +12,16 @@ Frequency = Literal[
 Timing = Literal["before_food", "after_food", "with_food", "any"]
 DoseStatus = Literal["taken", "skipped"]
 DoseState = Literal["due", "taken", "skipped", "missed"]
+ConfirmableField = Literal[
+    "name",
+    "strength",
+    "frequency",
+    "timing",
+    "duration_days",
+    "times",
+    "interval_hours",
+    "weekday",
+]
 TimeOfDay = Annotated[str, StringConstraints(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
 MedicineName = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
@@ -48,7 +58,20 @@ class ItemFields(BaseModel):
 
 
 class ItemCreate(ItemFields):
-    pass
+    confirmed_fields: list[ConfirmableField] = Field(default_factory=list, max_length=8)
+
+    def required_confirmed_fields(self) -> set[str]:
+        required = {"name", "strength", "frequency", "timing", "duration_days"}
+        if required_time_count(self.frequency) > 0:
+            required.add("times")
+        if self.frequency == "every_n_hours":
+            required.add("interval_hours")
+        if self.frequency == "weekly":
+            required.add("weekday")
+        return required
+
+    def all_fields_confirmed(self) -> bool:
+        return self.required_confirmed_fields() <= set(self.confirmed_fields)
 
 
 class PrescriptionCreate(BaseModel):

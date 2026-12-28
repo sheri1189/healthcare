@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleCheck, Pencil, Trash2 } from 'lucide-react-native';
-import { Controller, useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,13 +10,32 @@ import { MedicineFields } from '@/features/medicines/MedicineFields';
 import {
   medicineFormSchema,
   toMedicinePayload,
+  type ConfirmableField,
   type MedicineFormValues,
   type MedicinePayload,
 } from '@/features/medicines/schema';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-import { toReviewFormValues, writtenOnPaper, type ExtractedItem } from './schema';
+import {
+  allFieldsConfirmed,
+  relevantReviewFields,
+  reviewFieldValue,
+  toReviewFormValues,
+  writtenOnPaper,
+  type ExtractedItem,
+} from './schema';
+
+const FIELD_LABEL_KEYS: Record<ConfirmableField, string> = {
+  name: 'medicines.form.name',
+  strength: 'medicines.form.strength',
+  frequency: 'medicines.form.frequency',
+  timing: 'medicines.form.timing',
+  duration_days: 'medicines.form.duration',
+  times: 'medicines.form.timesTitle',
+  interval_hours: 'medicines.form.interval',
+  weekday: 'medicines.form.weekday',
+};
 
 type Props = {
   item: ExtractedItem;
@@ -34,12 +54,64 @@ export function ReviewCard({ item, number, confirmed, onConfirm, onEdit, onRemov
     mode: 'onBlur',
     defaultValues: toReviewFormValues(item),
   });
+  const values = useWatch({ control }) as MedicineFormValues;
+  const [confirmedValues, setConfirmedValues] = useState<
+    Partial<Record<ConfirmableField, string>>
+  >({});
+  const [fieldsError, setFieldsError] = useState(false);
+  const fields = relevantReviewFields(values);
+  const everyFieldConfirmed = allFieldsConfirmed(values, confirmedValues);
+
+  useEffect(() => {
+    setValue('confirmed', everyFieldConfirmed, { shouldValidate: false });
+  }, [everyFieldConfirmed, setValue]);
 
   const paper = writtenOnPaper(item);
   const unclear = item.name === null || item.strength === null || item.frequency === null;
   const confidenceTone = item.confidence === 'high' ? 'success' : 'warning';
 
-  const submit = handleSubmit((values) => onConfirm(toMedicinePayload(values)));
+  const displayValue = (field: ConfirmableField): string => {
+    const raw = reviewFieldValue(field, values);
+    if (raw === '') {
+      return t('scan.review.fieldEmpty');
+    }
+    if (field === 'frequency') {
+      return t(`medicines.frequency.${raw}`);
+    }
+    if (field === 'timing') {
+      return t(`medicines.timing.${raw}`);
+    }
+    if (field === 'weekday') {
+      return t(`medicines.weekday.${raw}`);
+    }
+    if (field === 'interval_hours') {
+      return t('medicines.hoursShort', { count: Number(raw) });
+    }
+    return raw;
+  };
+
+  const toggleField = (field: ConfirmableField, checked: boolean) => {
+    setFieldsError(false);
+    setConfirmedValues((current) => {
+      const next = { ...current };
+      if (checked) {
+        next[field] = reviewFieldValue(field, values);
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
+  };
+
+  const submit = () => {
+    if (!everyFieldConfirmed) {
+      setFieldsError(true);
+      return;
+    }
+    void handleSubmit((formValues) =>
+      onConfirm({ ...toMedicinePayload(formValues), confirmed_fields: fields }),
+    )();
+  };
 
   return (
     <Card>
@@ -76,28 +148,29 @@ export function ReviewCard({ item, number, confirmed, onConfirm, onEdit, onRemov
         <Button label={t('scan.review.edit')} icon={Pencil} variant="outline" onPress={onEdit} />
       ) : (
         <>
-          <Controller
-            control={control}
-            name="confirmed"
-            render={({ field, fieldState }) => (
-              <View style={styles.confirm}>
-                <Checkbox
-                  label={t('scan.review.checked')}
-                  checked={field.value}
-                  onChange={field.onChange}
-                />
-                {fieldState.error?.message ? (
-                  <Text variant="small" style={{ color: colors.danger }}>
-                    {t(fieldState.error.message)}
-                  </Text>
-                ) : null}
-              </View>
-            )}
-          />
+          <View style={styles.confirm}>
+            <Text weight="semibold">{t('scan.review.confirmEachField')}</Text>
+            {fields.map((field) => (
+              <Checkbox
+                key={field}
+                label={t('scan.review.confirmField', {
+                  field: t(FIELD_LABEL_KEYS[field]),
+                  value: displayValue(field),
+                })}
+                checked={confirmedValues[field] === reviewFieldValue(field, values)}
+                onChange={(checked) => toggleField(field, checked)}
+              />
+            ))}
+            {fieldsError ? (
+              <Text variant="small" style={{ color: colors.danger }} accessibilityLiveRegion="polite">
+                {t('scan.review.fieldsRequired')}
+              </Text>
+            ) : null}
+          </View>
           <Button
             label={t('scan.review.confirmMedicine')}
             icon={CircleCheck}
-            onPress={() => void submit()}
+            onPress={submit}
           />
           <Button
             label={t('scan.review.remove')}

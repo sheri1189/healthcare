@@ -736,7 +736,11 @@
       "noneMessage": "Nothing readable was found on this document. You can add medicines by hand.",
       "duplicateTitle": "Same ingredient twice: {{salt}}",
       "duplicateBody": "{{names}} may contain the same ingredient. Please ask a pharmacist before taking both.",
-      "duplicateSample": "This check uses a small sample list, not a full medicine database."
+      "duplicateSample": "This check uses a small sample list, not a full medicine database.",
+      "confirmEachField": "Check every field against the paper, one by one",
+      "confirmField": "{{field}}: {{value}}",
+      "fieldEmpty": "empty",
+      "fieldsRequired": "Confirm every field against the paper first"
     }
   },
   "speech": {

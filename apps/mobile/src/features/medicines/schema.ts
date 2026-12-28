@@ -153,6 +153,18 @@ export const medicineFormSchema = z
     }
   });
 
+export const CONFIRMABLE_FIELDS = [
+  'name',
+  'strength',
+  'frequency',
+  'timing',
+  'duration_days',
+  'times',
+  'interval_hours',
+  'weekday',
+] as const;
+export type ConfirmableField = (typeof CONFIRMABLE_FIELDS)[number];
+
 export type MedicinePayload = {
   name: string;
   strength: string | null;
@@ -162,6 +174,7 @@ export type MedicinePayload = {
   weekday: number | null;
   timing: Timing | null;
   duration_days: number | null;
+  confirmed_fields?: ConfirmableField[];
 };
 
 export const toMedicinePayload = (values: MedicineFormValues): MedicinePayload => {

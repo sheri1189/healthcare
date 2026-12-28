@@ -87,9 +87,11 @@ async def create_prescription(
     await get_owned_profile(session, user.id, body.profile_id)
     source = "manual"
     if body.document_id is not None:
-        if not body.confirmed:
+        if not body.confirmed or not all(item.all_fields_confirmed() for item in body.items):
             raise ApiError(
-                422, "confirmation_required", "Confirm each medicine against the paper first"
+                422,
+                "confirmation_required",
+                "Confirm every field of each medicine against the paper first",
             )
         document = await session.get(Document, body.document_id)
         if (

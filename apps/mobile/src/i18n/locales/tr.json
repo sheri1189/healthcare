@@ -736,7 +736,11 @@
       "noneMessage": "Bu belgede okunabilir bir şey bulunamadı. İlaçları elle ekleyebilirsin.",
       "duplicateTitle": "Aynı etken madde iki kez: {{salt}}",
       "duplicateBody": "{{names}} aynı etken maddeyi içeriyor olabilir. İkisini de almadan önce bir eczacıya danış.",
-      "duplicateSample": "Bu kontrol tam bir ilaç veritabanı değil, küçük bir örnek liste kullanır."
+      "duplicateSample": "Bu kontrol tam bir ilaç veritabanı değil, küçük bir örnek liste kullanır.",
+      "confirmEachField": "Her alanı kâğıtla tek tek karşılaştırın",
+      "confirmField": "{{field}}: {{value}}",
+      "fieldEmpty": "boş",
+      "fieldsRequired": "Önce her alanı kâğıtla onaylayın"
     }
   },
   "speech": {
