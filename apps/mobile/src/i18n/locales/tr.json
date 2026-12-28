@@ -439,14 +439,16 @@
       "save": "İlacı kaydet",
       "hint": "Her alanı kağıttan aynen kopyalayın. Shifora hiçbir zaman ilaç veya doz önermez.",
       "asNeeded": "Bu ilaç için hatırlatma oluşturulmaz.",
-      "timesTitle": "Hatırlatma saatleri"
+      "timesTitle": "Hatırlatma saatleri",
+      "quantity": "Elinizdeki miktar (isteğe bağlı)"
     },
     "placeholders": {
       "name": "Reçetede yazdığı gibi",
       "strength": "Örneğin: 500 mg",
       "time": "SS:DD",
       "duration": "Sürekliyse boş bırakın",
-      "select": "Seçin"
+      "select": "Seçin",
+      "quantity": "Örneğin: 30 tablet"
     },
     "frequency": {
       "once_daily": "Günde bir kez",
@@ -480,7 +482,8 @@
       "timesSame": "Her saat farklı olmalı",
       "durationInvalid": "1 ile 365 arasında tam sayı girin",
       "confirmRequired": "Bilgileri kontrol ettiğinizi onaylayın",
-      "frequencyRequired": "Kâğıtta yazan sıklığı seç"
+      "frequencyRequired": "Kâğıtta yazan sıklığı seç",
+      "quantityInvalid": "1 ile 10000 arasında tam sayı girin"
     },
     "detail": {
       "scheduleTitle": "Program",
@@ -495,13 +498,21 @@
       "ongoing": "Sürekli",
       "durationLabel": "Gün: {{count}}",
       "source": "Sizin girdiğiniz bilgi. Reçeteyle karşılaştırın.",
-      "edit": "Düzenle"
+      "edit": "Düzenle",
+      "quantity": "Elinizdeki miktar: {{count}}",
+      "refillEstimate": "Bu yaklaşık {{count}} gün yetebilir. Bitmeden önce eczacınıza sorun."
     },
     "verification": {
       "unverified": "Eczacı kontrol etmedi",
       "verified": "Eczacı kontrol etti",
       "unverifiedBody": "Belgenizden kopyalandı ve sizin tarafınızdan onaylandı. Bir eczacı henüz kontrol etmedi.",
       "verifiedBody": "Bir eczacı bunu belgeyle karşılaştırdı."
+    },
+    "review": {
+      "submit": "Bir eczacıdan kontrol etmesini iste",
+      "body": "Bir eczacı bu ayrıntıları reçetenizle karşılaştırabilir. Bu, hatırlatıcılarınızı değiştirmez.",
+      "requested": "Eczacı kontrolü istendi",
+      "error": "İstek gönderilemedi. Lütfen tekrar deneyin."
     }
   },
   "charts": {

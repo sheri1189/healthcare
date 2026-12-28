@@ -21,6 +21,7 @@ export const entryOf = (
     prescriptionId: 'p1',
     source: overrides.source ?? 'manual',
     verificationStatus: overrides.verificationStatus ?? 'unverified',
+    reviewRequestedAt: null,
     item: {
       id: `i-${overrides.scheduleId ?? 's1'}`,
       name: overrides.name ?? 'Samplecillin',
@@ -30,6 +31,8 @@ export const entryOf = (
       weekday: overrides.weekday ?? null,
       timing: null,
       duration_days: null,
+      quantity: null,
+      refill_estimate_days: null,
       confirmed_at: '2026-03-01T00:00:00Z',
       schedule: {
         id: overrides.scheduleId ?? 's1',

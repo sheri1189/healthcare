@@ -27,6 +27,7 @@ import { getLocalStore } from '@/features/medicines/store';
 import type { LocalDoseLog } from '@/features/medicines/localStore';
 import { buildDoses } from '@/features/medicines/useTodayDoses';
 import { ReadAloud } from '@/features/speech/ReadAloud';
+import { SubmitReviewButton } from '@/features/medicines/SubmitReviewButton';
 import { VerificationBadge } from '@/features/medicines/VerificationBadge';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useFormat } from '@/i18n/format';
@@ -165,9 +166,26 @@ export default function MedicineScreen() {
                   ? t('medicines.detail.durationLabel', { count: item.duration_days })
                   : t('medicines.detail.ongoing')}
               </Text>
+              {item.quantity ? (
+                <Text tone="secondary">
+                  {t('medicines.detail.quantity', { count: item.quantity })}
+                </Text>
+              ) : null}
+              {item.refill_estimate_days ? (
+                <Text tone="secondary">
+                  {t('medicines.detail.refillEstimate', { count: item.refill_estimate_days })}
+                </Text>
+              ) : null}
               <Text variant="caption" tone="secondary">
                 {t('medicines.detail.source')}
               </Text>
+              {entry.source === 'ai' && entry.verificationStatus === 'unverified' && profile ? (
+                <SubmitReviewButton
+                  profileId={profile.id}
+                  prescriptionId={entry.prescriptionId}
+                  reviewRequestedAt={entry.reviewRequestedAt}
+                />
+              ) : null}
             </Card>
           </Reveal>
           <Reveal index={1}>

@@ -1,8 +1,13 @@
 import { z } from 'zod';
 
+export const ACCESS_SCOPES = ['view', 'manage'] as const;
+export type AccessScope = (typeof ACCESS_SCOPES)[number];
+export const accessScopeSchema = z.enum(ACCESS_SCOPES).catch('view');
+
 export const inviteSchema = z.object({
   id: z.string(),
   code: z.string(),
+  scope: accessScopeSchema.optional(),
   invite_expires_at: z.string(),
   expires_at: z.string().nullable(),
 });
@@ -10,7 +15,7 @@ export const inviteSchema = z.object({
 export const accessSchema = z.object({
   id: z.string(),
   accepted: z.boolean(),
-  scope: z.string(),
+  scope: accessScopeSchema,
   created_at: z.string(),
   invite_expires_at: z.string().nullable(),
   expires_at: z.string().nullable(),
@@ -21,7 +26,7 @@ export const sharedProfileSchema = z.object({
   profile_id: z.string(),
   name: z.string(),
   relation: z.string(),
-  scope: z.string(),
+  scope: accessScopeSchema,
   expires_at: z.string().nullable(),
 });
 

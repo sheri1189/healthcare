@@ -439,14 +439,16 @@
       "save": "Save medicine",
       "hint": "Copy each field exactly from the paper. Shifora never suggests a medicine or a dose.",
       "asNeeded": "No reminders are created for this medicine.",
-      "timesTitle": "Reminder times"
+      "timesTitle": "Reminder times",
+      "quantity": "Quantity you have (optional)"
     },
     "placeholders": {
       "name": "As written on the prescription",
       "strength": "For example: 500 mg",
       "time": "HH:MM",
       "duration": "Leave empty if ongoing",
-      "select": "Choose"
+      "select": "Choose",
+      "quantity": "For example: 30 tablets"
     },
     "frequency": {
       "once_daily": "Once a day",
@@ -480,7 +482,8 @@
       "timesSame": "Each time must be different",
       "durationInvalid": "Enter a whole number of days from 1 to 365",
       "confirmRequired": "Confirm that you checked the details",
-      "frequencyRequired": "Choose how often, as written on the paper"
+      "frequencyRequired": "Choose how often, as written on the paper",
+      "quantityInvalid": "Enter a whole number from 1 to 10000"
     },
     "detail": {
       "scheduleTitle": "Schedule",
@@ -495,13 +498,21 @@
       "ongoing": "Ongoing",
       "durationLabel": "Days: {{count}}",
       "source": "Entered by you. Check it against the prescription.",
-      "edit": "Edit"
+      "edit": "Edit",
+      "quantity": "Quantity you have: {{count}}",
+      "refillEstimate": "This may last about {{count}} days. Ask your pharmacist before it runs out."
     },
     "verification": {
       "unverified": "Not pharmacist-checked",
       "verified": "Pharmacist-checked",
       "unverifiedBody": "Copied from your document and confirmed by you. A pharmacist has not checked it yet.",
       "verifiedBody": "A pharmacist has checked this against the document."
+    },
+    "review": {
+      "submit": "Ask a pharmacist to check",
+      "body": "A pharmacist can check these details against your prescription. This does not change your reminders.",
+      "requested": "Pharmacist check requested",
+      "error": "Could not send the request. Please try again."
     }
   },
   "charts": {

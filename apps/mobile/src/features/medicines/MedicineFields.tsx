@@ -171,6 +171,14 @@ export function MedicineFields({ control, setValue, revealOffset = 0 }: Props) {
           )}
           <FormField
             control={control}
+            name="quantity"
+            label={t('medicines.form.quantity')}
+            placeholder={t('medicines.placeholders.quantity')}
+            keyboardType="number-pad"
+            maxLength={5}
+          />
+          <FormField
+            control={control}
             name="durationDays"
             label={t('medicines.form.duration')}
             placeholder={t('medicines.placeholders.duration')}

@@ -439,14 +439,16 @@
       "save": "Guardar medicamento",
       "hint": "Copia cada campo exactamente del papel. Shifora nunca sugiere un medicamento ni una dosis.",
       "asNeeded": "No se crean recordatorios para este medicamento.",
-      "timesTitle": "Horas de recordatorio"
+      "timesTitle": "Horas de recordatorio",
+      "quantity": "Cantidad que tiene (opcional)"
     },
     "placeholders": {
       "name": "Como en la receta",
       "strength": "Por ejemplo: 500 mg",
       "time": "HH:MM",
       "duration": "Déjalo vacío si es continuo",
-      "select": "Elegir"
+      "select": "Elegir",
+      "quantity": "Por ejemplo: 30 comprimidos"
     },
     "frequency": {
       "once_daily": "Una vez al día",
@@ -480,7 +482,8 @@
       "timesSame": "Cada hora debe ser distinta",
       "durationInvalid": "Escribe un número entero de días entre 1 y 365",
       "confirmRequired": "Confirma que has comprobado los datos",
-      "frequencyRequired": "Elige la frecuencia indicada en el papel"
+      "frequencyRequired": "Elige la frecuencia indicada en el papel",
+      "quantityInvalid": "Introduzca un número entero de 1 a 10000"
     },
     "detail": {
       "scheduleTitle": "Horario",
@@ -495,13 +498,21 @@
       "ongoing": "Continuo",
       "durationLabel": "Días: {{count}}",
       "source": "Lo escribiste tú. Compruébalo con la receta.",
-      "edit": "Editar"
+      "edit": "Editar",
+      "quantity": "Cantidad que tiene: {{count}}",
+      "refillEstimate": "Esto puede durar unos {{count}} días. Pregunte a su farmacéutico antes de que se acabe."
     },
     "verification": {
       "unverified": "Sin revisar por farmacéutico",
       "verified": "Revisado por farmacéutico",
       "unverifiedBody": "Copiado de tu documento y confirmado por ti. Un farmacéutico aún no lo ha revisado.",
       "verifiedBody": "Un farmacéutico lo ha comprobado con el documento."
+    },
+    "review": {
+      "submit": "Pedir a un farmacéutico que lo revise",
+      "body": "Un farmacéutico puede comparar estos datos con su receta. Esto no cambia sus recordatorios.",
+      "requested": "Revisión del farmacéutico solicitada",
+      "error": "No se pudo enviar la solicitud. Inténtelo de nuevo."
     }
   },
   "charts": {

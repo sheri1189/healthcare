@@ -97,3 +97,16 @@ export function useDeleteMedicine(profileId: string) {
     onSuccess: () => refresh(profileId, client),
   });
 }
+
+export function useSubmitReview(profileId: string) {
+  const client = useQueryClient();
+  return useMutation<Prescription, Error, string>({
+    mutationFn: async (prescriptionId) =>
+      prescriptionSchema.parse(
+        await apiRequest<unknown>(`/prescriptions/${prescriptionId}/submit-review`, {
+          method: 'POST',
+        }),
+      ),
+    onSuccess: () => client.invalidateQueries({ queryKey: medicinesKey(profileId) }),
+  });
+}

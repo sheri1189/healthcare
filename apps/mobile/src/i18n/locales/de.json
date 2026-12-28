@@ -439,14 +439,16 @@
       "save": "Medikament speichern",
       "hint": "Übernehmen Sie jedes Feld genau vom Papier. Shifora schlägt nie ein Medikament oder eine Dosis vor.",
       "asNeeded": "Für dieses Medikament werden keine Erinnerungen erstellt.",
-      "timesTitle": "Erinnerungszeiten"
+      "timesTitle": "Erinnerungszeiten",
+      "quantity": "Menge, die Sie haben (optional)"
     },
     "placeholders": {
       "name": "Wie auf dem Rezept",
       "strength": "Zum Beispiel: 500 mg",
       "time": "HH:MM",
       "duration": "Leer lassen, wenn fortlaufend",
-      "select": "Auswählen"
+      "select": "Auswählen",
+      "quantity": "Zum Beispiel: 30 Tabletten"
     },
     "frequency": {
       "once_daily": "Einmal täglich",
@@ -480,7 +482,8 @@
       "timesSame": "Jede Uhrzeit muss anders sein",
       "durationInvalid": "Ganze Zahl von 1 bis 365 Tagen eingeben",
       "confirmRequired": "Bestätigen Sie, dass Sie die Angaben geprüft haben",
-      "frequencyRequired": "Wähle, wie oft, wie auf dem Papier geschrieben"
+      "frequencyRequired": "Wähle, wie oft, wie auf dem Papier geschrieben",
+      "quantityInvalid": "Geben Sie eine ganze Zahl von 1 bis 10000 ein"
     },
     "detail": {
       "scheduleTitle": "Zeitplan",
@@ -495,13 +498,21 @@
       "ongoing": "Fortlaufend",
       "durationLabel": "Tage: {{count}}",
       "source": "Von Ihnen eingegeben. Vergleichen Sie es mit dem Rezept.",
-      "edit": "Bearbeiten"
+      "edit": "Bearbeiten",
+      "quantity": "Menge, die Sie haben: {{count}}",
+      "refillEstimate": "Das reicht möglicherweise etwa {{count}} Tage. Fragen Sie Ihren Apotheker, bevor es ausgeht."
     },
     "verification": {
       "unverified": "Nicht von Apotheke geprüft",
       "verified": "Von Apotheke geprüft",
       "unverifiedBody": "Aus Ihrem Dokument übernommen und von Ihnen bestätigt. Eine Apotheke hat es noch nicht geprüft.",
       "verifiedBody": "Eine Apotheke hat dies mit dem Dokument verglichen."
+    },
+    "review": {
+      "submit": "Einen Apotheker um Prüfung bitten",
+      "body": "Ein Apotheker kann diese Angaben mit Ihrem Rezept vergleichen. Das ändert Ihre Erinnerungen nicht.",
+      "requested": "Prüfung durch Apotheker angefragt",
+      "error": "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
     }
   },
   "charts": {

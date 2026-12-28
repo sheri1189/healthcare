@@ -439,14 +439,16 @@
       "save": "Enregistrer le médicament",
       "hint": "Recopiez chaque champ exactement depuis le papier. Shifora ne suggère jamais de médicament ni de dose.",
       "asNeeded": "Aucun rappel n'est créé pour ce médicament.",
-      "timesTitle": "Heures de rappel"
+      "timesTitle": "Heures de rappel",
+      "quantity": "Quantité que vous avez (facultatif)"
     },
     "placeholders": {
       "name": "Comme sur l'ordonnance",
       "strength": "Par exemple : 500 mg",
       "time": "HH:MM",
       "duration": "Laissez vide si en continu",
-      "select": "Choisir"
+      "select": "Choisir",
+      "quantity": "Par exemple : 30 comprimés"
     },
     "frequency": {
       "once_daily": "Une fois par jour",
@@ -480,7 +482,8 @@
       "timesSame": "Chaque heure doit être différente",
       "durationInvalid": "Saisissez un nombre entier de jours entre 1 et 365",
       "confirmRequired": "Confirmez que vous avez vérifié les informations",
-      "frequencyRequired": "Choisissez la fréquence indiquée sur le papier"
+      "frequencyRequired": "Choisissez la fréquence indiquée sur le papier",
+      "quantityInvalid": "Saisissez un nombre entier de 1 à 10000"
     },
     "detail": {
       "scheduleTitle": "Planning",
@@ -495,13 +498,21 @@
       "ongoing": "En continu",
       "durationLabel": "Jours : {{count}}",
       "source": "Saisi par vous. Vérifiez-le avec l'ordonnance.",
-      "edit": "Modifier"
+      "edit": "Modifier",
+      "quantity": "Quantité que vous avez : {{count}}",
+      "refillEstimate": "Cela peut durer environ {{count}} jours. Demandez à votre pharmacien avant la fin."
     },
     "verification": {
       "unverified": "Non vérifié par un pharmacien",
       "verified": "Vérifié par un pharmacien",
       "unverifiedBody": "Copié depuis votre document et confirmé par vous. Un pharmacien ne l'a pas encore vérifié.",
       "verifiedBody": "Un pharmacien a vérifié ceci avec le document."
+    },
+    "review": {
+      "submit": "Demander à un pharmacien de vérifier",
+      "body": "Un pharmacien peut comparer ces détails à votre ordonnance. Cela ne change pas vos rappels.",
+      "requested": "Vérification par un pharmacien demandée",
+      "error": "Impossible d'envoyer la demande. Veuillez réessayer."
     }
   },
   "charts": {

@@ -20,6 +20,7 @@ export type Me = {
   theme: ThemePreference;
   status: string;
   age_confirmed_at: string | null;
+  caregiver_alert_delay_minutes?: number;
 };
 
 const ME_CACHE_KEY = 'shifora.me';
@@ -54,6 +55,7 @@ type SessionState = {
   completeOnboarding: () => Promise<void>;
   signOut: () => Promise<void>;
   setPendingEmail: (email: string | null) => void;
+  setMe: (me: Me) => void;
 };
 
 const wipeLocalCareData = async (): Promise<void> => {
@@ -150,4 +152,8 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   setPendingEmail: (pendingEmail) => set({ pendingEmail }),
+  setMe: (me) => {
+    writeString(ME_CACHE_KEY, JSON.stringify(me));
+    set({ me });
+  },
 }));

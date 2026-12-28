@@ -51,6 +51,12 @@ describe('medicine form', () => {
     expect(issues({ ...valid, durationDays: '7' })).toEqual([]);
   });
 
+  it('validates and carries the quantity', () => {
+    expect(issues({ ...valid, quantity: '0' })).toContain('medicines.errors.quantityInvalid');
+    expect(issues({ ...valid, quantity: '2.5' })).toContain('medicines.errors.quantityInvalid');
+    expect(toMedicinePayload({ ...valid, quantity: '30' }).quantity).toBe(30);
+  });
+
   it('builds payloads per frequency', () => {
     expect(toMedicinePayload({ ...valid, strength: ' 500 mg ', durationDays: '5' })).toEqual({
       name: 'Samplecillin',
@@ -61,6 +67,7 @@ describe('medicine form', () => {
       weekday: null,
       timing: null,
       duration_days: 5,
+      quantity: null,
     });
     const interval = toMedicinePayload({
       ...valid,

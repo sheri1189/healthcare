@@ -44,7 +44,9 @@ export const sampleSchema = z.object({
 
 export const duplicateCheckSchema = z.object({
   alerts: z.array(z.object({ salt: z.string(), names: z.array(z.string()) })),
+  unknown_names: z.array(z.string()).default([]),
   data_source: z.string(),
+  message: z.string().nullable().optional(),
 });
 
 export type ExtractedItem = z.infer<typeof extractedItemSchema>;
@@ -66,6 +68,7 @@ export const toReviewFormValues = (item: ExtractedItem): MedicineFormValues => {
     weekday: '0',
     timing: (timing ?? '') as Timing | '',
     durationDays: item.duration_days ? String(item.duration_days) : '',
+    quantity: '',
     confirmed: false,
   };
 };
