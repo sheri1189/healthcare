@@ -7,16 +7,19 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.ai.base import DocumentExtractor, ExtractorError, ExtractorRateLimited
+from app.ai.guard import ensure_ai_allowed
 from app.core.config import get_settings
+from app.core.errors import ApiError
 from app.models.document import Document
 from app.models.extraction import Extraction
 from app.models.job import Job
-from app.services.extraction import EXTRACT_JOB, backoff_seconds
+from app.services.extraction import EXTRACT_JOB, backoff_seconds, require_ai_consent
 from app.services.storage import FileStore
 
 logger = logging.getLogger("shifora.jobs")
 
 BATCH = 5
+LEASE = timedelta(minutes=10)
 
 
 async def _run_extraction(
@@ -34,6 +37,15 @@ async def _run_extraction(
         job.status = "failed"
         job.last_error = "document_missing"
         return
+    try:
+        ensure_ai_allowed(get_settings(), document)
+        await require_ai_consent(session, extraction.user_id)
+    except ApiError as error:
+        extraction.status = "failed"
+        extraction.error = error.code
+        job.status = "failed"
+        job.last_error = error.code
+        return
     image = await store.get(document.file_path)
     result = await extractor.extract(image, document.mime)
     extraction.result_json = result.model_dump(mode="json")
@@ -41,6 +53,33 @@ async def _run_extraction(
     extraction.error = None
     job.status = "done"
     job.last_error = None
+
+
+async def _reclaim_stuck(session: AsyncSession, moment: datetime, max_attempts: int) -> None:
+    stuck = (
+        (
+            await session.execute(
+                select(Job).where(
+                    Job.status == "running",
+                    Job.type == EXTRACT_JOB,
+                    Job.updated_at < moment - LEASE,
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    for job in stuck:
+        if job.attempts < max_attempts:
+            job.status = "pending"
+            job.run_at = moment
+            job.last_error = "job_lease_expired"
+        else:
+            job.status = "failed"
+            job.last_error = "job_lease_expired"
+            await _fail_extraction(session, job, "job_lease_expired")
+    if stuck:
+        await session.commit()
 
 
 async def process_due_jobs(
@@ -52,6 +91,7 @@ async def process_due_jobs(
     moment = now or datetime.now(UTC)
     max_attempts = get_settings().ai_max_attempts
     async with factory() as session:
+        await _reclaim_stuck(session, moment, max_attempts)
         jobs = (
             (
                 await session.execute(

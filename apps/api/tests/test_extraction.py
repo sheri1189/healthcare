@@ -374,3 +374,119 @@ async def test_ai_prescription_with_foreign_document_is_denied(
     }
     response = await client.post("/api/v1/prescriptions", json=body, headers=headers_b)
     assert response.status_code == 404
+
+
+async def test_worker_rechecks_tier_before_extracting(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    mock: MockExtractor,
+    session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GEMINI_TIER", "paid")
+    get_settings.cache_clear()
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = (await upload(client, headers, profile_id, png_bytes("red"))).json()
+    assert (
+        await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    ).status_code == 202
+    monkeypatch.setenv("GEMINI_TIER", "free")
+    get_settings.cache_clear()
+    assert await run_jobs(session_factory, mock, file_store) == 1
+    assert mock.calls == 0
+    async with session_factory() as session:
+        job = (await session.execute(select(Job))).scalar_one()
+        extraction = (await session.execute(select(Extraction))).scalar_one()
+        assert job.status == "failed"
+        assert job.last_error == "ai_blocked_free_tier"
+        assert extraction.status == "failed"
+        assert extraction.error == "ai_blocked_free_tier"
+
+
+async def test_worker_rechecks_consent_before_extracting(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    mock: MockExtractor,
+    session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = await from_sample(client, headers, profile_id)
+    await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    consents = (await client.get("/api/v1/consents", headers=headers)).json()["items"]
+    ai = next(item for item in consents if item["type"] == "ai_extraction")
+    async with session_factory() as session:
+        from app.models.consent import Consent
+
+        row = await session.get(Consent, UUID(ai["id"]))
+        assert row is not None
+        row.revoked_at = datetime.now(UTC)
+        await session.commit()
+    assert await run_jobs(session_factory, mock, file_store) == 1
+    assert mock.calls == 0
+    async with session_factory() as session:
+        job = (await session.execute(select(Job))).scalar_one()
+        assert job.status == "failed"
+        assert job.last_error == "consent_required"
+
+
+async def test_stuck_running_job_is_reclaimed_and_run(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    mock: MockExtractor,
+    session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = await from_sample(client, headers, profile_id)
+    await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    now = datetime.now(UTC)
+    async with session_factory() as session:
+        from sqlalchemy import update
+
+        await session.execute(
+            update(Job).values(status="running", attempts=1, updated_at=now - timedelta(minutes=11))
+        )
+        await session.commit()
+    assert await run_jobs(session_factory, mock, file_store, now) == 1
+    assert mock.calls == 1
+    async with session_factory() as session:
+        job = (await session.execute(select(Job))).scalar_one()
+        assert job.status == "done"
+
+
+async def test_stuck_running_job_at_max_attempts_fails(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    mock: MockExtractor,
+    session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = await from_sample(client, headers, profile_id)
+    await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    now = datetime.now(UTC)
+    async with session_factory() as session:
+        from sqlalchemy import update
+
+        await session.execute(
+            update(Job).values(status="running", attempts=5, updated_at=now - timedelta(minutes=11))
+        )
+        await session.commit()
+    assert await run_jobs(session_factory, mock, file_store, now) == 0
+    assert mock.calls == 0
+    async with session_factory() as session:
+        job = (await session.execute(select(Job))).scalar_one()
+        extraction = (await session.execute(select(Extraction))).scalar_one()
+        assert job.status == "failed"
+        assert extraction.status == "failed"
+        assert extraction.error == "job_lease_expired"
