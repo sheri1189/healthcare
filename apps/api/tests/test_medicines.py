@@ -355,3 +355,35 @@ async def test_item_edit_resets_ai_verification(
     assert response.status_code == 200, response.text
     assert response.json()["verification_status"] == "unverified"
     assert response.json()["items"][0]["confirmed_at"] is not None
+
+
+async def test_refill_estimate_from_quantity(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    created = await create(client, headers, profile_id, medicine(quantity=30))
+    item = created["items"][0]  # type: ignore[index]
+    assert item["quantity"] == 30
+    assert item["refill_estimate_days"] == 15.0
+    weekly = await create(
+        client,
+        headers,
+        profile_id,
+        medicine(name="Weekly", frequency="weekly", times=["08:00"], weekday=1, quantity=4),
+    )
+    assert weekly["items"][0]["refill_estimate_days"] == 28.0  # type: ignore[index]
+    as_needed = await create(
+        client,
+        headers,
+        profile_id,
+        medicine(name="Pain", frequency="as_needed", times=[], quantity=10),
+    )
+    assert as_needed["items"][0]["refill_estimate_days"] is None  # type: ignore[index]
+    no_quantity = await create(client, headers, profile_id, medicine(name="Plain"))
+    assert no_quantity["items"][0]["refill_estimate_days"] is None  # type: ignore[index]
+    bad = await client.post(
+        "/api/v1/prescriptions",
+        json={"profile_id": profile_id, "items": [medicine(quantity=0)]},
+        headers=headers,
+    )
+    assert bad.status_code == 422

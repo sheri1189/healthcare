@@ -75,6 +75,7 @@ class PrescriptionItem(Base, TimestampMixin, SoftDeleteMixin):
             name="items_interval_check",
         ),
         CheckConstraint("weekday is null or (weekday between 0 and 6)", name="items_weekday_check"),
+        CheckConstraint("quantity is null or quantity > 0", name="items_quantity_check"),
         Index("ix_prescription_items_prescription_id", "prescription_id"),
     )
 
@@ -89,6 +90,7 @@ class PrescriptionItem(Base, TimestampMixin, SoftDeleteMixin):
     weekday: Mapped[int | None] = mapped_column(Integer, nullable=True)
     timing: Mapped[str | None] = mapped_column(String(16), nullable=True)
     duration_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    quantity: Mapped[int | None] = mapped_column(Integer, nullable=True)
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 

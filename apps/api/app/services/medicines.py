@@ -19,8 +19,25 @@ def build_item(prescription_id: UUID, fields: ItemFields, now: datetime) -> Pres
         weekday=fields.weekday,
         timing=fields.timing,
         duration_days=fields.duration_days,
+        quantity=fields.quantity,
         confirmed_at=now,
     )
+
+
+def refill_estimate_days(item: PrescriptionItem) -> float | None:
+    if item.quantity is None:
+        return None
+    per_day = {
+        "once_daily": 1.0,
+        "twice_daily": 2.0,
+        "thrice_daily": 3.0,
+        "weekly": 1 / 7,
+    }.get(item.frequency)
+    if item.frequency == "every_n_hours" and item.interval_hours:
+        per_day = 24 / item.interval_hours
+    if per_day is None:
+        return None
+    return item.quantity / per_day
 
 
 def build_schedule(item_id: UUID, fields: ItemFields, today: date) -> DoseSchedule:
@@ -44,6 +61,7 @@ def to_fields(item: PrescriptionItem, schedule: DoseSchedule) -> ItemFields:
         weekday=item.weekday,
         timing=item.timing,
         duration_days=item.duration_days,
+        quantity=item.quantity,
         start_date=schedule.start_date,
     )
 
@@ -101,6 +119,8 @@ async def load_prescriptions(
                 weekday=item.weekday,
                 timing=item.timing,
                 duration_days=item.duration_days,
+                quantity=item.quantity,
+                refill_estimate_days=refill_estimate_days(item),
                 confirmed_at=item.confirmed_at,
                 schedule=ScheduleResponse.model_validate(schedule) if schedule else None,
             )

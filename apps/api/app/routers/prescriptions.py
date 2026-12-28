@@ -169,6 +169,7 @@ async def update_item(
     item.weekday = fields.weekday
     item.timing = fields.timing
     item.duration_days = fields.duration_days
+    item.quantity = fields.quantity
     start = fields.start_date or schedule.start_date
     schedule.times = sorted(fields.times)
     schedule.start_date = start

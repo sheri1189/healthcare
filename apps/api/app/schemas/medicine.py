@@ -38,6 +38,7 @@ class ItemFields(BaseModel):
     weekday: int | None = Field(default=None, ge=0, le=6)
     timing: Timing | None = None
     duration_days: int | None = Field(default=None, ge=1, le=365)
+    quantity: int | None = Field(default=None, ge=1, le=10000)
     start_date: date | None = None
 
     @model_validator(mode="after")
@@ -90,6 +91,7 @@ class ItemUpdate(BaseModel):
     weekday: int | None = Field(default=None, ge=0, le=6)
     timing: Timing | None = None
     duration_days: int | None = Field(default=None, ge=1, le=365)
+    quantity: int | None = Field(default=None, ge=1, le=10000)
     start_date: date | None = None
     active: bool | None = None
 
@@ -113,6 +115,8 @@ class ItemResponse(BaseModel):
     weekday: int | None
     timing: Timing | None
     duration_days: int | None
+    quantity: int | None = None
+    refill_estimate_days: float | None = None
     confirmed_at: datetime | None
     schedule: ScheduleResponse | None
 
