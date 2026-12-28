@@ -746,7 +746,10 @@
       "confirmEachField": "Prüfen Sie jedes Feld einzeln mit dem Papier",
       "confirmField": "{{field}}: {{value}}",
       "fieldEmpty": "leer",
-      "fieldsRequired": "Bestätigen Sie zuerst jedes Feld mit dem Papier"
+      "fieldsRequired": "Bestätigen Sie zuerst jedes Feld mit dem Papier",
+      "savedTitle": "Gespeichert. Jetzt anhören und prüfen",
+      "savedBody": "Ihre Erinnerungen sind eingestellt. Hören Sie jedes Medikament an oder lesen Sie den großen Text und vergleichen Sie ihn mit dem Papier.",
+      "done": "Fertig"
     }
   },
   "speech": {

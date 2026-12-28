@@ -746,7 +746,10 @@
       "confirmEachField": "Comprueba cada campo con el papel, uno por uno",
       "confirmField": "{{field}}: {{value}}",
       "fieldEmpty": "vacío",
-      "fieldsRequired": "Confirma primero cada campo con el papel"
+      "fieldsRequired": "Confirma primero cada campo con el papel",
+      "savedTitle": "Guardado. Ahora escucha y comprueba",
+      "savedBody": "Tus recordatorios están listos. Escucha cada medicamento, o lee el texto grande, y compáralo con el papel.",
+      "done": "Listo"
     }
   },
   "speech": {

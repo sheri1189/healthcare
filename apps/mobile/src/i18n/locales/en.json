@@ -746,7 +746,10 @@
       "confirmEachField": "Check every field against the paper, one by one",
       "confirmField": "{{field}}: {{value}}",
       "fieldEmpty": "empty",
-      "fieldsRequired": "Confirm every field against the paper first"
+      "fieldsRequired": "Confirm every field against the paper first",
+      "savedTitle": "Saved. Now listen and check",
+      "savedBody": "Your reminders are set. Listen to each medicine, or read the large text, and compare it with the paper.",
+      "done": "Done"
     }
   },
   "speech": {

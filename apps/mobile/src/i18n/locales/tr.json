@@ -746,7 +746,10 @@
       "confirmEachField": "Her alanı kâğıtla tek tek karşılaştırın",
       "confirmField": "{{field}}: {{value}}",
       "fieldEmpty": "boş",
-      "fieldsRequired": "Önce her alanı kâğıtla onaylayın"
+      "fieldsRequired": "Önce her alanı kâğıtla onaylayın",
+      "savedTitle": "Kaydedildi. Şimdi dinleyin ve kontrol edin",
+      "savedBody": "Hatırlatıcılarınız ayarlandı. Her ilacı dinleyin veya büyük yazıyı okuyun ve kâğıtla karşılaştırın.",
+      "done": "Bitti"
     }
   },
   "speech": {

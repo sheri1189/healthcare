@@ -18,10 +18,11 @@ import {
   useToast,
 } from '@/components/ui';
 import { useDocument } from '@/features/documents/api';
-import type { MedicinePayload } from '@/features/medicines/schema';
+import type { MedicineItem, MedicinePayload } from '@/features/medicines/schema';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useCreateAiPrescription, useDuplicateCheck, useExtraction } from '@/features/scan/api';
 import { ReviewCard } from '@/features/scan/ReviewCard';
+import { SavedMedicines } from '@/features/scan/SavedMedicines';
 import { allConfirmed } from '@/features/scan/schema';
 import { ApiError } from '@/lib/api';
 import { useNetwork } from '@/lib/useNetwork';
@@ -43,6 +44,7 @@ export default function ReviewScreen() {
   const [removed, setRemoved] = useState<number[]>([]);
   const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [savedItems, setSavedItems] = useState<MedicineItem[] | null>(null);
 
   const items = extraction.data?.result?.items ?? [];
   const kept = items.map((_, index) => index).filter((index) => !removed.includes(index));
@@ -56,13 +58,13 @@ export default function ReviewScreen() {
     }
     setError(null);
     try {
-      await create.mutateAsync({
+      const prescription = await create.mutateAsync({
         profileId: profile.id,
         documentId,
         items: kept.map((index) => confirmed[index]),
       });
       toast.show(t('scan.review.saved'), 'success');
-      router.replace('/medicines');
+      setSavedItems(prescription.items);
     } catch (caught) {
       setError(
         caught instanceof ApiError && caught.status === 0
@@ -73,6 +75,9 @@ export default function ReviewScreen() {
   };
 
   const renderBody = () => {
+    if (savedItems) {
+      return <SavedMedicines items={savedItems} onDone={() => router.replace('/medicines')} />;
+    }
     if (extraction.isPending || !profile) {
       return <SkeletonCard />;
     }

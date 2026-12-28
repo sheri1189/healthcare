@@ -746,7 +746,10 @@
       "confirmEachField": "Vérifiez chaque champ avec le papier, un par un",
       "confirmField": "{{field}} : {{value}}",
       "fieldEmpty": "vide",
-      "fieldsRequired": "Confirmez d'abord chaque champ avec le papier"
+      "fieldsRequired": "Confirmez d'abord chaque champ avec le papier",
+      "savedTitle": "Enregistré. Écoutez et vérifiez",
+      "savedBody": "Vos rappels sont réglés. Écoutez chaque médicament, ou lisez le grand texte, et comparez-le avec le papier.",
+      "done": "Terminé"
     }
   },
   "speech": {

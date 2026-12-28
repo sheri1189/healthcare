@@ -41,7 +41,12 @@ env:
 - scrollUntilVisible:
     element: Save and set reminders
 - tapOn: Save and set reminders
-- assertVisible: Medicines saved
+- assertVisible: Saved. Now listen and check
+- assertVisible: Read aloud
+- assertVisible: Not pharmacist-checked
+- scrollUntilVisible:
+    element: Done
+- tapOn: Done
 - tapOn:
     text: Samplecillin
     index: 0
