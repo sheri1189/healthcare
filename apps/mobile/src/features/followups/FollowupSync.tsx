@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import i18n from '@/i18n';
 import { useNetwork } from '@/lib/useNetwork';
@@ -18,7 +19,15 @@ export function FollowupSync() {
     void syncFollowupReminders(ids.split(','));
     const handler = () => void syncFollowupReminders(ids.split(','));
     i18n.on('languageChanged', handler);
-    return () => i18n.off('languageChanged', handler);
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        handler();
+      }
+    });
+    return () => {
+      i18n.off('languageChanged', handler);
+      subscription.remove();
+    };
   }, [isOffline, ids]);
 
   return null;

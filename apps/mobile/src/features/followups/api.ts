@@ -1,6 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { applyFollowupReminders } from '@/features/medicines/reminders';
+import { applyFollowupReminders, getReminderPermission } from '@/features/medicines/reminders';
+import { useReminderStatus } from '@/features/medicines/reminderStatus';
+import { PROFILES_KEY } from '@/features/profiles/api';
+import type { Profile } from '@/features/profiles/schema';
 import i18n from '@/i18n';
 import { apiRequest, isApiConfigured } from '@/lib/api';
 
@@ -18,16 +21,24 @@ export async function fetchFollowups(profileId: string, signal?: AbortSignal): P
   return followupSchema.array().parse(body);
 }
 
-export async function syncFollowupReminders(profileIds: string[]): Promise<void> {
+export async function syncFollowupReminders(profileIds: string[]): Promise<boolean> {
+  const permission = await getReminderPermission();
+  if (permission !== 'granted') {
+    useReminderStatus
+      .getState()
+      .setProblem('followup', permission === 'unavailable' ? 'failed' : 'denied');
+    return false;
+  }
   const all: Followup[] = [];
   for (const profileId of profileIds) {
     try {
       all.push(...(await fetchFollowups(profileId)));
     } catch {
-      return;
+      useReminderStatus.getState().setProblem('followup', 'failed');
+      return false;
     }
   }
-  await applyFollowupReminders(planFollowupReminders(all, Date.now()), {
+  return applyFollowupReminders(planFollowupReminders(all, Date.now()), {
     title: i18n.t('followups.notification.title'),
     body: i18n.t('followups.notification.body'),
   });
@@ -50,7 +61,9 @@ export function useAnswerFollowup(profileId: string) {
       ),
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: followupsKey(profileId) });
-      await syncFollowupReminders([profileId]);
+      const profiles = client.getQueryData<Profile[]>(PROFILES_KEY);
+      const ids = profiles?.map((profile) => profile.id) ?? [];
+      await syncFollowupReminders(ids.includes(profileId) ? ids : [profileId, ...ids]);
     },
   });
 }

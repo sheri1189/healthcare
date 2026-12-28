@@ -1,5 +1,6 @@
 import { DAY_MS, occurrences } from './dosePlan';
 import type { LocalDoseLog } from './localStore';
+import { useReminderStatus, type ReminderKind } from './reminderStatus';
 import type { MedicineEntry } from './schema';
 
 export const REMINDER_PREFIX = 'dose:';
@@ -110,7 +111,32 @@ export async function requestReminderPermission(): Promise<ReminderPermission> {
 
 export type ReminderText = { title: string; body: string };
 
-export async function applyReminders(
+let applyChain: Promise<unknown> = Promise.resolve();
+
+export const withReminderLock = <T>(task: () => Promise<T>): Promise<T> => {
+  const run = applyChain.then(task, task);
+  applyChain = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+};
+
+const reportResult = (kind: ReminderKind, ok: boolean): boolean => {
+  useReminderStatus.getState().setProblem(kind, ok ? null : 'failed');
+  return ok;
+};
+
+export function applyReminders(
+  planned: PlannedReminder[],
+  text: ReminderText,
+): Promise<boolean> {
+  return withReminderLock(() => applyRemindersNow(planned, text)).then((ok) =>
+    reportResult('dose', ok),
+  );
+}
+
+async function applyRemindersNow(
   planned: PlannedReminder[],
   text: ReminderText,
 ): Promise<boolean> {
@@ -152,7 +178,16 @@ export async function applyReminders(
   }
 }
 
-export async function applyFollowupReminders(
+export function applyFollowupReminders(
+  planned: PlannedReminder[],
+  text: ReminderText,
+): Promise<boolean> {
+  return withReminderLock(() => applyFollowupRemindersNow(planned, text)).then((ok) =>
+    reportResult('followup', ok),
+  );
+}
+
+async function applyFollowupRemindersNow(
   planned: PlannedReminder[],
   text: ReminderText,
 ): Promise<boolean> {
@@ -184,10 +219,18 @@ export async function applyFollowupReminders(
   }
 }
 
-export async function scheduleSnooze(
+export function scheduleSnooze(
   nowMs: number,
   text: ReminderText,
   minutes: number = SNOOZE_MINUTES,
+): Promise<boolean> {
+  return withReminderLock(() => scheduleSnoozeNow(nowMs, text, minutes));
+}
+
+async function scheduleSnoozeNow(
+  nowMs: number,
+  text: ReminderText,
+  minutes: number,
 ): Promise<boolean> {
   const module = await loadNotifications();
   if (!module) {
@@ -209,7 +252,11 @@ export async function scheduleSnooze(
   }
 }
 
-export async function cancelAllReminders(): Promise<void> {
+export function cancelAllReminders(): Promise<void> {
+  return withReminderLock(cancelAllRemindersNow);
+}
+
+async function cancelAllRemindersNow(): Promise<void> {
   const module = await loadNotifications();
   if (!module) {
     return;

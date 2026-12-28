@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { spacing } from '@/theme/tokens';
 
 import { replanReminders } from './engine';
+import { useReminderStatus } from './reminderStatus';
 import {
   getReminderPermission,
   requestReminderPermission,
@@ -16,6 +17,7 @@ import {
 export function ReminderBanner() {
   const { t } = useTranslation();
   const [permission, setPermission] = useState<ReminderPermission | null>(null);
+  const problem = useReminderStatus((state) => state.dose);
 
   useEffect(() => {
     let active = true;
@@ -37,16 +39,21 @@ export function ReminderBanner() {
     }
   }, []);
 
-  if (permission === null || permission === 'granted') {
+  if (permission === null) {
+    return null;
+  }
+  if (permission === 'granted' && problem === null) {
     return null;
   }
 
   const message =
-    permission === 'undetermined'
-      ? t('medicines.reminders.enableBody')
-      : permission === 'denied'
-        ? t('medicines.reminders.denied')
-        : t('medicines.reminders.unavailable');
+    permission === 'granted'
+      ? t('medicines.reminders.failed')
+      : permission === 'undetermined'
+        ? t('medicines.reminders.enableBody')
+        : permission === 'denied'
+          ? t('medicines.reminders.denied')
+          : t('medicines.reminders.unavailable');
 
   return (
     <Card>

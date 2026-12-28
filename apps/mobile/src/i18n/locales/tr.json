@@ -417,7 +417,8 @@
       "enableBody": "Shifora'nın sizi hatırlatabilmesi için bildirimlere izin verin. Kilit ekranı yalnızca bir hatırlatma olduğunu söyler.",
       "enable": "Hatırlatıcılara izin ver",
       "denied": "Bildirimler kapalı. Hatırlatma almak için telefon ayarlarından açın.",
-      "unavailable": "Hatırlatıcılar bu cihazda kullanılamıyor."
+      "unavailable": "Hatırlatıcılar bu cihazda kullanılamıyor.",
+      "failed": "Hatırlatıcılar bu telefonda ayarlanamadı. İlaçlarınız kaydedildi; tekrar denemek için uygulamayı yeniden açın."
     },
     "notification": {
       "title": "Shifora hatırlatması",
@@ -797,7 +798,10 @@
     "notification": {
       "title": "Shifora hatırlatması",
       "body": "Bir kontrol bekliyor"
-    }
+    },
+    "reminderProblemTitle": "Kontrol hatırlatıcıları kapalı",
+    "reminderDenied": "Bildirimler kapalı, bu yüzden kontrol hatırlatıcıları size ulaşamaz. Telefon ayarlarından açın. Kontroller uygulamada burada görünmeye devam eder.",
+    "reminderFailed": "Kontrol hatırlatıcıları bu telefonda ayarlanamadı. Kontroller uygulamada burada görünmeye devam eder."
   },
   "caregivers": {
     "title": "Bakım verenler",

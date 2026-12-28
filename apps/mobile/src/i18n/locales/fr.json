@@ -417,7 +417,8 @@
       "enableBody": "Autorisez les notifications pour que Shifora puisse vous rappeler. L'écran verrouillé indique seulement qu'un rappel vous attend.",
       "enable": "Autoriser les rappels",
       "denied": "Les notifications sont désactivées. Activez-les dans les réglages du téléphone pour recevoir les rappels.",
-      "unavailable": "Les rappels ne sont pas disponibles sur cet appareil."
+      "unavailable": "Les rappels ne sont pas disponibles sur cet appareil.",
+      "failed": "Les rappels n'ont pas pu être réglés sur ce téléphone. Vos médicaments sont enregistrés ; rouvrez l'application pour réessayer."
     },
     "notification": {
       "title": "Rappel de Shifora",
@@ -797,7 +798,10 @@
     "notification": {
       "title": "Rappel de Shifora",
       "body": "Un point de suivi vous attend"
-    }
+    },
+    "reminderProblemTitle": "Les rappels de suivi sont désactivés",
+    "reminderDenied": "Les notifications sont désactivées, les rappels de suivi ne peuvent donc pas vous parvenir. Activez-les dans les réglages du téléphone. Les suivis restent visibles ici dans l'application.",
+    "reminderFailed": "Les rappels de suivi n'ont pas pu être réglés sur ce téléphone. Les suivis restent visibles ici dans l'application."
   },
   "caregivers": {
     "title": "Aidants",

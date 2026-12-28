@@ -18,6 +18,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { useAnswerFollowup, useFollowups } from '@/features/followups/api';
+import { FollowupReminderBanner } from '@/features/followups/FollowupReminderBanner';
 import { FOLLOWUP_ANSWERS, dueFollowups, type FollowupAnswer } from '@/features/followups/schema';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { ProfileSwitcher } from '@/features/profiles/ProfileSwitcher';
@@ -142,6 +143,7 @@ export default function FollowupScreen() {
       }
     >
       <ProfileSwitcher />
+      <FollowupReminderBanner />
       {renderList()}
     </Screen>
   );
