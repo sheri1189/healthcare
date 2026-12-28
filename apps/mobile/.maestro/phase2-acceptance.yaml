@@ -1,0 +1,43 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+  PASSWORD: ${PASSWORD}
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: Scan
+- assertVisible: Try a sample
+- tapOn: 'Sample 1: three medicines'
+- tapOn: Allow and continue
+- assertVisible: Check medicines
+- assertVisible: Written on paper
+- tapOn:
+    text: Not a medicine, remove
+    index: 2
+- tapOn:
+    text: Not a medicine, remove
+    index: 1
+- tapOn: How often
+- tapOn: Twice a day
+- tapOn: I checked these details against the paper
+- tapOn: Confirm this medicine
+- assertVisible: Confirmed
+- scrollUntilVisible:
+    element: Save and set reminders
+- tapOn: Save and set reminders
+- assertVisible: Medicines saved
+- tapOn:
+    text: Examplefen
+    index: 0
+- assertVisible: Read aloud
+- assertVisible: Please check this against your paper prescription.

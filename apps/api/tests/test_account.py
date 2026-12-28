@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.models.audit import AuditLog
 from app.models.consent import Consent
 from app.models.document import Document
+from app.models.followup import Followup
 from app.models.medicine import DoseLog, Prescription
 from app.models.profile import Profile
 from app.models.user import User
@@ -48,6 +49,9 @@ async def test_export_contains_own_data(
     assert len(body["vitals"]) == 1
     assert body["prescriptions"][0]["items"][0]["name"] == "Samplecillin"
     assert len(body["consents"]) == 1
+    assert [item["day_number"] for item in body["followups"]] == [3, 7, 14]
+    assert body["caregiver_access"] == []
+    assert body["ai_extractions"] == []
     assert "file_path" not in body["documents"][0]
 
 
@@ -61,6 +65,7 @@ async def test_export_never_includes_other_users(
     assert body["documents"] == []
     assert body["vitals"] == []
     assert body["prescriptions"] == []
+    assert body["followups"] == []
     assert all(item["id"] != profile_a for item in body["profiles"])
 
 
@@ -83,7 +88,7 @@ async def test_delete_erases_everything(
     assert auth_admin.deleted == [user_a]
     assert len(file_store.files) == stored_before - 1
     async with session_factory() as session:
-        for model in (Document, Vital, Prescription):
+        for model in (Document, Vital, Prescription, Followup):
             remaining = await session.execute(
                 select(func.count()).select_from(model).where(model.profile_id == UUID(profile_a))
             )

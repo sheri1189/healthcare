@@ -14,6 +14,7 @@ from app.core.supabase import get_admin_client
 from app.models.access import CaregiverAlert, ProfileAccess
 from app.models.consent import Consent
 from app.models.document import Document
+from app.models.extraction import Extraction
 from app.models.followup import Followup
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
@@ -125,6 +126,39 @@ async def export_account(session: AsyncSession, user: User, email: str | None) -
         )
         for log, name in logs
     ]
+    followups = (
+        (
+            await session.execute(
+                select(Followup)
+                .where(Followup.profile_id.in_(profile_ids))
+                .order_by(Followup.due_on, Followup.day_number)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    grants = (
+        (
+            await session.execute(
+                select(ProfileAccess)
+                .where(ProfileAccess.profile_id.in_(profile_ids))
+                .order_by(ProfileAccess.created_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    extractions = (
+        (
+            await session.execute(
+                select(Extraction)
+                .where(Extraction.user_id == user.id)
+                .order_by(Extraction.created_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
     payload: dict[str, Any] = {
         "export_version": EXPORT_VERSION,
         "exported_at": datetime.now(UTC),
@@ -143,6 +177,38 @@ async def export_account(session: AsyncSession, user: User, email: str | None) -
         "prescriptions": prescriptions,
         "dose_logs": dose_logs,
         "vitals": [VitalResponse.model_validate(item) for item in vitals],
+        "followups": [
+            {
+                "profile_id": item.profile_id,
+                "prescription_id": item.prescription_id,
+                "day_number": item.day_number,
+                "due_on": item.due_on,
+                "answer": item.answer,
+                "answered_at": item.answered_at,
+            }
+            for item in followups
+        ],
+        "caregiver_access": [
+            {
+                "profile_id": item.profile_id,
+                "accepted": item.grantee_user_id is not None,
+                "scope": item.scope,
+                "created_at": item.created_at,
+                "expires_at": item.expires_at,
+                "revoked_at": item.revoked_at,
+            }
+            for item in grants
+        ],
+        "ai_extractions": [
+            {
+                "document_id": item.document_id,
+                "status": item.status,
+                "provider": item.provider,
+                "created_at": item.created_at,
+                "result": item.result_json,
+            }
+            for item in extractions
+        ],
         "notes": [
             "Document files are not inside this export. Open each one in Records to save it.",
             "The emergency card is stored only on your phone and is not part of this export.",
@@ -183,6 +249,7 @@ async def erase_account(
     await session.execute(delete(CaregiverAlert).where(CaregiverAlert.grantee_user_id == user.id))
     await session.execute(delete(ProfileAccess).where(ProfileAccess.profile_id.in_(profile_ids)))
     await session.execute(delete(ProfileAccess).where(ProfileAccess.grantee_user_id == user.id))
+    await session.execute(delete(Extraction).where(Extraction.user_id == user.id))
     await session.execute(delete(Followup).where(Followup.profile_id.in_(profile_ids)))
     await session.execute(delete(DoseLog).where(DoseLog.schedule_id.in_(schedule_ids)))
     await session.execute(delete(DoseSchedule).where(DoseSchedule.item_id.in_(item_ids)))
