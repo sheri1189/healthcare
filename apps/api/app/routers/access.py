@@ -68,7 +68,7 @@ async def create_access(
     code = new_code()
     grant = ProfileAccess(
         profile_id=profile_id,
-        scope="view",
+        scope=body.scope,
         invite_hash=hash_code(code),
         invite_expires_at=now + timedelta(hours=INVITE_HOURS),
         expires_at=now + timedelta(days=body.expires_in_days) if body.expires_in_days else None,
@@ -81,6 +81,7 @@ async def create_access(
     return AccessInvite(
         id=grant.id,
         code=code,
+        scope=grant.scope,
         invite_expires_at=aware(grant.invite_expires_at or now),
         expires_at=grant.expires_at,
     )

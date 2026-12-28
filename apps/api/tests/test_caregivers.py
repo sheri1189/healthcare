@@ -420,3 +420,46 @@ async def test_caregiver_delay_validation_and_default(
         "/api/v1/me", json={"caregiver_alert_delay_minutes": 1440}, headers=headers
     )
     assert ok.json()["caregiver_alert_delay_minutes"] == 1440
+
+
+async def test_manage_scope_grantee_can_log_doses_view_cannot(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID, user_b: UUID
+) -> None:
+    owner, profile_id = await onboard(client, make_token, user_a)
+    manager, _ = await onboard(client, make_token, user_b)
+    viewer, _ = await onboard(client, make_token, uuid4())
+    await consent(client, owner, "share_record")
+    for headers, scope in ((manager, "manage"), (viewer, "view")):
+        invited = await client.post(
+            f"/api/v1/profiles/{profile_id}/access", json={"scope": scope}, headers=owner
+        )
+        assert invited.status_code == 201, invited.text
+        assert invited.json()["scope"] == scope
+        accepted = await client.post(
+            "/api/v1/access/accept", json={"code": invited.json()["code"]}, headers=headers
+        )
+        assert accepted.status_code == 200, accepted.text
+        assert accepted.json()["scope"] == scope
+    shared = (await client.get("/api/v1/access/shared", headers=manager)).json()
+    assert shared[0]["scope"] == "manage"
+    await create(client, owner, profile_id, medicine(frequency="once_daily", times=["08:00"]))
+    start = (karachi_today() - timedelta(days=1)).isoformat()
+    end = karachi_today().isoformat()
+    doses = (
+        await client.get(
+            f"/api/v1/doses?profile_id={profile_id}&from_date={start}&to_date={end}",
+            headers=owner,
+        )
+    ).json()
+    target = next(dose for dose in doses if dose["status"] in ("due", "missed"))
+    payload = {
+        "schedule_id": target["schedule_id"],
+        "due_at": target["due_at"],
+        "status": "taken",
+        "client_id": str(uuid4()),
+    }
+    denied = await client.post("/api/v1/doses/logs", json=payload, headers=viewer)
+    assert denied.status_code == 404
+    allowed = await client.post("/api/v1/doses/logs", json=payload, headers=manager)
+    assert allowed.status_code == 201, allowed.text
+    assert allowed.json()["result"] == "created"

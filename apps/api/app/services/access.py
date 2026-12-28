@@ -65,3 +65,20 @@ async def get_readable_profile(
     if grant is None:
         raise ApiError(404, "profile_not_found", "This profile does not exist")
     return profile
+
+
+async def has_manage_access(
+    session: AsyncSession, user_id: UUID, profile_id: UUID, now: datetime | None = None
+) -> bool:
+    moment = now or datetime.now(UTC)
+    grant = (
+        await session.execute(
+            select(ProfileAccess.id).where(
+                ProfileAccess.profile_id == profile_id,
+                ProfileAccess.grantee_user_id == user_id,
+                ProfileAccess.scope == "manage",
+                *active_grant_conditions(moment),
+            )
+        )
+    ).first()
+    return grant is not None

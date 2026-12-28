@@ -19,7 +19,7 @@ from app.schemas.medicine import (
     DoseSyncRequest,
     DoseSyncResponse,
 )
-from app.services.access import get_readable_profile
+from app.services.access import get_readable_profile, has_manage_access
 from app.services.audit import record_audit
 from app.services.dose_list import aware, build_doses
 from app.services.dosing import (
@@ -37,20 +37,26 @@ async def _owned_schedule(
 ) -> tuple[DoseSchedule, PrescriptionItem] | None:
     row = (
         await session.execute(
-            select(DoseSchedule, PrescriptionItem)
+            select(DoseSchedule, PrescriptionItem, Profile)
             .join(PrescriptionItem, PrescriptionItem.id == DoseSchedule.item_id)
             .join(Prescription, Prescription.id == PrescriptionItem.prescription_id)
             .join(Profile, Profile.id == Prescription.profile_id)
             .where(
                 DoseSchedule.id == schedule_id,
-                Profile.owner_user_id == user_id,
                 Profile.deleted_at.is_(None),
                 Prescription.deleted_at.is_(None),
                 PrescriptionItem.deleted_at.is_(None),
             )
         )
     ).first()
-    return None if row is None else (row[0], row[1])
+    if row is None:
+        return None
+    profile = row[2]
+    if profile.owner_user_id != user_id and not await has_manage_access(
+        session, user_id, profile.id
+    ):
+        return None
+    return (row[0], row[1])
 
 
 async def _record(
