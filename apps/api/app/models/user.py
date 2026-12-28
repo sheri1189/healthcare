@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, String
+from sqlalchemy import CheckConstraint, DateTime, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, SoftDeleteMixin, TimestampMixin
@@ -32,6 +32,10 @@ class User(Base, TimestampMixin, SoftDeleteMixin):
         CheckConstraint(_in_list("language", LANGUAGES), name="users_language_check"),
         CheckConstraint(_in_list("theme", THEMES), name="users_theme_check"),
         CheckConstraint(_in_list("status", STATUSES), name="users_status_check"),
+        CheckConstraint(
+            "caregiver_alert_delay_minutes between 5 and 1440",
+            name="users_caregiver_delay_check",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
@@ -44,3 +48,6 @@ class User(Base, TimestampMixin, SoftDeleteMixin):
     )
     status: Mapped[str] = mapped_column(String(16), server_default="active", nullable=False)
     last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    caregiver_alert_delay_minutes: Mapped[int] = mapped_column(
+        Integer, default=60, server_default="60", nullable=False
+    )

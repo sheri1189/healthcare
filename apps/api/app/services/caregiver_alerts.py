@@ -11,7 +11,7 @@ from app.models.user import User
 from app.services.access import active_grant_conditions, aware
 from app.services.dose_list import build_doses
 
-LOOKBACK_HOURS = 24
+MAX_LOOKBACK_MINUTES = 3 * 24 * 60
 
 
 async def has_alert_consent(session: AsyncSession, user_id: UUID) -> bool:
@@ -37,11 +37,13 @@ async def scan_missed_doses(session: AsyncSession, now: datetime, delay_minutes:
         )
     ).all()
     created = 0
-    cutoff = now - timedelta(minutes=delay_minutes)
-    earliest = now - timedelta(hours=LOOKBACK_HOURS)
     for grant, profile, owner in grants:
         if grant.grantee_user_id is None or not await has_alert_consent(session, owner.id):
             continue
+        owner_delay = owner.caregiver_alert_delay_minutes or delay_minutes
+        cutoff = now - timedelta(minutes=owner_delay)
+        lookback = min(max(24 * 60, owner_delay + 60), MAX_LOOKBACK_MINUTES)
+        earliest = now - timedelta(minutes=lookback)
         doses = await build_doses(
             session,
             profile.id,

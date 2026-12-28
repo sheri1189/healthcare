@@ -70,6 +70,8 @@ async def update_me(
         user.language = body.language
     if body.theme is not None:
         user.theme = body.theme
+    if body.caregiver_alert_delay_minutes is not None:
+        user.caregiver_alert_delay_minutes = body.caregiver_alert_delay_minutes
     await session.commit()
     await session.refresh(user)
     return _response(user, auth_user.email)

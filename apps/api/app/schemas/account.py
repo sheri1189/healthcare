@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 LanguageCode = Literal["en", "de", "ar", "fr", "es", "tr"]
 ThemeCode = Literal["system", "light", "dark"]
@@ -18,6 +18,7 @@ class OnboardRequest(BaseModel):
 class MeUpdate(BaseModel):
     language: LanguageCode | None = None
     theme: ThemeCode | None = None
+    caregiver_alert_delay_minutes: int | None = Field(default=None, ge=5, le=1440)
 
 
 class MeResponse(BaseModel):
@@ -30,3 +31,4 @@ class MeResponse(BaseModel):
     theme: ThemeCode
     status: str
     age_confirmed_at: datetime | None
+    caregiver_alert_delay_minutes: int = 60

@@ -305,9 +305,14 @@ async def test_no_alert_before_delay(
     user_a: UUID,
     user_b: UUID,
 ) -> None:
-    _, _, _, now = await _due_setup(client, make_token, session_factory, user_a, user_b, True)
+    owner, _, _, now = await _due_setup(client, make_token, session_factory, user_a, user_b, True)
+    updated = await client.patch(
+        "/api/v1/me", json={"caregiver_alert_delay_minutes": 180}, headers=owner
+    )
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["caregiver_alert_delay_minutes"] == 180
     async with session_factory() as session:
-        assert await scan_missed_doses(session, now, 180) == 0
+        assert await scan_missed_doses(session, now, 60) == 0
 
 
 async def test_taken_dose_creates_no_alert_and_owner_cannot_read_alerts(
@@ -398,3 +403,20 @@ async def test_sync_records_last_synced_time(
     async with session_factory() as session:
         row = (await session.execute(select(User).where(User.id == user_a))).scalar_one()
         assert row.last_synced_at is not None
+
+
+async def test_caregiver_delay_validation_and_default(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    headers, _ = await onboard(client, make_token, user_a)
+    me = (await client.get("/api/v1/me", headers=headers)).json()
+    assert me["caregiver_alert_delay_minutes"] == 60
+    for value in (4, 1441):
+        response = await client.patch(
+            "/api/v1/me", json={"caregiver_alert_delay_minutes": value}, headers=headers
+        )
+        assert response.status_code == 422
+    ok = await client.patch(
+        "/api/v1/me", json={"caregiver_alert_delay_minutes": 1440}, headers=headers
+    )
+    assert ok.json()["caregiver_alert_delay_minutes"] == 1440
