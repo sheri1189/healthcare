@@ -361,7 +361,8 @@
       "permissionCamera": "Se necesita acceso a la cámara. Puedes permitirlo en los ajustes del teléfono.",
       "permissionPhotos": "Se necesita acceso a las fotos. Puedes permitirlo en los ajustes del teléfono.",
       "rateLimited": "Demasiadas subidas. Inténtalo más tarde.",
-      "consentRequired": "Permite primero las subidas."
+      "consentRequired": "Permite primero las subidas.",
+      "blurry": "Esta foto está demasiado borrosa para leerla. No se guardó. Haz la foto de nuevo con buena luz."
     },
     "consentTitle": "¿Permitir subir documentos?",
     "consentBody": "Shifora guardará este archivo en almacenamiento privado. Solo tú puedes abrirlo y puedes borrarlo en cualquier momento.",
@@ -710,7 +711,8 @@
       "dailyCap": "Llegaste al límite de hoy. Añade medicamentos a mano o inténtalo mañana.",
       "unavailable": "La lectura no está disponible ahora. Añade medicamentos a mano.",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
-      "imageOnly": "Elige una foto, no un PDF."
+      "imageOnly": "Elige una foto, no un PDF.",
+      "blurry": "Esta foto está demasiado borrosa para leerla. No se guardó. Haz la foto de nuevo con buena luz."
     },
     "review": {
       "title": "Revisar medicamentos",
@@ -750,7 +752,8 @@
       "savedTitle": "Guardado. Ahora escucha y comprueba",
       "savedBody": "Tus recordatorios están listos. Escucha cada medicamento, o lee el texto grande, y compáralo con el papel.",
       "done": "Listo"
-    }
+    },
+    "retake": "Hacer la foto de nuevo"
   },
   "speech": {
     "title": "Leer en voz alta",

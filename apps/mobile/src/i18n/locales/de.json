@@ -361,7 +361,8 @@
       "permissionCamera": "Für ein Foto wird Kamerazugriff benötigt. Sie können ihn in den Handy-Einstellungen erlauben.",
       "permissionPhotos": "Für die Auswahl eines Bildes wird Fotozugriff benötigt. Sie können ihn in den Handy-Einstellungen erlauben.",
       "rateLimited": "Zu viele Uploads. Bitte später erneut versuchen.",
-      "consentRequired": "Erlauben Sie zuerst Uploads."
+      "consentRequired": "Erlauben Sie zuerst Uploads.",
+      "blurry": "Dieses Foto ist zu unscharf zum Lesen. Es wurde nicht gespeichert. Bitte machen Sie das Foto bei gutem Licht erneut."
     },
     "consentTitle": "Dokument-Uploads erlauben?",
     "consentBody": "Shifora speichert diese Datei in einem privaten Speicher. Nur Sie können sie öffnen und jederzeit löschen.",
@@ -710,7 +711,8 @@
       "dailyCap": "Du hast das Tageslimit für das Einlesen erreicht. Gib Medikamente von Hand ein oder versuche es morgen.",
       "unavailable": "Das Einlesen ist gerade nicht verfügbar. Gib Medikamente von Hand ein.",
       "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-      "imageOnly": "Bitte wähle ein Foto, kein PDF."
+      "imageOnly": "Bitte wähle ein Foto, kein PDF.",
+      "blurry": "Dieses Foto ist zu unscharf zum Lesen. Es wurde nicht gespeichert. Bitte machen Sie das Foto bei gutem Licht erneut."
     },
     "review": {
       "title": "Medikamente prüfen",
@@ -750,7 +752,8 @@
       "savedTitle": "Gespeichert. Jetzt anhören und prüfen",
       "savedBody": "Ihre Erinnerungen sind eingestellt. Hören Sie jedes Medikament an oder lesen Sie den großen Text und vergleichen Sie ihn mit dem Papier.",
       "done": "Fertig"
-    }
+    },
+    "retake": "Foto erneut machen"
   },
   "speech": {
     "title": "Vorlesen",

@@ -2,7 +2,7 @@ import io
 from uuid import UUID, uuid4
 
 from httpx import AsyncClient, Response
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -14,9 +14,16 @@ from tests.conftest import MemoryFileStore, TokenFactory, bearer
 ONBOARD = {"age_confirmed": True, "role": "patient", "language": "en", "theme": "system"}
 
 
-def png_bytes(color: str = "blue") -> bytes:
+def png_bytes(color: str = "blue", blur_radius: float = 0) -> bytes:
+    image = Image.new("RGB", (800, 600), "white")
+    draw = ImageDraw.Draw(image)
+    for y in range(40, 560, 40):
+        draw.text((40, y), "Samplecillin 500 mg twice a day 5 days", fill=color)
+        draw.line([(40, y + 24), (760, y + 24)], fill=color, width=2)
+    if blur_radius:
+        image = image.filter(ImageFilter.GaussianBlur(blur_radius))
     output = io.BytesIO()
-    Image.new("RGB", (64, 48), color).save(output, format="PNG")
+    image.save(output, format="PNG")
     return output.getvalue()
 
 
@@ -181,3 +188,47 @@ async def test_document_access_is_audited(
             .all()
         )
     assert {"document.upload", "document.read"} <= {row.action for row in rows}
+
+
+async def test_blurry_prescription_is_rejected_before_storage(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID, file_store: MemoryFileStore
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    response = await upload(client, headers, profile_id, png_bytes(blur_radius=3))
+    assert response.status_code == 422
+    assert response.json()["code"] == "blurry_image"
+    assert file_store.files == {}
+    listing = await client.get(f"/api/v1/documents?profile_id={profile_id}", headers=headers)
+    assert listing.json()["total"] == 0
+
+
+async def test_blur_check_only_applies_to_prescription_images(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID, file_store: MemoryFileStore
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    blurry = png_bytes(blur_radius=3)
+    for doc_type in ("lab", "radiograph", "other"):
+        response = await upload(client, headers, profile_id, blurry, doc_type=doc_type)
+        assert response.status_code == 201
+    pdf = await upload(
+        client,
+        headers,
+        profile_id,
+        b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF",
+        "prescription.pdf",
+        "application/pdf",
+    )
+    assert pdf.status_code == 201
+    assert len(file_store.files) == 4
+
+
+async def test_sharp_prescription_and_bundled_samples_are_accepted(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    sharp = await upload(client, headers, profile_id, png_bytes())
+    assert sharp.status_code == 201
+    for sample in sorted(SAMPLES_DIR.glob("*.png")):
+        response = await upload(client, headers, profile_id, sample.read_bytes(), sample.name)
+        assert response.status_code == 201
+        assert response.json()["is_sample"] is True

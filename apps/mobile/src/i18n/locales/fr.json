@@ -361,7 +361,8 @@
       "permissionCamera": "L'accès à l'appareil photo est nécessaire. Vous pouvez l'autoriser dans les réglages du téléphone.",
       "permissionPhotos": "L'accès aux photos est nécessaire. Vous pouvez l'autoriser dans les réglages du téléphone.",
       "rateLimited": "Trop d'envois. Réessayez plus tard.",
-      "consentRequired": "Autorisez d'abord les envois."
+      "consentRequired": "Autorisez d'abord les envois.",
+      "blurry": "Cette photo est trop floue pour être lue. Elle n'a pas été enregistrée. Veuillez reprendre la photo avec une bonne lumière."
     },
     "consentTitle": "Autoriser l'envoi de documents ?",
     "consentBody": "Shifora conservera ce fichier dans un espace privé. Vous seul pouvez l'ouvrir et vous pouvez le supprimer à tout moment.",
@@ -710,7 +711,8 @@
       "dailyCap": "Vous avez atteint la limite du jour. Saisissez les médicaments à la main ou réessayez demain.",
       "unavailable": "La lecture n'est pas disponible pour le moment. Saisissez les médicaments à la main.",
       "generic": "Une erreur est survenue. Veuillez réessayer.",
-      "imageOnly": "Choisissez une photo, pas un PDF."
+      "imageOnly": "Choisissez une photo, pas un PDF.",
+      "blurry": "Cette photo est trop floue pour être lue. Elle n'a pas été enregistrée. Veuillez reprendre la photo avec une bonne lumière."
     },
     "review": {
       "title": "Vérifier les médicaments",
@@ -750,7 +752,8 @@
       "savedTitle": "Enregistré. Écoutez et vérifiez",
       "savedBody": "Vos rappels sont réglés. Écoutez chaque médicament, ou lisez le grand texte, et comparez-le avec le papier.",
       "done": "Terminé"
-    }
+    },
+    "retake": "Reprendre la photo"
   },
   "speech": {
     "title": "Lecture à voix haute",

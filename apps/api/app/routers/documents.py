@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, File, Form, Query, Request, Response, Up
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
@@ -17,6 +18,7 @@ from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.document import DocumentDetail, DocumentResponse, DocumentType
 from app.services.audit import record_audit
+from app.services.blur import ensure_sharp
 from app.services.files import MAX_UPLOAD_BYTES, clean_upload, sha256_hex
 from app.services.profiles import get_owned_profile
 from app.services.samples import sample_hashes
@@ -103,6 +105,8 @@ async def upload_document(
     raw = await file.read(MAX_UPLOAD_BYTES + 1)
     original_hash = sha256_hex(raw)
     cleaned = clean_upload(raw)
+    if type == "prescription" and cleaned.mime in ("image/jpeg", "image/png"):
+        ensure_sharp(cleaned.data, get_settings().blur_threshold)
     document_id = uuid4()
     path = f"{user.id}/{profile_id}/{document_id}.{cleaned.extension}"
     await store.put(path, cleaned.data, cleaned.mime)

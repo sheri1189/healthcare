@@ -45,6 +45,8 @@ const errorKey = (caught: unknown): string => {
         return 'scan.errors.dailyCap';
       case 'ai_unavailable':
         return 'scan.errors.unavailable';
+      case 'blurry_image':
+        return 'scan.errors.blurry';
       case 'upload_rate_limited':
         return 'documents.errors.rateLimited';
       case 'file_too_large':
@@ -75,6 +77,7 @@ export default function ScanScreen() {
   const [documentId, setDocumentId] = useState<string | null>(null);
   const [pending, setPending] = useState<(() => Promise<void>) | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [isBlurry, setIsBlurry] = useState(false);
   const extraction = useExtraction(documentId ?? undefined);
 
   const hasConsent = Boolean(
@@ -96,12 +99,14 @@ export default function ScanScreen() {
 
   const begin = async (create: () => Promise<string>) => {
     setMessage(null);
+    setIsBlurry(false);
     setDocumentId(null);
     try {
       const id = await create();
       await requestExtraction.mutateAsync(id);
       setDocumentId(id);
     } catch (caught) {
+      setIsBlurry(caught instanceof ApiError && caught.code === 'blurry_image');
       setMessage(t(errorKey(caught)));
     }
   };
@@ -269,6 +274,13 @@ export default function ScanScreen() {
           {message ? (
             <View style={styles.message} accessibilityLiveRegion="polite">
               <Text style={{ color: colors.danger }}>{message}</Text>
+              {isBlurry ? (
+                <Button
+                  label={t('scan.retake')}
+                  icon={Camera}
+                  onPress={() => void run(takePhoto)}
+                />
+              ) : null}
               <Button
                 label={t('scan.manualEntry')}
                 variant="outline"

@@ -50,6 +50,8 @@ const uploadErrorKey = (caught: unknown): string => {
         return 'documents.errors.tooLarge';
       case 'unsupported_type':
         return 'documents.errors.unsupported';
+      case 'blurry_image':
+        return 'documents.errors.blurry';
       default:
         return 'documents.uploadError';
     }

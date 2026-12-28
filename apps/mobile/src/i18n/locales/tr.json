@@ -361,7 +361,8 @@
       "permissionCamera": "Fotoğraf çekmek için kamera erişimi gerekir. Telefon ayarlarından izin verebilirsiniz.",
       "permissionPhotos": "Resim seçmek için fotoğraf erişimi gerekir. Telefon ayarlarından izin verebilirsiniz.",
       "rateLimited": "Çok fazla yükleme. Daha sonra tekrar deneyin.",
-      "consentRequired": "Önce yüklemelere izin verin."
+      "consentRequired": "Önce yüklemelere izin verin.",
+      "blurry": "Bu fotoğraf okunamayacak kadar bulanık. Kaydedilmedi. Lütfen fotoğrafı iyi ışıkta tekrar çekin."
     },
     "consentTitle": "Belge yüklemeye izin verilsin mi?",
     "consentBody": "Shifora bu dosyayı özel depolamada saklar. Yalnızca siz açabilirsiniz ve istediğiniz zaman silebilirsiniz.",
@@ -710,7 +711,8 @@
       "dailyCap": "Bugünkü belge okuma sınırına ulaştın. İlaçları elle ekle veya yarın dene.",
       "unavailable": "Okuma şu anda kullanılamıyor. İlaçları elle ekle.",
       "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
-      "imageOnly": "Lütfen PDF değil, bir fotoğraf seç."
+      "imageOnly": "Lütfen PDF değil, bir fotoğraf seç.",
+      "blurry": "Bu fotoğraf okunamayacak kadar bulanık. Kaydedilmedi. Lütfen fotoğrafı iyi ışıkta tekrar çekin."
     },
     "review": {
       "title": "İlaçları kontrol et",
@@ -750,7 +752,8 @@
       "savedTitle": "Kaydedildi. Şimdi dinleyin ve kontrol edin",
       "savedBody": "Hatırlatıcılarınız ayarlandı. Her ilacı dinleyin veya büyük yazıyı okuyun ve kâğıtla karşılaştırın.",
       "done": "Bitti"
-    }
+    },
+    "retake": "Fotoğrafı tekrar çekin"
   },
   "speech": {
     "title": "Sesli oku",

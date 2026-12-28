@@ -361,7 +361,8 @@
       "permissionCamera": "Camera access is needed to take a photo. You can allow it in your phone settings.",
       "permissionPhotos": "Photo access is needed to choose a picture. You can allow it in your phone settings.",
       "rateLimited": "Too many uploads. Please try again later.",
-      "consentRequired": "Allow uploads first."
+      "consentRequired": "Allow uploads first.",
+      "blurry": "This photo is too blurry to read. It was not saved. Please take the photo again in good light."
     },
     "consentTitle": "Allow document uploads?",
     "consentBody": "Shifora will store this file in private storage. Only you can open it, and you can delete it at any time.",
@@ -710,7 +711,8 @@
       "dailyCap": "You reached today's limit for reading documents. Add medicines by hand or try tomorrow.",
       "unavailable": "Reading is not available right now. Add medicines by hand.",
       "generic": "Something went wrong. Please try again.",
-      "imageOnly": "Please choose a photo, not a PDF."
+      "imageOnly": "Please choose a photo, not a PDF.",
+      "blurry": "This photo is too blurry to read. It was not saved. Please take the photo again in good light."
     },
     "review": {
       "title": "Check medicines",
@@ -750,7 +752,8 @@
       "savedTitle": "Saved. Now listen and check",
       "savedBody": "Your reminders are set. Listen to each medicine, or read the large text, and compare it with the paper.",
       "done": "Done"
-    }
+    },
+    "retake": "Take the photo again"
   },
   "speech": {
     "title": "Read aloud",

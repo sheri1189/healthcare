@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 APP_NAME = "Shifora"
@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     ai_provider: Literal["gemini", "mock"] = "gemini"
     ai_max_attempts: int = 5
     caregiver_alert_delay_minutes: int = 60
+    blur_threshold: float = Field(default=100.0, ge=0)
     workers_enabled: bool = True
 
     @field_validator("database_url")
