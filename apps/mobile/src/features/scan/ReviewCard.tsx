@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Badge, Button, Card, Checkbox, Text } from '@/components/ui';
 import { MedicineFields } from '@/features/medicines/MedicineFields';
+import { VerificationBadge } from '@/features/medicines/VerificationBadge';
 import {
   medicineFormSchema,
   toMedicinePayload,
@@ -119,11 +120,14 @@ export function ReviewCard({ item, number, confirmed, onConfirm, onEdit, onRemov
         <Text variant="heading" weight="semibold" accessibilityRole="header" style={styles.flex}>
           {t('scan.review.medicineNumber', { number })}
         </Text>
-        {confirmed ? (
-          <Badge tone="success" label={t('scan.review.confirmed')} />
-        ) : (
-          <Badge tone={confidenceTone} label={t(`scan.review.confidence.${item.confidence}`)} />
-        )}
+        <View style={styles.badges}>
+          <VerificationBadge source="ai" verificationStatus="unverified" />
+          {confirmed ? (
+            <Badge tone="success" label={t('scan.review.confirmed')} />
+          ) : (
+            <Badge tone={confidenceTone} label={t(`scan.review.confidence.${item.confidence}`)} />
+          )}
+        </View>
       </View>
       <View style={[styles.paper, { backgroundColor: colors.primarySoft }]}>
         <Text variant="caption" tone="secondary">
@@ -187,6 +191,7 @@ export function ReviewCard({ item, number, confirmed, onConfirm, onEdit, onRemov
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  badges: { alignItems: 'flex-end', gap: spacing.xs },
   paper: { padding: spacing.md, borderRadius: radius.input, gap: spacing.xs },
   fields: { gap: spacing.lg },
   locked: { opacity: 0.7 },

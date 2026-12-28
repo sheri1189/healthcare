@@ -494,6 +494,12 @@
       "durationLabel": "Gün: {{count}}",
       "source": "Sizin girdiğiniz bilgi. Reçeteyle karşılaştırın.",
       "edit": "Düzenle"
+    },
+    "verification": {
+      "unverified": "Eczacı kontrol etmedi",
+      "verified": "Eczacı kontrol etti",
+      "unverifiedBody": "Belgenizden kopyalandı ve sizin tarafınızdan onaylandı. Bir eczacı henüz kontrol etmedi.",
+      "verifiedBody": "Bir eczacı bunu belgeyle karşılaştırdı."
     }
   },
   "charts": {

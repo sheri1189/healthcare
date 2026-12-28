@@ -494,6 +494,12 @@
       "durationLabel": "Days: {{count}}",
       "source": "Entered by you. Check it against the prescription.",
       "edit": "Edit"
+    },
+    "verification": {
+      "unverified": "Not pharmacist-checked",
+      "verified": "Pharmacist-checked",
+      "unverifiedBody": "Copied from your document and confirmed by you. A pharmacist has not checked it yet.",
+      "verifiedBody": "A pharmacist has checked this against the document."
     }
   },
   "charts": {

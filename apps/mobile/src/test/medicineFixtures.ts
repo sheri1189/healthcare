@@ -1,5 +1,5 @@
 import type { Frequency } from '@/features/medicines/dosePlan';
-import type { MedicineEntry } from '@/features/medicines/schema';
+import type { MedicineEntry, PrescriptionSource, VerificationStatus } from '@/features/medicines/schema';
 
 export const entryOf = (
   overrides: Partial<{
@@ -12,11 +12,15 @@ export const entryOf = (
     active: boolean;
     scheduleId: string;
     name: string;
+    source: PrescriptionSource;
+    verificationStatus: VerificationStatus;
   }> = {},
 ): MedicineEntry => {
   const frequency = overrides.frequency ?? 'twice_daily';
   return {
     prescriptionId: 'p1',
+    source: overrides.source ?? 'manual',
+    verificationStatus: overrides.verificationStatus ?? 'unverified',
     item: {
       id: `i-${overrides.scheduleId ?? 's1'}`,
       name: overrides.name ?? 'Samplecillin',

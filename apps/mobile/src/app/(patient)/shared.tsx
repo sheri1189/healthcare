@@ -21,6 +21,7 @@ import { AdherenceWidget } from '@/features/home/AdherenceWidget';
 import { useMedicines } from '@/features/medicines/api';
 import { describeSchedule } from '@/features/medicines/describe';
 import { flattenMedicines } from '@/features/medicines/schema';
+import { VerificationBadge } from '@/features/medicines/VerificationBadge';
 import { usePatientAnalytics } from '@/features/vitals/api';
 import { useNetwork } from '@/lib/useNetwork';
 import { spacing } from '@/theme/tokens';
@@ -62,9 +63,10 @@ export default function SharedProfileScreen() {
           </Card>
         );
       }
-      return entries.map(({ item }) => (
+      return entries.map(({ source, verificationStatus, item }) => (
         <Card key={item.id}>
           <Text weight="semibold">{item.name}</Text>
+          <VerificationBadge source={source} verificationStatus={verificationStatus} />
           {item.strength ? <Text tone="secondary">{item.strength}</Text> : null}
           <Text variant="small" tone="secondary">
             {describeSchedule(item, t)}

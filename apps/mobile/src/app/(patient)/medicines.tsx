@@ -24,6 +24,7 @@ import { DoseRow } from '@/features/medicines/DoseRow';
 import { snoozeReminder } from '@/features/medicines/engine';
 import { ReminderBanner } from '@/features/medicines/ReminderBanner';
 import { flattenMedicines } from '@/features/medicines/schema';
+import { VerificationBadge } from '@/features/medicines/VerificationBadge';
 import { useTodayDoses } from '@/features/medicines/useTodayDoses';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { ProfileSwitcher } from '@/features/profiles/ProfileSwitcher';
@@ -82,16 +83,22 @@ export default function MedicinesScreen() {
                 </Card>
               ) : (
                 <Card padded={false}>
-                  {entries.map(({ prescriptionId, item }) => (
+                  {entries.map(({ prescriptionId, source, verificationStatus, item }) => (
                     <ListRow
                       key={item.id}
                       icon={Pill}
                       title={item.strength ? `${item.name} · ${item.strength}` : item.name}
                       subtitle={describeSchedule(item, t)}
                       trailing={
-                        item.schedule && !item.schedule.active ? (
-                          <Badge tone="neutral" label={t('medicines.detail.stoppedBadge')} />
-                        ) : undefined
+                        <View style={styles.badges}>
+                          <VerificationBadge
+                            source={source}
+                            verificationStatus={verificationStatus}
+                          />
+                          {item.schedule && !item.schedule.active ? (
+                            <Badge tone="neutral" label={t('medicines.detail.stoppedBadge')} />
+                          ) : null}
+                        </View>
                       }
                       onPress={() =>
                         router.push({
@@ -156,5 +163,9 @@ export default function MedicinesScreen() {
 const styles = StyleSheet.create({
   list: {
     gap: spacing.md,
+  },
+  badges: {
+    alignItems: 'flex-end',
+    gap: spacing.xs,
   },
 });

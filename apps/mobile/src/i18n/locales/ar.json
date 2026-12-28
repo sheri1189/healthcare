@@ -494,6 +494,12 @@
       "durationLabel": "الأيام: {{count}}",
       "source": "أدخلته بنفسك. راجعه مع الوصفة.",
       "edit": "تعديل"
+    },
+    "verification": {
+      "unverified": "لم يراجعه صيدلي",
+      "verified": "راجعه صيدلي",
+      "unverifiedBody": "نُسخ من مستندك وأكّدته بنفسك. لم يراجعه صيدلي بعد.",
+      "verifiedBody": "راجع صيدلي هذا مع المستند."
     }
   },
   "charts": {

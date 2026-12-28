@@ -71,14 +71,24 @@ export type MedicineItem = z.infer<typeof itemSchema>;
 export type Prescription = z.infer<typeof prescriptionSchema>;
 export type ServerDose = z.infer<typeof doseSchema>;
 
+export type VerificationStatus = Prescription['verification_status'];
+export type PrescriptionSource = Prescription['source'];
+
 export type MedicineEntry = {
   prescriptionId: string;
+  source: PrescriptionSource;
+  verificationStatus: VerificationStatus;
   item: MedicineItem;
 };
 
 export const flattenMedicines = (prescriptions: Prescription[]): MedicineEntry[] =>
   prescriptions.flatMap((prescription) =>
-    prescription.items.map((item) => ({ prescriptionId: prescription.id, item })),
+    prescription.items.map((item) => ({
+      prescriptionId: prescription.id,
+      source: prescription.source,
+      verificationStatus: prescription.verification_status,
+      item,
+    })),
   );
 
 export const normalizeTime = (value: string): string | null => {

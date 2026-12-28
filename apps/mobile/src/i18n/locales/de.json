@@ -494,6 +494,12 @@
       "durationLabel": "Tage: {{count}}",
       "source": "Von Ihnen eingegeben. Vergleichen Sie es mit dem Rezept.",
       "edit": "Bearbeiten"
+    },
+    "verification": {
+      "unverified": "Nicht von Apotheke geprüft",
+      "verified": "Von Apotheke geprüft",
+      "unverifiedBody": "Aus Ihrem Dokument übernommen und von Ihnen bestätigt. Eine Apotheke hat es noch nicht geprüft.",
+      "verifiedBody": "Eine Apotheke hat dies mit dem Dokument verglichen."
     }
   },
   "charts": {

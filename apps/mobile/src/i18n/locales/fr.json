@@ -494,6 +494,12 @@
       "durationLabel": "Jours : {{count}}",
       "source": "Saisi par vous. Vérifiez-le avec l'ordonnance.",
       "edit": "Modifier"
+    },
+    "verification": {
+      "unverified": "Non vérifié par un pharmacien",
+      "verified": "Vérifié par un pharmacien",
+      "unverifiedBody": "Copié depuis votre document et confirmé par vous. Un pharmacien ne l'a pas encore vérifié.",
+      "verifiedBody": "Un pharmacien a vérifié ceci avec le document."
     }
   },
   "charts": {

@@ -494,6 +494,12 @@
       "durationLabel": "Días: {{count}}",
       "source": "Lo escribiste tú. Compruébalo con la receta.",
       "edit": "Editar"
+    },
+    "verification": {
+      "unverified": "Sin revisar por farmacéutico",
+      "verified": "Revisado por farmacéutico",
+      "unverifiedBody": "Copiado de tu documento y confirmado por ti. Un farmacéutico aún no lo ha revisado.",
+      "verifiedBody": "Un farmacéutico lo ha comprobado con el documento."
     }
   },
   "charts": {

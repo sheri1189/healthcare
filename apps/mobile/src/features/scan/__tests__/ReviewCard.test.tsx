@@ -38,6 +38,7 @@ describe('ReviewCard', () => {
     expect(await findByDisplayValue('Examplefen')).toBeTruthy();
     expect(queryByDisplayValue('200 mg')).toBeNull();
     expect(await findByText('Some details could not be read. Fill them in from the paper.')).toBeTruthy();
+    expect(await findByText('Not pharmacist-checked')).toBeTruthy();
   });
 
   it('does not confirm until every field is confirmed against the paper', async () => {

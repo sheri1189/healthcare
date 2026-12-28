@@ -27,6 +27,7 @@ import { getLocalStore } from '@/features/medicines/store';
 import type { LocalDoseLog } from '@/features/medicines/localStore';
 import { buildDoses } from '@/features/medicines/useTodayDoses';
 import { ReadAloud } from '@/features/speech/ReadAloud';
+import { VerificationBadge } from '@/features/medicines/VerificationBadge';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useFormat } from '@/i18n/format';
 import { spacing } from '@/theme/tokens';
@@ -137,8 +138,25 @@ export default function MedicineScreen() {
                   </Text>
                   {item.strength ? <Text tone="secondary">{item.strength}</Text> : null}
                 </View>
-                {stopped ? <Badge tone="neutral" label={t('medicines.detail.stoppedBadge')} /> : null}
+                <View style={styles.badges}>
+                  <VerificationBadge
+                    source={entry.source}
+                    verificationStatus={entry.verificationStatus}
+                  />
+                  {stopped ? (
+                    <Badge tone="neutral" label={t('medicines.detail.stoppedBadge')} />
+                  ) : null}
+                </View>
               </View>
+              {entry.source === 'ai' ? (
+                <Text variant="small" tone="secondary">
+                  {t(
+                    entry.verificationStatus === 'verified'
+                      ? 'medicines.verification.verifiedBody'
+                      : 'medicines.verification.unverifiedBody',
+                  )}
+                </Text>
+              ) : null}
               <Text weight="semibold">{t('medicines.detail.scheduleTitle')}</Text>
               <Text>{describeSchedule(item, t)}</Text>
               {item.timing ? <Text tone="secondary">{t(`medicines.timing.${item.timing}`)}</Text> : null}
@@ -247,6 +265,7 @@ export default function MedicineScreen() {
 }
 
 const styles = StyleSheet.create({
+  badges: { alignItems: 'flex-end', gap: spacing.xs },
   list: {
     gap: spacing.md,
   },
