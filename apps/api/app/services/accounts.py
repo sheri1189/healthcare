@@ -16,6 +16,7 @@ from app.models.consent import Consent
 from app.models.document import Document
 from app.models.extraction import Extraction
 from app.models.followup import Followup
+from app.models.job import Job
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
 from app.models.user import User
@@ -31,7 +32,7 @@ from app.services.storage import FileStore
 
 logger = logging.getLogger("shifora.accounts")
 
-EXPORT_VERSION = 1
+EXPORT_VERSION = 2
 
 
 class AuthAdmin(Protocol):
@@ -159,6 +160,28 @@ async def export_account(session: AsyncSession, user: User, email: str | None) -
         .scalars()
         .all()
     )
+    received_grants = (
+        (
+            await session.execute(
+                select(ProfileAccess)
+                .where(ProfileAccess.grantee_user_id == user.id)
+                .order_by(ProfileAccess.created_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    received_alerts = (
+        (
+            await session.execute(
+                select(CaregiverAlert)
+                .where(CaregiverAlert.grantee_user_id == user.id)
+                .order_by(CaregiverAlert.due_at)
+            )
+        )
+        .scalars()
+        .all()
+    )
     payload: dict[str, Any] = {
         "export_version": EXPORT_VERSION,
         "exported_at": datetime.now(UTC),
@@ -198,6 +221,26 @@ async def export_account(session: AsyncSession, user: User, email: str | None) -
                 "revoked_at": item.revoked_at,
             }
             for item in grants
+        ],
+        "shared_with_me": [
+            {
+                "profile_id": item.profile_id,
+                "scope": item.scope,
+                "created_at": item.created_at,
+                "expires_at": item.expires_at,
+                "revoked_at": item.revoked_at,
+            }
+            for item in received_grants
+        ],
+        "received_caregiver_alerts": [
+            {
+                "profile_id": item.profile_id,
+                "kind": item.kind,
+                "due_at": aware(item.due_at),
+                "seen_at": item.seen_at,
+                "created_at": item.created_at,
+            }
+            for item in received_alerts
         ],
         "ai_extractions": [
             {
@@ -249,6 +292,20 @@ async def erase_account(
     await session.execute(delete(CaregiverAlert).where(CaregiverAlert.grantee_user_id == user.id))
     await session.execute(delete(ProfileAccess).where(ProfileAccess.profile_id.in_(profile_ids)))
     await session.execute(delete(ProfileAccess).where(ProfileAccess.grantee_user_id == user.id))
+    extraction_ids = {
+        str(value)
+        for value in (
+            await session.execute(select(Extraction.id).where(Extraction.user_id == user.id))
+        )
+        .scalars()
+        .all()
+    }
+    if extraction_ids:
+        jobs = (await session.execute(select(Job))).scalars().all()
+        for job in jobs:
+            if str(job.payload.get("extraction_id")) in extraction_ids:
+                await session.delete(job)
+        await session.flush()
     await session.execute(delete(Extraction).where(Extraction.user_id == user.id))
     await session.execute(delete(Followup).where(Followup.profile_id.in_(profile_ids)))
     await session.execute(delete(DoseLog).where(DoseLog.schedule_id.in_(schedule_ids)))

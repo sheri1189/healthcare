@@ -4,7 +4,7 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, File, Form, Query, Request, Response, UploadFile
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -14,6 +14,8 @@ from app.core.permissions import get_current_user
 from app.core.ratelimit import upload_limiter
 from app.models.consent import Consent
 from app.models.document import Document
+from app.models.extraction import Extraction
+from app.models.job import Job
 from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.document import DocumentDetail, DocumentResponse, DocumentType
@@ -159,6 +161,23 @@ async def delete_document(
     store: Annotated[FileStore, Depends(get_file_store)],
 ) -> Response:
     document = await _get_owned_document(session, user.id, document_id)
+    extraction_ids = {
+        str(value)
+        for value in (
+            await session.execute(
+                select(Extraction.id).where(Extraction.document_id == document.id)
+            )
+        )
+        .scalars()
+        .all()
+    }
+    if extraction_ids:
+        jobs = (await session.execute(select(Job))).scalars().all()
+        for job in jobs:
+            if str(job.payload.get("extraction_id")) in extraction_ids:
+                await session.delete(job)
+        await session.flush()
+        await session.execute(delete(Extraction).where(Extraction.document_id == document.id))
     document.deleted_at = datetime.now(UTC)
     record_audit(session, request, user.id, "document.delete", "document", document.id)
     await session.commit()

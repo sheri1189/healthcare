@@ -490,3 +490,28 @@ async def test_stuck_running_job_at_max_attempts_fails(
         assert job.status == "failed"
         assert extraction.status == "failed"
         assert extraction.error == "job_lease_expired"
+
+
+async def test_document_delete_purges_extraction_and_job(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    mock: MockExtractor,
+    session_factory: async_sessionmaker[AsyncSession],
+    file_store: MemoryFileStore,
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = await from_sample(client, headers, profile_id)
+    await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    await run_jobs(session_factory, mock, file_store)
+    assert (
+        await client.delete(f"/api/v1/documents/{document['id']}", headers=headers)
+    ).status_code == 204
+    async with session_factory() as session:
+        from sqlalchemy import func
+
+        assert (
+            await session.execute(select(func.count()).select_from(Extraction))
+        ).scalar_one() == 0
+        assert (await session.execute(select(func.count()).select_from(Job))).scalar_one() == 0

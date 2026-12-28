@@ -175,6 +175,9 @@ async def update_item(
     schedule.end_date = end_date_for(start, fields.duration_days)
     if active is not None:
         schedule.active = active
+    item.confirmed_at = datetime.now(UTC)
+    if prescription.source == "ai":
+        prescription.verification_status = "unverified"
     record_audit(session, request, user.id, "prescription.update", "prescription", prescription.id)
     await session.commit()
     return (await load_prescriptions(session, [prescription.id]))[0]

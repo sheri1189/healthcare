@@ -142,3 +142,80 @@ async def test_failed_auth_deletion_keeps_data(
     body = (await client.get("/api/v1/me/export", headers=headers)).json()
     assert len(body["vitals"]) == 1
     assert bearer(make_token(user_a))["Authorization"].startswith("Bearer ")
+
+
+async def test_export_and_delete_cover_extractions_grants_alerts_and_jobs(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    user_b: UUID,
+    session_factory: async_sessionmaker[AsyncSession],
+) -> None:
+    from datetime import UTC, datetime
+
+    from app.models.access import CaregiverAlert, ProfileAccess
+    from app.models.document import Document
+    from app.models.extraction import Extraction
+    from app.models.job import Job
+    from app.models.medicine import DoseSchedule
+
+    headers_a, profile_a = await onboard(client, make_token, user_a)
+    headers_b, profile_b = await onboard(client, make_token, user_b)
+    await populate(client, headers_a, profile_a)
+    await create(client, headers_b, profile_b)
+    async with session_factory() as session:
+        document = (
+            await session.execute(select(Document).where(Document.profile_id == UUID(profile_a)))
+        ).scalar_one()
+        extraction = Extraction(
+            document_id=document.id,
+            user_id=user_a,
+            file_hash=document.file_hash,
+            provider="mock",
+            model="mock",
+            status="done",
+            cached=False,
+            result_json={"items": []},
+        )
+        session.add(extraction)
+        await session.flush()
+        session.add(
+            Job(
+                type="extract_document",
+                payload={"extraction_id": str(extraction.id)},
+                run_at=datetime.now(UTC),
+                status="done",
+            )
+        )
+        schedule = (await session.execute(select(DoseSchedule))).scalars().first()
+        assert schedule is not None
+        session.add(ProfileAccess(profile_id=UUID(profile_b), grantee_user_id=user_a, scope="view"))
+        session.add(
+            CaregiverAlert(
+                profile_id=UUID(profile_b),
+                grantee_user_id=user_a,
+                schedule_id=schedule.id,
+                due_at=datetime.now(UTC),
+                kind="missed",
+            )
+        )
+        await session.commit()
+    body = (await client.get("/api/v1/me/export", headers=headers_a)).json()
+    assert body["export_version"] == 2
+    assert len(body["ai_extractions"]) == 1
+    assert len(body["shared_with_me"]) == 1
+    assert body["shared_with_me"][0]["profile_id"] == profile_b
+    assert len(body["received_caregiver_alerts"]) == 1
+    assert body["received_caregiver_alerts"][0]["kind"] == "missed"
+    assert (await client.delete("/api/v1/me", headers=headers_a)).status_code == 204
+    async with session_factory() as session:
+        for model, condition in (
+            (Extraction, Extraction.user_id == user_a),
+            (ProfileAccess, ProfileAccess.grantee_user_id == user_a),
+            (CaregiverAlert, CaregiverAlert.grantee_user_id == user_a),
+        ):
+            count = (
+                await session.execute(select(func.count()).select_from(model).where(condition))
+            ).scalar_one()
+            assert count == 0
+        assert (await session.execute(select(func.count()).select_from(Job))).scalar_one() == 0

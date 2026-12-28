@@ -323,3 +323,35 @@ async def test_dose_range_is_limited(
     )
     assert response.status_code == 422
     assert response.json()["code"] == "invalid_range"
+
+
+async def test_item_edit_resets_ai_verification(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    session_factory: object,
+) -> None:
+    from sqlalchemy import update
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+
+    from app.models.medicine import Prescription
+
+    headers, profile_id = await onboard(client, make_token, user_a)
+    created = await create(client, headers, profile_id)
+    assert isinstance(session_factory, async_sessionmaker)
+    async with session_factory() as session:
+        await session.execute(
+            update(Prescription)
+            .where(Prescription.id == UUID(str(created["id"])))
+            .values(source="ai", verification_status="verified")
+        )
+        await session.commit()
+    item_id = created["items"][0]["id"]  # type: ignore[index]
+    response = await client.patch(
+        f"/api/v1/prescriptions/{created['id']}/items/{item_id}",
+        json={"name": "Renamed"},
+        headers=headers,
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["verification_status"] == "unverified"
+    assert response.json()["items"][0]["confirmed_at"] is not None
