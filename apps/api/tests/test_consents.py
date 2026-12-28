@@ -98,3 +98,53 @@ async def test_unknown_consent_type_is_rejected(
     headers = await onboard(client, make_token, user_a)
     response = await client.post("/api/v1/consents", json={"type": "marketing"}, headers=headers)
     assert response.status_code == 422
+
+
+async def test_revoke_share_record_revokes_active_grants(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID, user_b: UUID
+) -> None:
+    from tests.test_caregivers import link
+
+    owner, profile_id, caregiver, _ = await link(client, make_token, user_a, user_b)
+    assert (await client.get("/api/v1/access/shared", headers=caregiver)).json()
+    consents = (await client.get("/api/v1/consents", headers=owner)).json()["items"]
+    share = next(item for item in consents if item["type"] == "share_record")
+    assert (
+        await client.delete(f"/api/v1/consents/{share['id']}", headers=owner)
+    ).status_code == 204
+    assert (await client.get("/api/v1/access/shared", headers=caregiver)).json() == []
+    listing = await client.get(f"/api/v1/prescriptions?profile_id={profile_id}", headers=caregiver)
+    assert listing.status_code == 404
+
+
+async def test_revoke_ai_consent_cancels_pending_extraction_jobs(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    session_factory: object,
+) -> None:
+    from sqlalchemy import select
+    from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+    from app.models.extraction import Extraction
+    from app.models.job import Job
+    from tests.test_documents import onboard as doc_onboard
+    from tests.test_extraction import from_sample, grant_ai
+
+    headers, profile_id = await doc_onboard(client, make_token, user_a)
+    await grant_ai(client, headers)
+    document = await from_sample(client, headers, profile_id)
+    await client.post(f"/api/v1/documents/{document['id']}/extract", headers=headers)
+    consents = (await client.get("/api/v1/consents", headers=headers)).json()["items"]
+    ai = next(item for item in consents if item["type"] == "ai_extraction")
+    assert (await client.delete(f"/api/v1/consents/{ai['id']}", headers=headers)).status_code == 204
+    factory = session_factory
+    assert isinstance(factory, async_sessionmaker)
+    async with factory() as session:
+        assert isinstance(session, AsyncSession)
+        job = (await session.execute(select(Job))).scalar_one()
+        extraction = (await session.execute(select(Extraction))).scalar_one()
+        assert job.status == "failed"
+        assert job.last_error == "consent_required"
+        assert extraction.status == "failed"
+        assert extraction.error == "consent_required"

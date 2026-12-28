@@ -9,7 +9,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.models.access import ProfileAccess
 from app.models.consent import Consent
+from app.models.extraction import Extraction
+from app.models.job import Job
+from app.models.profile import Profile
 from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.consent import ConsentCreate, ConsentResponse
@@ -106,7 +110,57 @@ async def revoke_consent(
     if consent is None or consent.user_id != user.id:
         raise ApiError(404, "consent_not_found", "This consent does not exist")
     if consent.revoked_at is None:
-        consent.revoked_at = datetime.now(UTC)
+        now = datetime.now(UTC)
+        consent.revoked_at = now
+        if consent.type == "share_record":
+            profile_ids = select(Profile.id).where(Profile.owner_user_id == user.id)
+            if consent.profile_id is not None:
+                profile_ids = profile_ids.where(Profile.id == consent.profile_id)
+            grants = (
+                (
+                    await session.execute(
+                        select(ProfileAccess).where(
+                            ProfileAccess.profile_id.in_(profile_ids),
+                            ProfileAccess.revoked_at.is_(None),
+                        )
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            for grant in grants:
+                grant.revoked_at = now
+                grant.invite_hash = None
+        if consent.type == "ai_extraction":
+            pending = (
+                (
+                    await session.execute(
+                        select(Extraction).where(
+                            Extraction.user_id == user.id, Extraction.status == "pending"
+                        )
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            pending_ids = {str(item.id) for item in pending}
+            for item in pending:
+                item.status = "failed"
+                item.error = "consent_required"
+            if pending_ids:
+                jobs = (
+                    (
+                        await session.execute(
+                            select(Job).where(Job.status.in_(("pending", "running")))
+                        )
+                    )
+                    .scalars()
+                    .all()
+                )
+                for job in jobs:
+                    if str(job.payload.get("extraction_id")) in pending_ids:
+                        job.status = "failed"
+                        job.last_error = "consent_required"
         record_audit(session, request, user.id, "consent.revoke", "consent", consent.id)
         await session.commit()
     return Response(status_code=204)
