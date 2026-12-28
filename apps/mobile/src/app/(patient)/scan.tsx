@@ -9,6 +9,7 @@ import {
   Button,
   Card,
   ConsentDialog,
+  EmptyState,
   ErrorState,
   Reveal,
   Screen,
@@ -29,10 +30,13 @@ import {
   useRequestExtraction,
   useSamples,
 } from '@/features/scan/api';
+import { POLL_TIMEOUT_MS } from '@/features/scan/schema';
 import { ApiError } from '@/lib/api';
 import { useNetwork } from '@/lib/useNetwork';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+
+const clockNow = (): number => Date.now();
 
 const errorKey = (caught: unknown): string => {
   if (caught instanceof ApiError) {
@@ -67,7 +71,7 @@ export default function ScanScreen() {
   const toast = useToast();
   const { colors } = useTheme();
   const { isOffline } = useNetwork();
-  const { profile } = useActiveProfile();
+  const { profile, isPending: profilesPending } = useActiveProfile();
   const consents = useConsents();
   const grant = useGrantConsent();
   const samples = useSamples();
@@ -78,11 +82,17 @@ export default function ScanScreen() {
   const [pending, setPending] = useState<(() => Promise<void>) | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isBlurry, setIsBlurry] = useState(false);
+  const [lastSource, setLastSource] = useState<'camera' | 'gallery'>('camera');
+  const [pollStartedAt, setPollStartedAt] = useState<number | null>(null);
+  const [nowMs, setNowMs] = useState(clockNow);
   const extraction = useExtraction(documentId ?? undefined);
 
-  const hasConsent = Boolean(
-    consents.data?.some((item) => item.type === 'ai_extraction' && item.profile_id === null),
+  const granted = (type: string) =>
+    Boolean(consents.data?.some((item) => item.type === type && item.profile_id === null));
+  const missingConsents = (['upload_documents', 'ai_extraction'] as const).filter(
+    (type) => !granted(type),
   );
+  const hasConsent = missingConsents.length === 0;
   const status = extraction.data?.status;
 
   useEffect(() => {
@@ -91,11 +101,25 @@ export default function ScanScreen() {
     }
   }, [documentId, status, router]);
 
+  useEffect(() => {
+    if (!documentId || status !== 'pending') {
+      return;
+    }
+    const timer = setInterval(() => setNowMs(clockNow()), 5000);
+    return () => clearInterval(timer);
+  }, [documentId, status]);
+
+  const stuck =
+    documentId !== null &&
+    status === 'pending' &&
+    pollStartedAt !== null &&
+    nowMs - pollStartedAt > POLL_TIMEOUT_MS;
+
   const busy =
     upload.isPending ||
     fromSample.isPending ||
     requestExtraction.isPending ||
-    (documentId !== null && status !== 'failed' && !extraction.isError);
+    (documentId !== null && status !== 'failed' && !extraction.isError && !stuck);
 
   const begin = async (create: () => Promise<string>) => {
     setMessage(null);
@@ -104,6 +128,9 @@ export default function ScanScreen() {
     try {
       const id = await create();
       await requestExtraction.mutateAsync(id);
+      const startedAt = clockNow();
+      setPollStartedAt(startedAt);
+      setNowMs(startedAt);
       setDocumentId(id);
     } catch (caught) {
       setIsBlurry(caught instanceof ApiError && caught.code === 'blurry_image');
@@ -152,7 +179,8 @@ export default function ScanScreen() {
     );
   };
 
-  const run = async (pick: () => Promise<PickResult>) => {
+  const run = async (pick: () => Promise<PickResult>, source: 'camera' | 'gallery') => {
+    setLastSource(source);
     const result = await pick();
     if (result.status === 'denied') {
       toast.show(
@@ -173,7 +201,9 @@ export default function ScanScreen() {
       return;
     }
     try {
-      await grant.mutateAsync('ai_extraction');
+      for (const type of missingConsents) {
+        await grant.mutateAsync(type);
+      }
     } catch {
       toast.show(t('consents.updateError'), 'danger');
       return;
@@ -181,8 +211,24 @@ export default function ScanScreen() {
     await action();
   };
 
-  const canStart = Boolean(profile) && !isOffline && !busy;
+  const canStart = Boolean(profile) && !isOffline && !busy && !consents.isPending && !consents.isError;
   const failed = status === 'failed' || extraction.isError;
+
+  const retryExtraction = async () => {
+    if (!documentId) {
+      return;
+    }
+    setMessage(null);
+    try {
+      await requestExtraction.mutateAsync(documentId);
+      const startedAt = clockNow();
+      setPollStartedAt(startedAt);
+      setNowMs(startedAt);
+      await extraction.refetch();
+    } catch (caught) {
+      setMessage(t(errorKey(caught)));
+    }
+  };
 
   const renderStatus = () => {
     if (busy && documentId) {
@@ -198,15 +244,12 @@ export default function ScanScreen() {
         </Card>
       );
     }
-    if (failed) {
+    if (failed || stuck) {
       return (
         <ErrorState
-          title={t('scan.failedTitle')}
-          message={t('scan.failedMessage')}
-          onRetry={() => {
-            setDocumentId(null);
-            setMessage(null);
-          }}
+          title={t(stuck ? 'scan.stuckTitle' : 'scan.failedTitle')}
+          message={t(stuck ? 'scan.stuckMessage' : 'scan.failedMessage')}
+          onRetry={() => void retryExtraction()}
           retryLabel={t('scan.tryAgain')}
         />
       );
@@ -219,7 +262,16 @@ export default function ScanScreen() {
       return <SkeletonRow />;
     }
     if (samples.isError || !samples.data) {
-      return <Text tone="secondary">{t('scan.samplesError')}</Text>;
+      return (
+        <ErrorState
+          title={t('scan.samplesError')}
+          message={t('scan.samplesErrorMessage')}
+          onRetry={() => void samples.refetch()}
+        />
+      );
+    }
+    if (samples.data.length === 0) {
+      return <EmptyState title={t('scan.samplesEmptyTitle')} message={t('scan.samplesEmptyMessage')} />;
     }
     return samples.data.map((sample) => (
       <Button
@@ -245,6 +297,23 @@ export default function ScanScreen() {
       }
     >
       <ProfileSwitcher />
+      {!profile && !profilesPending ? (
+        <Card>
+          <EmptyState
+            title={t('scan.noProfileTitle')}
+            message={t('scan.noProfileMessage')}
+            actionLabel={t('scan.openFamily')}
+            onAction={() => router.push('/family')}
+          />
+        </Card>
+      ) : null}
+      {consents.isError ? (
+        <ErrorState
+          title={t('scan.consentLoadErrorTitle')}
+          message={t('scan.consentLoadErrorMessage')}
+          onRetry={() => void consents.refetch()}
+        />
+      ) : null}
       {isOffline ? (
         <ErrorState offline title={t('scan.offlineTitle')} message={t('scan.offlineMessage')} />
       ) : null}
@@ -262,23 +331,25 @@ export default function ScanScreen() {
             icon={Camera}
             size="lg"
             disabled={!canStart}
-            onPress={() => void run(takePhoto)}
+            onPress={() => void run(takePhoto, 'camera')}
           />
           <Button
             label={t('documents.gallery')}
             icon={Images}
             variant="secondary"
             disabled={!canStart}
-            onPress={() => void run(choosePhoto)}
+            onPress={() => void run(choosePhoto, 'gallery')}
           />
           {message ? (
             <View style={styles.message} accessibilityLiveRegion="polite">
               <Text style={{ color: colors.danger }}>{message}</Text>
               {isBlurry ? (
                 <Button
-                  label={t('scan.retake')}
-                  icon={Camera}
-                  onPress={() => void run(takePhoto)}
+                  label={t(lastSource === 'camera' ? 'scan.retake' : 'scan.chooseAgain')}
+                  icon={lastSource === 'camera' ? Camera : Images}
+                  onPress={() =>
+                    void run(lastSource === 'camera' ? takePhoto : choosePhoto, lastSource)
+                  }
                 />
               ) : null}
               <Button
@@ -313,8 +384,8 @@ export default function ScanScreen() {
       </Reveal>
       <ConsentDialog
         visible={pending !== null}
-        title={t('consents.ai_extraction.title')}
-        body={t('consents.ai_extraction.body')}
+        title={t('scan.consentTitle')}
+        body={missingConsents.map((type) => t(`consents.${type}.body`)).join('\n\n')}
         acceptLabel={t('scan.consentAllow')}
         declineLabel={t('common.cancel')}
         onAccept={() => void onConsent()}

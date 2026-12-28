@@ -317,8 +317,8 @@
       "body": "Shifora, belgelerimin fotoğraf ve dosyalarını tekrar görebilmem için özel depolamada saklayabilir."
     },
     "share_record": {
-      "title": "Kayıt paylaşma",
-      "body": "Seçtiğim biriyle bir kaydı paylaşmak için süreli bağlantılar oluşturabilirim."
+      "title": "Bir bakıcıyla paylaş",
+      "body": "Seçtiğim bir bakıcıyı bu profilin ilaçlarını, doz durumunu ve uyumu görmesi için davet edebilirim. Belgeler, yaşamsal değerler ve acil durum ayrıntıları gizli kalır. Erişimini istediğim zaman kaldırabilirim."
     },
     "caregiver_alerts": {
       "title": "Aile uyarıları",
@@ -754,7 +754,19 @@
       "savedBody": "Hatırlatıcılarınız ayarlandı. Her ilacı dinleyin veya büyük yazıyı okuyun ve kâğıtla karşılaştırın.",
       "done": "Bitti"
     },
-    "retake": "Fotoğrafı tekrar çekin"
+    "retake": "Fotoğrafı tekrar çekin",
+    "consentTitle": "Bu belgeyi yükle ve oku",
+    "chooseAgain": "Başka bir fotoğraf seç",
+    "stuckTitle": "Bu çok uzun sürüyor",
+    "stuckMessage": "Okuma bitmedi. Tekrar deneyebilir veya ilaçları elle ekleyebilirsiniz. Henüz hiçbir şey kaydedilmedi.",
+    "samplesErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "samplesEmptyTitle": "Şu anda örnek yok",
+    "samplesEmptyMessage": "Şu anda denenecek örnek reçete yok. İlaçları yine de elle ekleyebilirsiniz.",
+    "noProfileTitle": "Henüz profil yok",
+    "noProfileMessage": "Önce bir aile profili ekleyin, sonra reçete taramak için geri dönün.",
+    "openFamily": "Aileyi aç",
+    "consentLoadErrorTitle": "İzinleriniz yüklenemedi",
+    "consentLoadErrorMessage": "İzinleriniz yüklenene kadar tarama duraklatıldı. Bağlantınızı kontrol edip tekrar deneyin."
   },
   "speech": {
     "title": "Sesli oku",
@@ -833,7 +845,7 @@
     "shareCode": "Kodu paylaş",
     "shareMessage": "Shifora davet kodun: {{code}}",
     "consentTitle": "Bakım verenle paylaş",
-    "consentBody": "Davet ettiğin kişi bu profilin ilaçlarını ve doz durumunu görecek. Onu istediğin zaman kaldırabilirsin.",
+    "consentBody": "Davet ettiğiniz kişi bu profilin ilaçlarını, doz durumunu ve uyumu görür. Belgeler, yaşamsal değerler ve acil durum ayrıntıları gizli kalır. Kaçırılan doz uyarıları ayrı Aile uyarıları iznini gerektirir. Kişiyi istediğiniz zaman kaldırabilirsiniz.",
     "consentAllow": "İzin ver ve devam et",
     "alertsConsentHint": "Bakım verenlerin kaçan doz uyarılarını alması için Gizlilik ve izinler bölümünde aile uyarılarını aç.",
     "openConsents": "Gizlilik ayarlarını aç",

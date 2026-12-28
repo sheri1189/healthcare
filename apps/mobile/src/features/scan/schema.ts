@@ -53,6 +53,7 @@ export type Sample = z.infer<typeof sampleSchema>;
 export type DuplicateCheck = z.infer<typeof duplicateCheckSchema>;
 
 export const POLL_INTERVAL_MS = 2000;
+export const POLL_TIMEOUT_MS = 60_000;
 
 export const toReviewFormValues = (item: ExtractedItem): MedicineFormValues => {
   const timing = TIMINGS.find((value) => value === item.timing?.trim().toLowerCase().replace(/[\s-]+/g, '_'));

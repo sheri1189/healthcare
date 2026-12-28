@@ -317,8 +317,8 @@
       "body": "Shifora darf Fotos und Dateien meiner Dokumente in einem privaten Speicher ablegen, damit ich sie wieder ansehen kann."
     },
     "share_record": {
-      "title": "Akten teilen",
-      "body": "Ich darf zeitlich begrenzte Links erstellen, um eine Akte mit einer von mir gewählten Person zu teilen."
+      "title": "Mit einer Betreuungsperson teilen",
+      "body": "Ich darf eine von mir gewählte Betreuungsperson einladen, die Medikamente, den Einnahmestatus und die Therapietreue dieses Profils zu sehen. Dokumente, Vitalwerte und Notfalldetails bleiben privat. Ich kann ihren Zugang jederzeit entfernen."
     },
     "caregiver_alerts": {
       "title": "Familienbenachrichtigungen",
@@ -754,7 +754,19 @@
       "savedBody": "Ihre Erinnerungen sind eingestellt. Hören Sie jedes Medikament an oder lesen Sie den großen Text und vergleichen Sie ihn mit dem Papier.",
       "done": "Fertig"
     },
-    "retake": "Foto erneut machen"
+    "retake": "Foto erneut machen",
+    "consentTitle": "Dieses Dokument hochladen und lesen",
+    "chooseAgain": "Ein anderes Foto wählen",
+    "stuckTitle": "Das dauert zu lange",
+    "stuckMessage": "Das Lesen ist nicht fertig geworden. Sie können es erneut versuchen oder die Medikamente von Hand hinzufügen. Es wurde noch nichts gespeichert.",
+    "samplesErrorMessage": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "samplesEmptyTitle": "Zurzeit keine Beispiele",
+    "samplesEmptyMessage": "Es gibt im Moment keine Beispielrezepte zum Ausprobieren. Sie können Medikamente weiterhin von Hand hinzufügen.",
+    "noProfileTitle": "Noch kein Profil",
+    "noProfileMessage": "Fügen Sie zuerst ein Familienprofil hinzu und kommen Sie dann zum Scannen eines Rezepts zurück.",
+    "openFamily": "Familie öffnen",
+    "consentLoadErrorTitle": "Ihre Berechtigungen konnten nicht geladen werden",
+    "consentLoadErrorMessage": "Das Scannen ist pausiert, bis Ihre Berechtigungen geladen sind. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   },
   "speech": {
     "title": "Vorlesen",
@@ -833,7 +845,7 @@
     "shareCode": "Code teilen",
     "shareMessage": "Dein Shifora-Einladungscode: {{code}}",
     "consentTitle": "Mit Betreuenden teilen",
-    "consentBody": "Die eingeladene Person sieht Medikamente und Einnahmestatus dieses Profils. Du kannst sie jederzeit entfernen.",
+    "consentBody": "Die eingeladene Person sieht Medikamente, Einnahmestatus und Therapietreue für dieses Profil. Dokumente, Vitalwerte und Notfalldetails bleiben privat. Hinweise zu verpassten Dosen brauchen die separate Berechtigung Familienhinweise. Sie können die Person jederzeit entfernen.",
     "consentAllow": "Erlauben und fortfahren",
     "alertsConsentHint": "Damit Betreuende Meldungen zu versäumten Einnahmen erhalten, aktiviere Familienmeldungen unter Datenschutz und Einwilligungen.",
     "openConsents": "Datenschutz öffnen",

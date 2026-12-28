@@ -317,8 +317,8 @@
       "body": "Shifora peut conserver des photos et fichiers de mes documents dans un espace privé pour que je puisse les revoir."
     },
     "share_record": {
-      "title": "Partager des dossiers",
-      "body": "Je peux créer des liens limités dans le temps pour partager un dossier avec la personne de mon choix."
+      "title": "Partager avec un aidant",
+      "body": "Je peux inviter un aidant de mon choix à voir les médicaments, l'état des doses et l'observance de ce profil. Les documents, les constantes et les détails d'urgence restent privés. Je peux retirer son accès à tout moment."
     },
     "caregiver_alerts": {
       "title": "Alertes famille",
@@ -754,7 +754,19 @@
       "savedBody": "Vos rappels sont réglés. Écoutez chaque médicament, ou lisez le grand texte, et comparez-le avec le papier.",
       "done": "Terminé"
     },
-    "retake": "Reprendre la photo"
+    "retake": "Reprendre la photo",
+    "consentTitle": "Envoyer et lire ce document",
+    "chooseAgain": "Choisir une autre photo",
+    "stuckTitle": "Cela prend trop de temps",
+    "stuckMessage": "La lecture n'est pas terminée. Vous pouvez réessayer ou ajouter les médicaments à la main. Rien n'a encore été enregistré.",
+    "samplesErrorMessage": "Vérifiez votre connexion et réessayez.",
+    "samplesEmptyTitle": "Aucun exemple pour le moment",
+    "samplesEmptyMessage": "Il n'y a pas d'ordonnance d'exemple à essayer pour le moment. Vous pouvez toujours ajouter des médicaments à la main.",
+    "noProfileTitle": "Pas encore de profil",
+    "noProfileMessage": "Ajoutez d'abord un profil familial, puis revenez scanner une ordonnance.",
+    "openFamily": "Ouvrir la famille",
+    "consentLoadErrorTitle": "Impossible de charger vos autorisations",
+    "consentLoadErrorMessage": "La numérisation est en pause jusqu'au chargement de vos autorisations. Vérifiez votre connexion et réessayez."
   },
   "speech": {
     "title": "Lecture à voix haute",
@@ -833,7 +845,7 @@
     "shareCode": "Partager le code",
     "shareMessage": "Votre code d'invitation Shifora : {{code}}",
     "consentTitle": "Partager avec un aidant",
-    "consentBody": "La personne invitée verra les médicaments et l'état des prises de ce profil. Vous pouvez la retirer à tout moment.",
+    "consentBody": "La personne invitée verra les médicaments, l'état des doses et l'observance de ce profil. Les documents, les constantes et les détails d'urgence restent privés. Les alertes de dose manquée nécessitent l'autorisation séparée Alertes familiales. Vous pouvez la retirer à tout moment.",
     "consentAllow": "Autoriser et continuer",
     "alertsConsentHint": "Pour que les aidants reçoivent des alertes de prises manquées, activez les alertes familiales dans Confidentialité et consentements.",
     "openConsents": "Ouvrir la confidentialité",

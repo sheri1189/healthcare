@@ -317,8 +317,8 @@
       "body": "Shifora may store photos and files of my documents in private storage so I can see them again."
     },
     "share_record": {
-      "title": "Share records",
-      "body": "I may create time-limited links to share a record with someone I choose."
+      "title": "Share with a caregiver",
+      "body": "I may invite a caregiver I choose to see this profile's medicines, dose status and adherence. Documents, vitals and emergency details stay private. I can remove their access at any time."
     },
     "caregiver_alerts": {
       "title": "Family alerts",
@@ -754,7 +754,19 @@
       "savedBody": "Your reminders are set. Listen to each medicine, or read the large text, and compare it with the paper.",
       "done": "Done"
     },
-    "retake": "Take the photo again"
+    "retake": "Take the photo again",
+    "consentTitle": "Upload and read this document",
+    "chooseAgain": "Choose another photo",
+    "stuckTitle": "This is taking too long",
+    "stuckMessage": "Reading has not finished. You can try again, or add the medicines by hand. Nothing was saved yet.",
+    "samplesErrorMessage": "Check your connection and try again.",
+    "samplesEmptyTitle": "No samples right now",
+    "samplesEmptyMessage": "There are no sample prescriptions to try at the moment. You can still add medicines by hand.",
+    "noProfileTitle": "No profile yet",
+    "noProfileMessage": "Add a family profile first, then come back to scan a prescription.",
+    "openFamily": "Open family",
+    "consentLoadErrorTitle": "Could not load your permissions",
+    "consentLoadErrorMessage": "Scanning is paused until your permissions load. Check your connection and try again."
   },
   "speech": {
     "title": "Read aloud",
@@ -833,7 +845,7 @@
     "shareCode": "Share the code",
     "shareMessage": "Your Shifora invitation code: {{code}}",
     "consentTitle": "Share with a caregiver",
-    "consentBody": "The person you invite will see medicines and dose status for this profile. You can remove them at any time.",
+    "consentBody": "The person you invite will see medicines, dose status and adherence for this profile. Documents, vitals and emergency details stay private. Missed-dose alerts need the separate Family alerts permission. You can remove them at any time.",
     "consentAllow": "Allow and continue",
     "alertsConsentHint": "To let caregivers get missed-dose alerts, turn on Family alerts in Privacy and consents.",
     "openConsents": "Open privacy settings",
