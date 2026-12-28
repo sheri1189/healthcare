@@ -9,7 +9,7 @@ Status words: DONE, IN PROGRESS, TODO. A second column says whether the user has
 | 0 Foundation | DONE | CONFIRMED |
 | 0.5 UI and six languages | DONE | CONFIRMED |
 | 1 Patient core | DONE (code) | NOT TESTED ON PHONE |
-| 2 AI and follow-up | TODO | - |
+| 2 AI and follow-up | IN PROGRESS | NOT TESTED ON PHONE |
 | 3 Clinic and dentist | TODO | - |
 | 4 Network | TODO | - |
 | 5 Student | TODO | - |
@@ -41,14 +41,24 @@ Phase 1 is code complete but NOT confirmed on a phone, so it is not marked verif
 | Step | Scope | Status | Phone |
 |---|---|---|---|
 | P2-A AI backend | Migration 0007, DocumentExtractor (Gemini + Mock), JSON schema, hash cache, daily cap, jobs table + APScheduler retries, tier guard, sample documents | DONE | NOT TESTED ON PHONE |
-| P2-B Duplicate salt rule | Curated sample medicine table (migration 0008), rule-based check | DONE | NOT TESTED ON PHONE |
-| P2-C Scan, review and confirm | AI consent, sample picker, capture, extract, review beside image, confirm each medicine | DONE | NOT TESTED ON PHONE |
-| P2-D Read aloud | expo-speech templates in six languages, large-text fallback | DONE | NOT TESTED ON PHONE |
-| P2-E Follow-ups | Migration 0009, day 3, 7, 14 check-ins, local notification | DONE | NOT TESTED ON PHONE |
-| P2-F Caregivers | Migration 0010, profile access, in-app missed-dose and not-synced alerts | DONE | NOT TESTED ON PHONE |
-| P2-G Wrap-up | Export and delete cover new tables, Maestro flow, full checks, open risks | DONE | NOT TESTED ON PHONE |
+| P2-B Duplicate salt rule | Sample medicine table (migration 0008, 15 rows), rule-based check | IN PROGRESS | NOT TESTED ON PHONE |
+| P2-C Scan, review and confirm | AI consent, sample picker, capture, extract, review beside image, per-field confirmation enforced in app and API, unverified badge | IN PROGRESS | NOT TESTED ON PHONE |
+| P2-D Read aloud | expo-speech templates in six languages, large-text fallback, offered right after confirming scanned medicines | DONE (code) | NOT TESTED ON PHONE |
+| P2-E Follow-ups | Migration 0009, day 3, 7, 14 check-ins, local notification | IN PROGRESS | NOT TESTED ON PHONE |
+| P2-F Caregivers | Migration 0010, profile access, in-app missed-dose and not-synced alerts | IN PROGRESS | NOT TESTED ON PHONE |
+| P2-G Wrap-up | Export and delete cover new tables, Maestro flow, full checks, open risks | IN PROGRESS | NOT TESTED ON PHONE |
 
 Manual actions for Phase 2: review the current Gemini terms and get legal advice before any real use; set `GEMINI_API_KEY`, `GEMINI_MODEL` and `AI_PROVIDER` in `apps/api/.env`; `GEMINI_TIER=free` accepts only bundled samples.
+
+### Phase 2 open risks
+
+- Caregiver push alerts are not built. Missed-dose and not-synced alerts are in-app only, so a caregiver who does not open the app sees nothing. Remote push needs an Expo development build (section 20), a push-token table and a server sender, and the alert delay is still env-configured (default 60 minutes), not per-user configurable. Deferred by the owner on 2026-12-28; do not build until asked.
+- The duplicate-salt medicine list is a 15-row sample table, not a curated medicine database. Unknown medicines silently produce no alert, matching is exact-brand only, and combination salts are not covered. A real list needs a licensed or curated data source and a pharmacist-reviewed import process. Deferred by the owner on 2026-12-28; do not build until asked.
+- Blur check on capture (section 9.3 step 1) is not built yet. The mobile app has no image decoder among its direct dependencies, so this needs either a new package for on-device decoding or a server-side check with Pillow after upload and before extraction. Owner decision pending.
+- A follow-up answer of "worse" shows a contact-the-doctor prompt but does not inform a consented treating clinician; that depends on the Phase 3 clinician model.
+- The extraction worker does not re-check `GEMINI_TIER` or AI consent when a queued job runs, and a job stuck in `running` after a crash has no reclaim timeout.
+- Export and delete cover the Phase 2 tables, but seeded export/delete test coverage for extractions, profile access and caregiver alerts is thin, and `jobs` rows are not deleted with the account.
+- Phase 1 and Phase 2 are code-complete in places but neither is confirmed on a real phone.
 
 ## Phase 3: Clinic and dentist (TODO)
 - Screens: clinic setup, price list, booking, live token, queue, visit form, tooth chart, tooth detail, plan builder, analytics.
