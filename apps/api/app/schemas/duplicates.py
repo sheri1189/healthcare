@@ -19,3 +19,8 @@ class DuplicateAlert(BaseModel):
 class DuplicateCheckResponse(BaseModel):
     alerts: list[DuplicateAlert]
     data_source: str
+    unknown_names: list[str] = Field(default_factory=list)
+    message: str = (
+        "These medicines may contain the same salt. Please confirm with a pharmacist "
+        "before taking them together."
+    )

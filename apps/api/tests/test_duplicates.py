@@ -91,3 +91,47 @@ async def test_other_user_is_denied(
         headers=headers_b,
     )
     assert response.status_code == 404
+
+
+async def test_unknown_names_and_message_are_reported(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    body = await check(client, headers, profile_id, ["Fevrex", "Unknownol", "Unknownol"])
+    assert body["unknown_names"] == ["Unknownol"]
+    assert "pharmacist" in str(body["message"]).lower()
+    only_unknown = await check(client, headers, profile_id, ["Unknownol"])
+    assert only_unknown["data_source"] == "none"
+
+
+async def test_expired_and_future_schedules_are_ignored(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    from datetime import timedelta
+
+    from app.services.dosing import karachi_today
+
+    headers, profile_id = await onboard(client, make_token, user_a)
+    today = karachi_today()
+    await create(
+        client,
+        headers,
+        profile_id,
+        medicine(
+            name="Fevrex",
+            start_date=(today - timedelta(days=30)).isoformat(),
+            duration_days=5,
+        ),
+    )
+    await create(
+        client,
+        headers,
+        profile_id,
+        medicine(
+            name="Painoff",
+            start_date=(today + timedelta(days=5)).isoformat(),
+            duration_days=5,
+        ),
+    )
+    body = await check(client, headers, profile_id, [])
+    assert body["alerts"] == []
