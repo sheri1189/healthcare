@@ -214,3 +214,51 @@ async def delete_prescription(
     record_audit(session, request, user.id, "prescription.delete", "prescription", prescription.id)
     await session.commit()
     return Response(status_code=204)
+
+
+@router.post("/{prescription_id}/submit-review", response_model=PrescriptionResponse)
+async def submit_review(
+    prescription_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> PrescriptionResponse:
+    prescription = await _owned_prescription(session, user.id, prescription_id)
+    if prescription.verification_status == "verified":
+        raise ApiError(409, "already_verified", "This medicine is already pharmacist-checked")
+    if prescription.review_requested_at is None:
+        prescription.review_requested_at = datetime.now(UTC)
+    record_audit(
+        session, request, user.id, "prescription.submit_review", "prescription", prescription.id
+    )
+    await session.commit()
+    return (await load_prescriptions(session, [prescription.id]))[0]
+
+
+@router.post("/{prescription_id}/confirm", response_model=PrescriptionResponse)
+async def confirm_prescription(
+    prescription_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> PrescriptionResponse:
+    prescription = await _owned_prescription(session, user.id, prescription_id)
+    items = (
+        (
+            await session.execute(
+                select(PrescriptionItem).where(
+                    PrescriptionItem.prescription_id == prescription.id,
+                    PrescriptionItem.deleted_at.is_(None),
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    now = datetime.now(UTC)
+    for item in items:
+        if item.confirmed_at is None:
+            item.confirmed_at = now
+    record_audit(session, request, user.id, "prescription.confirm", "prescription", prescription.id)
+    await session.commit()
+    return (await load_prescriptions(session, [prescription.id]))[0]

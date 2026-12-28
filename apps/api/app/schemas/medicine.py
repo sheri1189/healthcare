@@ -127,6 +127,7 @@ class PrescriptionResponse(BaseModel):
     document_id: UUID | None
     source: Literal["manual", "ai"]
     verification_status: Literal["unverified", "verified"]
+    review_requested_at: datetime | None = None
     created_at: datetime
     items: list[ItemResponse]
 

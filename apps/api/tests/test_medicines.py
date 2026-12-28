@@ -387,3 +387,40 @@ async def test_refill_estimate_from_quantity(
         headers=headers,
     )
     assert bad.status_code == 422
+
+
+async def test_submit_review_and_confirm_are_owner_only_and_idempotent(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID, user_b: UUID
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    other, _ = await onboard(client, make_token, user_b)
+    created = await create(client, headers, profile_id)
+    assert created["review_requested_at"] is None
+    denied = await client.post(
+        f"/api/v1/prescriptions/{created['id']}/submit-review", headers=other
+    )
+    assert denied.status_code == 404
+    denied_confirm = await client.post(
+        f"/api/v1/prescriptions/{created['id']}/confirm", headers=other
+    )
+    assert denied_confirm.status_code == 404
+    submitted = await client.post(
+        f"/api/v1/prescriptions/{created['id']}/submit-review", headers=headers
+    )
+    assert submitted.status_code == 200, submitted.text
+    assert submitted.json()["review_requested_at"] is not None
+    assert submitted.json()["verification_status"] == "unverified"
+    again = await client.post(
+        f"/api/v1/prescriptions/{created['id']}/submit-review", headers=headers
+    )
+    assert again.json()["review_requested_at"] == submitted.json()["review_requested_at"]
+    confirmed = await client.post(f"/api/v1/prescriptions/{created['id']}/confirm", headers=headers)
+    assert confirmed.status_code == 200
+    assert confirmed.json()["items"][0]["confirmed_at"] is not None
+    reconfirmed = await client.post(
+        f"/api/v1/prescriptions/{created['id']}/confirm", headers=headers
+    )
+    assert (
+        reconfirmed.json()["items"][0]["confirmed_at"]
+        == confirmed.json()["items"][0]["confirmed_at"]
+    )

@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.medicine import DoseSchedule, Prescription, PrescriptionItem
 from app.schemas.medicine import ItemFields, ItemResponse, PrescriptionResponse, ScheduleResponse
+from app.services.access import aware
 from app.services.dosing import end_date_for, karachi_today
 
 
@@ -121,7 +122,7 @@ async def load_prescriptions(
                 duration_days=item.duration_days,
                 quantity=item.quantity,
                 refill_estimate_days=refill_estimate_days(item),
-                confirmed_at=item.confirmed_at,
+                confirmed_at=aware(item.confirmed_at) if item.confirmed_at else None,
                 schedule=ScheduleResponse.model_validate(schedule) if schedule else None,
             )
         )
@@ -132,6 +133,7 @@ async def load_prescriptions(
             document_id=row.document_id,
             source=row.source,
             verification_status=row.verification_status,
+            review_requested_at=aware(row.review_requested_at) if row.review_requested_at else None,
             created_at=row.created_at,
             items=grouped.get(row.id, []),
         )

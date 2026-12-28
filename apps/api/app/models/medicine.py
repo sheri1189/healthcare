@@ -57,6 +57,9 @@ class Prescription(Base, TimestampMixin, SoftDeleteMixin):
     verification_status: Mapped[str] = mapped_column(
         String(16), server_default="unverified", nullable=False
     )
+    review_requested_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
 
 class PrescriptionItem(Base, TimestampMixin, SoftDeleteMixin):
