@@ -35,6 +35,8 @@ Set them in `.env.local` (and in Vercel project settings).
 
 ## Adding the APK
 
+The download button currently points to the Expo build page of the latest build (set as the default in `src\lib\site.ts`). To use a different link, set `NEXT_PUBLIC_APK_URL`. To serve the file from this site instead, clear that variable's default in `site.ts` and use the local file steps below.
+
 1. Copy your file to `public\shifora\shifora.apk`.
 2. Build or restart the dev server.
 

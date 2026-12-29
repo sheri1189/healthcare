@@ -21,7 +21,13 @@ export function DownloadButton({
   const sizing = size === "lg" ? "min-h-14 px-7 text-lg" : "";
   if (apk.url) {
     return (
-      <a href={apk.url} download className={cn("btn", toneClass, sizing, className)}>
+      <a
+        href={apk.url}
+        {...(/^https?:\/\//i.test(apk.url)
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : { download: true })}
+        className={cn("btn", toneClass, sizing, className)}
+      >
         <Download className="size-5" aria-hidden="true" />
         {label}
       </a>

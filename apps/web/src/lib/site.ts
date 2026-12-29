@@ -34,8 +34,11 @@ export type ApkInfo = {
   version: string;
 };
 
+const defaultApkUrl =
+  "https://expo.dev/accounts/itsme.shaharyar/projects/shifora/builds/498be4eb-b09a-47a3-8e3c-c8b06a60134d";
+
 export function getApkInfo(): ApkInfo {
-  const override = process.env.NEXT_PUBLIC_APK_URL?.trim();
+  const override = process.env.NEXT_PUBLIC_APK_URL?.trim() || defaultApkUrl;
   const version = process.env.NEXT_PUBLIC_APK_VERSION?.trim() || "0.1.0";
   const hasLocalFile = fs.existsSync(localApkPath);
 
