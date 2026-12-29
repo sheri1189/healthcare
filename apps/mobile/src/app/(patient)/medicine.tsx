@@ -144,6 +144,7 @@ export default function MedicineScreen() {
                     source={entry.source}
                     verificationStatus={entry.verificationStatus}
                   />
+                  {entry.isSample ? <Badge tone="warning" label={t('documents.sample')} /> : null}
                   {stopped ? (
                     <Badge tone="neutral" label={t('medicines.detail.stoppedBadge')} />
                   ) : null}

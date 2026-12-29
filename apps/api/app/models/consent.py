@@ -13,6 +13,8 @@ CONSENT_TYPES = (
     "share_record",
     "caregiver_alerts",
     "ai_extraction",
+    "clinician_alerts",
+    "student_matching",
 )
 
 

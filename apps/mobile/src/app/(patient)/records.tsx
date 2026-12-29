@@ -1,4 +1,4 @@
-import { Camera, FileUp, Images, ScanLine } from 'lucide-react-native';
+import { Camera, FileUp, Images, ScanLine, Search } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import {
   ConsentDialog,
   EmptyState,
   ErrorState,
+  Input,
   Reveal,
   Screen,
   ScreenHeader,
@@ -65,7 +66,8 @@ export default function RecordsScreen() {
   const toast = useToast();
   const { isOffline } = useNetwork();
   const { profile } = useActiveProfile();
-  const documents = useDocuments(profile?.id);
+  const [search, setSearch] = useState('');
+  const documents = useDocuments(profile?.id, search);
   const consents = useConsents();
   const grant = useGrantConsent();
   const upload = useUploadDocument();
@@ -144,8 +146,8 @@ export default function RecordsScreen() {
         return (
           <Card>
             <EmptyState
-              title={t('documents.emptyTitle')}
-              message={t('documents.emptyMessage')}
+              title={t(search.trim() ? 'documents.searchEmptyTitle' : 'documents.emptyTitle')}
+              message={t(search.trim() ? 'documents.searchEmptyMessage' : 'documents.emptyMessage')}
             />
           </Card>
         );
@@ -231,6 +233,15 @@ export default function RecordsScreen() {
           onPress={() => void run(choosePdf)}
         />
       </Card>
+      <Input
+        label={t('documents.searchLabel')}
+        placeholder={t('documents.searchPlaceholder')}
+        leadingIcon={Search}
+        value={search}
+        onChangeText={setSearch}
+        autoCapitalize="none"
+        returnKeyType="search"
+      />
       <View style={styles.list}>{renderList()}</View>
       <ConsentDialog
         visible={pending !== null}

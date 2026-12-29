@@ -26,3 +26,7 @@ class RateLimiter:
 
 
 upload_limiter = RateLimiter(limit=20, window_seconds=3600, code="upload_rate_limited")
+alert_report_limiter = RateLimiter(limit=10, window_seconds=3600, code="alert_report_rate_limited")
+blood_request_limiter = RateLimiter(
+    limit=10, window_seconds=3600, code="blood_request_rate_limited"
+)

@@ -130,3 +130,25 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 export async function apiGet(path: string, options: RequestOptions = {}): Promise<unknown> {
   return apiRequest<unknown>(path, { ...options, authenticated: false });
 }
+
+export async function apiDownload(path: string): Promise<Uint8Array> {
+  if (!isApiConfigured()) {
+    throw new ApiError(0, 'not_configured', 'API address is not set');
+  }
+  let token = await readAccessToken(false);
+  if (!token) {
+    throw new ApiError(401, 'unauthorized', 'Sign in again to continue');
+  }
+  let response = await send(path, { timeoutMs: 30_000 }, token);
+  if (response.status === 401) {
+    token = await readAccessToken(true);
+    if (token) {
+      response = await send(path, { timeoutMs: 30_000 }, token);
+    }
+  }
+  if (!response.ok) {
+    const { code, message } = await readErrorBody(response);
+    throw new ApiError(response.status, code, message);
+  }
+  return new Uint8Array(await response.arrayBuffer());
+}

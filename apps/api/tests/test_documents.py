@@ -3,6 +3,7 @@ from uuid import UUID, uuid4
 
 from httpx import AsyncClient, Response
 from PIL import Image, ImageDraw, ImageFilter
+from pypdf import PdfWriter
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -24,6 +25,15 @@ def png_bytes(color: str = "blue", blur_radius: float = 0) -> bytes:
         image = image.filter(ImageFilter.GaussianBlur(blur_radius))
     output = io.BytesIO()
     image.save(output, format="PNG")
+    return output.getvalue()
+
+
+def pdf_bytes() -> bytes:
+    writer = PdfWriter()
+    writer.add_blank_page(200, 200)
+    writer.add_metadata({"/Title": "Fictional", "/Author": "Fictional Author"})
+    output = io.BytesIO()
+    writer.write(output)
     return output.getvalue()
 
 
@@ -214,7 +224,7 @@ async def test_blur_check_only_applies_to_prescription_images(
         client,
         headers,
         profile_id,
-        b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF",
+        pdf_bytes(),
         "prescription.pdf",
         "application/pdf",
     )
@@ -232,3 +242,18 @@ async def test_sharp_prescription_and_bundled_samples_are_accepted(
         response = await upload(client, headers, profile_id, sample.read_bytes(), sample.name)
         assert response.status_code == 201
         assert response.json()["is_sample"] is True
+
+
+async def test_documents_search_by_type_text(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    assert (await upload(client, headers, profile_id, png_bytes())).status_code == 201
+    assert (
+        await upload(client, headers, profile_id, png_bytes(), doc_type="lab")
+    ).status_code == 201
+    found = await client.get(f"/api/v1/documents?profile_id={profile_id}&q=LAB", headers=headers)
+    assert found.json()["total"] == 1
+    assert found.json()["items"][0]["type"] == "lab"
+    none = await client.get(f"/api/v1/documents?profile_id={profile_id}&q=zzz", headers=headers)
+    assert none.json()["total"] == 0

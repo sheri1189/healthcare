@@ -4,7 +4,7 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, File, Form, Query, Request, Response, UploadFile
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -64,6 +64,7 @@ async def list_documents(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
     type: DocumentType | None = None,
+    q: Annotated[str | None, Query(max_length=100)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> Page[DocumentResponse]:
@@ -71,6 +72,9 @@ async def list_documents(
     condition = [Document.profile_id == profile_id, Document.deleted_at.is_(None)]
     if type is not None:
         condition.append(Document.type == type)
+    if q:
+        pattern = f"%{q.strip()}%"
+        condition.append(or_(Document.type.ilike(pattern), Document.mime.ilike(pattern)))
     count = select(func.count()).select_from(Document).where(*condition)
     total = (await session.execute(count)).scalar_one()
     rows = await session.execute(

@@ -248,7 +248,11 @@ export default function ScanScreen() {
       return (
         <ErrorState
           title={t(stuck ? 'scan.stuckTitle' : 'scan.failedTitle')}
-          message={t(stuck ? 'scan.stuckMessage' : 'scan.failedMessage')}
+          message={
+            stuck
+              ? t('scan.stuckMessage')
+              : `${t('scan.failedMessage')}${extraction.data?.error ? ` (${extraction.data.error})` : ''}`
+          }
           onRetry={() => void retryExtraction()}
           retryLabel={t('scan.tryAgain')}
         />

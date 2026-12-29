@@ -40,12 +40,13 @@ const result = (overrides: object) =>
     typeof useMedicines
   >;
 
-const prescription = (source: Prescription['source'] = 'manual'): Prescription => ({
+const prescription = (source: Prescription['source'] = 'manual', isSample = false): Prescription => ({
   id: 'p1',
   profile_id: 'pr1',
   document_id: source === 'ai' ? 'd1' : null,
   source,
   verification_status: 'unverified',
+  is_sample: isSample,
   created_at: '2026-03-01T00:00:00Z',
   items: [entryOf({ frequency: 'once_daily', times: ['00:00'], startDate: '2026-01-01' }).item],
 });
@@ -105,5 +106,15 @@ describe('MedicinesScreen', () => {
     mockedMedicines.mockReturnValue(result({ data: [prescription('manual')] }));
     const manual = await renderWithTheme(<MedicinesScreen />);
     expect(manual.queryByText('Not pharmacist-checked')).toBeNull();
+  });
+
+  it('shows the sample badge only for sample prescriptions', async () => {
+    mockedMedicines.mockReturnValue(result({ data: [prescription('ai', true)] }));
+    const sample = await renderWithTheme(<MedicinesScreen />);
+    expect(await sample.findByText('Sample')).toBeTruthy();
+    sample.unmount();
+    mockedMedicines.mockReturnValue(result({ data: [prescription('ai', false)] }));
+    const real = await renderWithTheme(<MedicinesScreen />);
+    expect(real.queryByText('Sample')).toBeNull();
   });
 });

@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     caregiver_alert_delay_minutes: int = 60
     blur_threshold: float = Field(default=100.0, ge=0)
     workers_enabled: bool = True
+    push_enabled: bool = True
+    realtime_enabled: bool = True
+    donor_interval_days: int = Field(default=90, ge=1)
 
     @field_validator("database_url")
     @classmethod

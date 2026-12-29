@@ -1,0 +1,38 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.student@example.com
+  PASSWORD: <redacted>
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: More
+- scrollUntilVisible:
+    element: Student area
+- tapOn: Student area
+- assertVisible: Dashboard
+- assertVisible: Quota by department
+- tapOn: Cases
+- tapOn: Add case
+- assertVisible: Use a code only, never a patient name, phone or record number.
+- tapOn: Department
+- inputText: Operative
+- tapOn: Procedure
+- inputText: Restoration
+- tapOn: Anonymized reference
+- inputText: CASE-1042
+- tapOn: Save case
+- assertVisible: CASE-1042
+- tapOn: Quota
+- assertVisible: Quota
+- tapOn: More
+- assertVisible: Download logbook

@@ -43,6 +43,13 @@
           "cameraPermission": "Shifora uses the camera only when you take a photo of a document.",
           "photosPermission": "Shifora reads a photo only when you choose one to add to your records."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#00736F",
+          "defaultChannel": "doses"
+        }
       ]
     ],
     "experiments": {

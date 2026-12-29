@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { create } from 'zustand';
 
 import { cancelAllReminders } from '@/features/medicines/reminders';
+import { unregisterCaregiverPush } from '@/features/push/pushRegistration';
 import { getLocalStore } from '@/features/medicines/store';
 import { ApiError, apiRequest } from '@/lib/api';
 import { readString, writeString } from '@/lib/storage';
@@ -52,7 +53,7 @@ type SessionState = {
   pendingEmail: string | null;
   start: () => () => void;
   refreshMe: () => Promise<void>;
-  completeOnboarding: () => Promise<void>;
+  completeOnboarding: (role?: string) => Promise<void>;
   signOut: () => Promise<void>;
   setPendingEmail: (email: string | null) => void;
   setMe: (me: Me) => void;
@@ -122,13 +123,13 @@ export const useSession = create<SessionState>((set, get) => ({
     }
   },
 
-  completeOnboarding: async () => {
+  completeOnboarding: async (role = 'patient') => {
     const settings = useSettings.getState();
     const me = await apiRequest<Me>('/me/onboard', {
       method: 'POST',
       body: {
         age_confirmed: true,
-        role: 'patient',
+        role,
         language: settings.language,
         theme: settings.themePreference,
       },
@@ -139,6 +140,7 @@ export const useSession = create<SessionState>((set, get) => ({
 
   signOut: async () => {
     const supabase = getSupabase();
+    await unregisterCaregiverPush();
     clearCachedMe();
     await wipeLocalCareData();
     set({ status: 'signedOut', session: null, me: null });

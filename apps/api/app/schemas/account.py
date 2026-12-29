@@ -32,3 +32,12 @@ class MeResponse(BaseModel):
     status: str
     age_confirmed_at: datetime | None
     caregiver_alert_delay_minutes: int = 60
+
+
+class PushTokenRequest(BaseModel):
+    token: str = Field(min_length=10, max_length=255)
+    platform: Literal["ios", "android"]
+
+
+class PushTokenResponse(BaseModel):
+    registered: bool

@@ -16,12 +16,14 @@ const UPLOAD_TIMEOUT_MS = 60_000;
 
 export const documentsKey = (profileId: string | undefined) => ['documents', profileId] as const;
 
-export function useDocuments(profileId: string | undefined) {
+export function useDocuments(profileId: string | undefined, query = '') {
+  const search = query.trim();
   return useQuery<AppDocument[]>({
-    queryKey: documentsKey(profileId),
+    queryKey: [...documentsKey(profileId), search],
     enabled: isApiConfigured() && Boolean(profileId),
     queryFn: async ({ signal }) => {
-      const body = await apiRequest<unknown>(`/documents?profile_id=${profileId}&limit=100`, {
+      const suffix = search ? `&q=${encodeURIComponent(search)}` : '';
+      const body = await apiRequest<unknown>(`/documents?profile_id=${profileId}&limit=100${suffix}`, {
         signal,
       });
       return documentPageSchema.parse(body).items;

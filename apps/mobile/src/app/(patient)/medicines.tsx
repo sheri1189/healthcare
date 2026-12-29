@@ -83,7 +83,7 @@ export default function MedicinesScreen() {
                 </Card>
               ) : (
                 <Card padded={false}>
-                  {entries.map(({ prescriptionId, source, verificationStatus, item }) => (
+                  {entries.map(({ prescriptionId, source, verificationStatus, isSample, item }) => (
                     <ListRow
                       key={item.id}
                       icon={Pill}
@@ -95,6 +95,7 @@ export default function MedicinesScreen() {
                             source={source}
                             verificationStatus={verificationStatus}
                           />
+                          {isSample ? <Badge tone="warning" label={t('documents.sample')} /> : null}
                           {item.schedule && !item.schedule.active ? (
                             <Badge tone="neutral" label={t('medicines.detail.stoppedBadge')} />
                           ) : null}

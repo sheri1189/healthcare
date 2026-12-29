@@ -118,4 +118,13 @@ describe('RecordsScreen', () => {
     const { getAllByText } = await renderWithTheme(<RecordsScreen />);
     expect(getAllByText('You are offline').length).toBeGreaterThan(0);
   });
+
+  it('searches documents and shows a search empty state', async () => {
+    mockedDocuments.mockReturnValue(documentsResult({ data: [] }));
+    mockedConsents.mockReturnValue({ data: [] } as unknown as ReturnType<typeof useConsents>);
+    const { getByLabelText, getByText } = await renderWithTheme(<RecordsScreen />);
+    fireEvent.changeText(getByLabelText('Search documents'), 'lab');
+    await waitFor(() => expect(mockedDocuments).toHaveBeenCalledWith('p1', 'lab'));
+    expect(getByText('No matching documents')).toBeTruthy();
+  });
 });

@@ -1,17 +1,22 @@
+import logging
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.models.access import CaregiverAlert, ProfileAccess
 from app.models.consent import Consent
 from app.models.profile import Profile
 from app.models.user import User
 from app.services.access import active_grant_conditions, aware
 from app.services.dose_list import build_doses
+from app.services.push import send_caregiver_push
 
 MAX_LOOKBACK_MINUTES = 3 * 24 * 60
+
+logger = logging.getLogger("shifora.caregiver_alerts")
 
 
 async def has_alert_consent(session: AsyncSession, user_id: UUID) -> bool:
@@ -37,6 +42,7 @@ async def scan_missed_doses(session: AsyncSession, now: datetime, delay_minutes:
         )
     ).all()
     created = 0
+    notify: set[UUID] = set()
     for grant, profile, owner in grants:
         if grant.grantee_user_id is None or not await has_alert_consent(session, owner.id):
             continue
@@ -77,7 +83,14 @@ async def scan_missed_doses(session: AsyncSession, now: datetime, delay_minutes:
                 )
             )
             created += 1
+            notify.add(grant.grantee_user_id)
     await session.commit()
+    if notify and get_settings().push_enabled:
+        for grantee_id in notify:
+            try:
+                await send_caregiver_push(session, grantee_id)
+            except Exception:
+                logger.warning("caregiver push failed")
     return created
 
 

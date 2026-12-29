@@ -41,6 +41,7 @@ export const prescriptionSchema = z.object({
   source: z.enum(['manual', 'ai']),
   verification_status: z.enum(['unverified', 'verified']),
   review_requested_at: z.string().nullable().optional(),
+  is_sample: z.boolean().optional().default(false),
   created_at: z.string(),
   items: z.array(itemSchema),
 });
@@ -82,6 +83,7 @@ export type MedicineEntry = {
   source: PrescriptionSource;
   verificationStatus: VerificationStatus;
   reviewRequestedAt: string | null;
+  isSample: boolean;
   item: MedicineItem;
 };
 
@@ -92,6 +94,7 @@ export const flattenMedicines = (prescriptions: Prescription[]): MedicineEntry[]
       source: prescription.source,
       verificationStatus: prescription.verification_status,
       reviewRequestedAt: prescription.review_requested_at ?? null,
+      isSample: prescription.is_sample,
       item,
     })),
   );

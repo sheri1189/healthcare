@@ -26,6 +26,10 @@ jest.mock('@/features/vitals/api', () => ({ usePatientAnalytics: () => mockAnaly
 jest.mock('@/features/caregivers/api', () => ({ useCaregiverAlerts: () => mockAlerts() }));
 jest.mock('@/features/followups/api', () => ({ useFollowups: () => mockFollowups() }));
 jest.mock('@/features/timeline/api', () => ({ useRecentTimeline: () => mockRecent() }));
+jest.mock('@/features/clinic/api', () => ({
+  useAppointments: () => ({ data: [], isPending: false }),
+  useMyTokens: () => ({ data: [], isPending: false }),
+}));
 
 const analytics = {
   days: 7,

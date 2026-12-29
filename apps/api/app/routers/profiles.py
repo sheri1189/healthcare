@@ -3,18 +3,22 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth import AuthUser, get_auth_user
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.models.medicine import DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
 from app.models.user import User
+from app.models.vital import Vital
 from app.schemas.common import Page
 from app.schemas.profile import ProfileCreate, ProfileResponse, ProfileUpdate
 from app.services.audit import record_audit
+from app.services.dosing import karachi_today
+from app.services.pdf_export import build_pdf
 from app.services.profiles import ensure_self_profile, get_owned_profile
 
 router = APIRouter(prefix="/profiles", tags=["profiles"])
@@ -105,6 +109,77 @@ async def read_profile(
     record_audit(session, request, user.id, "profile.read", "profile", profile.id)
     await session.commit()
     return ProfileResponse.model_validate(profile)
+
+
+@router.get("/{profile_id}/export.pdf")
+async def export_profile_pdf(
+    profile_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> Response:
+    profile = await get_owned_profile(session, user.id, profile_id)
+    today = karachi_today()
+    items = (
+        (
+            await session.execute(
+                select(PrescriptionItem)
+                .join(Prescription, PrescriptionItem.prescription_id == Prescription.id)
+                .join(DoseSchedule, DoseSchedule.item_id == PrescriptionItem.id)
+                .where(
+                    Prescription.profile_id == profile.id,
+                    Prescription.deleted_at.is_(None),
+                    PrescriptionItem.deleted_at.is_(None),
+                    DoseSchedule.active.is_(True),
+                    DoseSchedule.start_date <= today,
+                    or_(DoseSchedule.end_date.is_(None), DoseSchedule.end_date >= today),
+                )
+                .order_by(PrescriptionItem.name)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    vitals = (
+        (
+            await session.execute(
+                select(Vital)
+                .where(Vital.profile_id == profile.id, Vital.deleted_at.is_(None))
+                .order_by(Vital.measured_at.desc())
+                .limit(20)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    lines = [
+        "Shifora health record",
+        f"Name: {profile.name}",
+        f"Relation: {profile.relation}",
+        f"Blood group: {profile.blood_group or 'not recorded'}",
+        f"Allergies: {', '.join(profile.allergies) or 'none recorded'}",
+        f"Conditions: {', '.join(profile.conditions) or 'none recorded'}",
+        "",
+        "Active medicines:",
+    ]
+    lines += [
+        f"- {item.name} {item.strength or ''} {item.frequency} {item.timing or ''}".strip()
+        for item in items
+    ] or ["- none recorded"]
+    lines += ["", "Recent vitals:"]
+    lines += [
+        f"- {vital.measured_at.date().isoformat()} {vital.type}: "
+        f"{vital.value_1:g}"
+        f"{f'/{vital.value_2:g}' if vital.value_2 is not None else ''} {vital.unit}"
+        for vital in vitals
+    ] or ["- none recorded"]
+    record_audit(session, request, user.id, "profile.export_pdf", "profile", profile.id)
+    await session.commit()
+    return Response(
+        content=build_pdf(lines),
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="shifora-record.pdf"'},
+    )
 
 
 @router.patch("/{profile_id}", response_model=ProfileResponse)

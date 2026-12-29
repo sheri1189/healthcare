@@ -6,6 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.models.audit import AuditLog
 from tests.conftest import TokenFactory, bearer
+from tests.test_medicines import create as create_medicine
+from tests.test_medicines import onboard as onboard_profile
 
 ONBOARD = {"age_confirmed": True, "role": "patient", "language": "en", "theme": "system"}
 PARENT = {
@@ -194,3 +196,20 @@ async def test_profile_access_is_audited(
     actions = {row.action for row in rows}
     assert {"profile.create", "profile.read"} <= actions
     assert all(row.actor_id == user_a for row in rows)
+
+
+async def test_profile_pdf_export(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID, user_b: UUID
+) -> None:
+    headers, profile_id = await onboard_profile(client, make_token, user_a)
+    await create_medicine(client, headers, profile_id)
+    response = await client.get(f"/api/v1/profiles/{profile_id}/export.pdf", headers=headers)
+    assert response.status_code == 200, response.text
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.content.startswith(b"%PDF")
+    assert b"Samplecillin" in response.content
+    profile = await client.get(f"/api/v1/profiles/{profile_id}", headers=headers)
+    assert profile.json()["name"].encode() in response.content
+    other, _ = await onboard_profile(client, make_token, user_b)
+    refused = await client.get(f"/api/v1/profiles/{profile_id}/export.pdf", headers=other)
+    assert refused.status_code == 404

@@ -10,7 +10,7 @@ from app.core.errors import ApiError
 @lru_cache
 def get_extractor() -> DocumentExtractor:
     settings = get_settings()
-    if settings.ai_provider == "mock":
+    if settings.ai_provider == "mock" or settings.gemini_tier == "free":
         return MockExtractor()
     key = settings.gemini_api_key.get_secret_value()
     if not key or not settings.gemini_model:

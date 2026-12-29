@@ -11,6 +11,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_sessionmaker
 from app.core.supabase import get_admin_client
+from app.models.clinic import (
+    Clinic,
+    ClinicStaff,
+    PlanSitting,
+    PriceItem,
+    Professional,
+    TreatmentPlan,
+)
 from app.models.consent import Consent
 from app.models.medicine import DoseLog, DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
@@ -221,8 +229,72 @@ async def seed_patient(
                 )
             )
             vitals += 1
+    dentist_id = uuid4()
+    session.add(
+        User(
+            id=dentist_id,
+            role="dentist",
+            language="en",
+            theme="system",
+            status="active",
+            age_confirmed_at=now,
+        )
+    )
+    await session.flush()
+    professional = Professional(
+        user_id=dentist_id,
+        type="dentist",
+        registration_no="DEMO-DENTIST-001",
+        council="Demo Council",
+        status="verified",
+        verified_at=now,
+    )
+    session.add(professional)
+    await session.flush()
+    clinic = Clinic(
+        owner_id=dentist_id,
+        name="Demo Dental Clinic",
+        type="dental",
+        city="Lahore",
+        address="1 Demo Road",
+        timings={"mon_sat": "10:00-20:00"},
+        phone="+92 300 0000002",
+        is_teaching=False,
+    )
+    session.add(clinic)
+    await session.flush()
+    session.add(ClinicStaff(clinic_id=clinic.id, user_id=dentist_id, role="owner"))
+    session.add(
+        PriceItem(
+            clinic_id=clinic.id,
+            name="Demo consultation",
+            category="general",
+            min_price=1000,
+            max_price=2000,
+            updated_on=day,
+        )
+    )
+    plan = TreatmentPlan(
+        profile_id=own.id,
+        professional_id=professional.id,
+        title="Demo treatment plan",
+        estimate=15000,
+        status="active",
+    )
+    session.add(plan)
+    await session.flush()
+    session.add(
+        PlanSitting(
+            plan_id=plan.id,
+            sequence=1,
+            scheduled_at=now + timedelta(days=7),
+            procedure="Demo filling",
+            teeth=[16],
+            status="scheduled",
+        )
+    )
     await session.commit()
-    return {"created": 1, "dose_logs": logged, "vitals": vitals}
+    return {"created": 1, "dose_logs": logged, "vitals": vitals, "clinics": 1, "dental_plans": 1}
 
 
 async def run() -> int:

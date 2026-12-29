@@ -7,11 +7,14 @@ import { SubmitReviewButton } from '@/features/medicines/SubmitReviewButton';
 import { VerificationBadge } from '@/features/medicines/VerificationBadge';
 import { ReadAloud } from '@/features/speech/ReadAloud';
 
+import { SampleBanner } from './SampleBanner';
+
 type Props = {
   items: MedicineItem[];
   profileId?: string;
   prescriptionId?: string;
   reviewRequestedAt?: string | null;
+  isSample?: boolean;
   onDone: () => void;
 };
 
@@ -20,6 +23,7 @@ export function SavedMedicines({
   profileId,
   prescriptionId,
   reviewRequestedAt = null,
+  isSample = false,
   onDone,
 }: Props) {
   const { t } = useTranslation();
@@ -29,6 +33,7 @@ export function SavedMedicines({
         {t('scan.review.savedTitle')}
       </Text>
       <Text tone="secondary">{t('scan.review.savedBody')}</Text>
+      {isSample ? <SampleBanner /> : null}
       <VerificationBadge source="ai" verificationStatus="unverified" />
       {items.map((item, index) => (
         <Reveal key={item.id} index={index}>

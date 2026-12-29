@@ -24,6 +24,7 @@ import { FollowupCard } from '@/features/followups/FollowupCard';
 import { dueFollowups } from '@/features/followups/schema';
 import { AdherenceWidget } from '@/features/home/AdherenceWidget';
 import { NextDoseCard } from '@/features/home/NextDoseCard';
+import { ClinicWidgets } from '@/features/home/ClinicWidgets';
 import { QuickActions } from '@/features/home/QuickActions';
 import { useMedicines } from '@/features/medicines/api';
 import { DoseRow } from '@/features/medicines/DoseRow';
@@ -70,41 +71,18 @@ export default function HomeScreen() {
     );
   };
 
-  const renderMedicines = () => {
+  const renderNextDose = () => {
     if (medicines.data) {
       const hasMedicines = flattenMedicines(medicines.data).length > 0;
       return (
-        <>
-          <Reveal index={2}>
-            <NextDoseCard
-              hasMedicines={hasMedicines}
-              doses={doses}
-              onAdd={() => router.push('/medicine-form')}
-              onTaken={(dose) => void act(dose, 'taken')}
-            />
-          </Reveal>
-          {doses.length > 0 ? (
-            <Reveal index={3}>
-              <View style={styles.section}>
-                <SectionHeader
-                  title={t('medicines.todayTitle')}
-                  actionLabel={t('home.seeAll')}
-                  onAction={() => router.push('/medicines')}
-                />
-                {doses.map((dose) => (
-                  <DoseRow
-                    key={dose.key}
-                    dose={dose}
-                    nowMs={nowMs}
-                    onTaken={() => void act(dose, 'taken')}
-                    onSkip={() => void act(dose, 'skipped')}
-                    onSnooze={() => void onSnooze()}
-                  />
-                ))}
-              </View>
-            </Reveal>
-          ) : null}
-        </>
+        <Reveal index={2}>
+          <NextDoseCard
+            hasMedicines={hasMedicines}
+            doses={doses}
+            onAdd={() => router.push('/medicine-form')}
+            onTaken={(dose) => void act(dose, 'taken')}
+          />
+        </Reveal>
       );
     }
     if (isOffline) {
@@ -126,6 +104,33 @@ export default function HomeScreen() {
         message={t('medicines.loadErrorMessage')}
         onRetry={() => void medicines.refetch()}
       />
+    );
+  };
+
+  const renderToday = () => {
+    if (!medicines.data || doses.length === 0) {
+      return null;
+    }
+    return (
+      <Reveal index={4}>
+        <View style={styles.section}>
+          <SectionHeader
+            title={t('medicines.todayTitle')}
+            actionLabel={t('home.seeAll')}
+            onAction={() => router.push('/medicines')}
+          />
+          {doses.map((dose) => (
+            <DoseRow
+              key={dose.key}
+              dose={dose}
+              nowMs={nowMs}
+              onTaken={() => void act(dose, 'taken')}
+              onSkip={() => void act(dose, 'skipped')}
+              onSnooze={() => void onSnooze()}
+            />
+          ))}
+        </View>
+      </Reveal>
     );
   };
 
@@ -173,10 +178,6 @@ export default function HomeScreen() {
       }
     >
       <Reveal index={0}>
-        <ProfileSwitcher />
-      </Reveal>
-
-      <Reveal index={1}>
         <View>
           <Text variant="title" weight="bold" accessibilityRole="header">
             {t(greetingKey(hour))}
@@ -185,18 +186,27 @@ export default function HomeScreen() {
         </View>
       </Reveal>
 
-      {renderMedicines()}
+      <Reveal index={1}>
+        <ProfileSwitcher />
+      </Reveal>
 
-      <Reveal index={4}>{renderAdherence()}</Reveal>
+      {renderNextDose()}
 
-      {unseen.length > 0 ? (
-        <Reveal index={3}>
-          <CaregiverAlertCard count={unseen.length} onPress={() => router.push('/caregivers')} />
-        </Reveal>
-      ) : null}
+      <Reveal index={3}>
+        <View style={styles.section}>
+          <SectionHeader title={t('home.quickTitle')} />
+          <QuickActions />
+        </View>
+      </Reveal>
+
+      {renderToday()}
+
+      <Reveal index={5}>{renderAdherence()}</Reveal>
+
+      <ClinicWidgets />
 
       {dueCheckins.length > 0 ? (
-        <Reveal index={4}>
+        <Reveal index={6}>
           <FollowupCard
             followup={dueCheckins[0]}
             count={dueCheckins.length}
@@ -205,12 +215,11 @@ export default function HomeScreen() {
         </Reveal>
       ) : null}
 
-      <Reveal index={5}>
-        <View style={styles.section}>
-          <SectionHeader title={t('home.quickTitle')} />
-          <QuickActions />
-        </View>
-      </Reveal>
+      {unseen.length > 0 ? (
+        <Reveal index={7}>
+          <CaregiverAlertCard count={unseen.length} onPress={() => router.push('/caregivers')} />
+        </Reveal>
+      ) : null}
 
       {renderRecent()}
     </Screen>

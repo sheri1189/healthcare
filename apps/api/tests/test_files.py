@@ -2,6 +2,7 @@ import io
 
 import pytest
 from PIL import Image
+from pypdf import PdfReader, PdfWriter
 
 from app.core.errors import ApiError
 from app.services.files import MAX_UPLOAD_BYTES, clean_upload, sniff_mime
@@ -47,11 +48,39 @@ def test_png_is_reencoded() -> None:
     assert cleaned.extension == "png"
 
 
-def test_pdf_is_kept_as_is() -> None:
-    data = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF"
-    cleaned = clean_upload(data)
-    assert cleaned.data == data
+def make_pdf(title: str = "Fictional Report", encrypt: bool = False) -> bytes:
+    writer = PdfWriter()
+    writer.add_blank_page(200, 200)
+    writer.add_blank_page(200, 200)
+    writer.add_metadata({"/Title": title, "/Author": "Fictional Author", "/Subject": "Private"})
+    if encrypt:
+        writer.encrypt("fictional-password")
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def test_pdf_metadata_is_stripped_and_pages_kept() -> None:
+    cleaned = clean_upload(make_pdf())
+    assert cleaned.mime == "application/pdf"
     assert cleaned.extension == "pdf"
+    reader = PdfReader(io.BytesIO(cleaned.data))
+    assert len(reader.pages) == 2
+    assert not reader.metadata
+    assert b"Fictional Report" not in cleaned.data
+    assert b"Fictional Author" not in cleaned.data
+
+
+def test_corrupt_pdf_is_rejected() -> None:
+    with pytest.raises(ApiError) as caught:
+        clean_upload(b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF")
+    assert caught.value.code == "invalid_file"
+
+
+def test_encrypted_pdf_is_rejected() -> None:
+    with pytest.raises(ApiError) as caught:
+        clean_upload(make_pdf(encrypt=True))
+    assert caught.value.code == "invalid_file"
 
 
 @pytest.mark.parametrize(

@@ -4,6 +4,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.document import Document
 from app.models.medicine import DoseSchedule, Prescription, PrescriptionItem
 from app.schemas.medicine import ItemFields, ItemResponse, PrescriptionResponse, ScheduleResponse
 from app.services.access import aware
@@ -107,6 +108,22 @@ async def load_prescriptions(
         .scalars()
         .all()
     }
+    document_ids = [row.document_id for row in prescriptions if row.document_id is not None]
+    sample_documents = (
+        set(
+            (
+                await session.execute(
+                    select(Document.id).where(
+                        Document.id.in_(document_ids), Document.is_sample.is_(True)
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        if document_ids
+        else set()
+    )
     grouped: dict[UUID, list[ItemResponse]] = {}
     for item in items:
         schedule = schedules.get(item.id)
@@ -134,6 +151,7 @@ async def load_prescriptions(
             source=row.source,
             verification_status=row.verification_status,
             review_requested_at=aware(row.review_requested_at) if row.review_requested_at else None,
+            is_sample=row.document_id in sample_documents,
             created_at=row.created_at,
             items=grouped.get(row.id, []),
         )

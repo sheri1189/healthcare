@@ -1,0 +1,21 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: Check-in
+- assertVisible: How do you feel compared with when you started?
+- tapOn: Worse
+- assertVisible: Please contact your doctor
+- assertVisible: Emergency numbers

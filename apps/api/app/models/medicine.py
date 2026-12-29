@@ -53,6 +53,9 @@ class Prescription(Base, TimestampMixin, SoftDeleteMixin):
     document_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("documents.id", ondelete="SET NULL"), nullable=True
     )
+    visit_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("visits.id", ondelete="SET NULL"), nullable=True
+    )
     source: Mapped[str] = mapped_column(String(16), server_default="manual", nullable=False)
     verification_status: Mapped[str] = mapped_column(
         String(16), server_default="unverified", nullable=False
@@ -60,6 +63,10 @@ class Prescription(Base, TimestampMixin, SoftDeleteMixin):
     review_requested_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    claimed_by: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class PrescriptionItem(Base, TimestampMixin, SoftDeleteMixin):

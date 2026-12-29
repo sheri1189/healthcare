@@ -1,4 +1,4 @@
-import { chartSeries, colors, contrastRatio, fontSizes, spacing, touchTarget } from '../tokens';
+import { chartSeries, colors, contrastRatio, control, fontSizes, motion, spacing, touchTarget } from '../tokens';
 
 describe('theme tokens', () => {
   it.each(['light', 'dark'] as const)('%s text is readable on its backgrounds', (scheme) => {
@@ -35,5 +35,7 @@ describe('theme tokens', () => {
     expect(Object.values(fontSizes)).toEqual([13, 15, 17, 20, 24, 32]);
     expect(Object.values(spacing)).toEqual([4, 8, 12, 16, 24, 32]);
     expect(touchTarget).toBe(48);
+    expect(Math.max(...Object.values(motion))).toBeLessThanOrEqual(250);
+    expect(control.sm + 2 * ((touchTarget - control.sm) / 2)).toBe(touchTarget);
   });
 });

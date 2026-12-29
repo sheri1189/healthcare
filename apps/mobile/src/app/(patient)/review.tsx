@@ -23,6 +23,7 @@ import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useCreateAiPrescription, useDuplicateCheck, useExtraction } from '@/features/scan/api';
 import { DuplicateAlert } from '@/features/scan/DuplicateAlert';
 import { ReviewCard } from '@/features/scan/ReviewCard';
+import { SampleBanner } from '@/features/scan/SampleBanner';
 import { SavedMedicines } from '@/features/scan/SavedMedicines';
 import { allConfirmed } from '@/features/scan/schema';
 import { ApiError } from '@/lib/api';
@@ -93,6 +94,7 @@ export default function ReviewScreen() {
           profileId={profile.id}
           prescriptionId={saved.id}
           reviewRequestedAt={saved.review_requested_at ?? null}
+          isSample={saved.is_sample || document.data?.is_sample === true || extraction.data?.provider === 'mock'}
           onDone={() => router.replace('/medicines')}
         />
       );
@@ -137,6 +139,7 @@ export default function ReviewScreen() {
     return (
       <>
         <Text tone="secondary">{t('scan.review.intro')}</Text>
+        {document.data?.is_sample || extraction.data.provider === 'mock' ? <SampleBanner /> : null}
         <Reveal index={0}>
           <PressableScale
             accessibilityRole="imagebutton"

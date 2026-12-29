@@ -1,4 +1,4 @@
-import { GraduationCap, Pill, Smile, Stethoscope, User, type LucideIcon } from 'lucide-react-native';
+import { GraduationCap, Pill, ShieldCheck, Smile, Stethoscope, User, type LucideIcon } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,14 +11,15 @@ import { ApiError } from '@/lib/api';
 import { readAgeConfirmed, useSession, writeAgeConfirmed } from '@/stores/session';
 import { spacing } from '@/theme/tokens';
 
-type RoleOption = { key: string; icon: LucideIcon; active: boolean };
+type RoleOption = { key: string; icon: LucideIcon; active: boolean; value: string };
 
 const ROLES: readonly RoleOption[] = [
-  { key: 'rolePatient', icon: User, active: true },
-  { key: 'roleDoctor', icon: Stethoscope, active: false },
-  { key: 'roleDentist', icon: Smile, active: false },
-  { key: 'roleStudent', icon: GraduationCap, active: false },
-  { key: 'rolePharmacist', icon: Pill, active: false },
+  { key: 'rolePatient', icon: User, active: true, value: 'patient' },
+  { key: 'roleDoctor', icon: Stethoscope, active: true, value: 'doctor' },
+  { key: 'roleDentist', icon: Smile, active: true, value: 'dentist' },
+  { key: 'roleStudent', icon: GraduationCap, active: true, value: 'student' },
+  { key: 'roleSupervisor', icon: ShieldCheck, active: true, value: 'supervisor' },
+  { key: 'rolePharmacist', icon: Pill, active: true, value: 'pharmacist' },
 ];
 
 export default function RoleScreen() {
@@ -27,6 +28,7 @@ export default function RoleScreen() {
   const [needsAgeCheck] = useState(() => !readAgeConfirmed());
   const [ageConfirmed, setAgeConfirmed] = useState(!needsAgeCheck);
   const [saving, setSaving] = useState(false);
+  const [selected, setSelected] = useState('patient');
   const [error, setError] = useState<string | null>(null);
 
   const onContinue = async () => {
@@ -34,8 +36,8 @@ export default function RoleScreen() {
     setSaving(true);
     try {
       writeAgeConfirmed();
-      await useSession.getState().completeOnboarding();
-      router.replace('/');
+      await useSession.getState().completeOnboarding(selected);
+      router.replace(selected === 'patient' ? '/' : selected === 'student' ? '/student-register' : '/professional');
     } catch (caught) {
       const network = caught instanceof ApiError && caught.status === 0;
       setError(t(network ? 'auth.errors.network' : 'auth.errors.generic'));
@@ -51,10 +53,11 @@ export default function RoleScreen() {
           <ListRow
             key={role.key}
             icon={role.icon}
-            title={t(`auth.${role.key}`)}
-            subtitle={role.active ? t('auth.rolePatientHint') : undefined}
-            selected={role.active}
-            iconTone={role.active ? 'brand' : 'secondary'}
+            title={t(role.key === 'roleSupervisor' ? 'student.roleSupervisor' : `auth.${role.key}`)}
+            subtitle={role.value === 'patient' ? t('auth.rolePatientHint') : role.active ? t('clinic.professionalSubtitle') : undefined}
+            onPress={role.active ? () => setSelected(role.value) : undefined}
+            selected={selected === role.value}
+            iconTone={selected === role.value ? 'brand' : 'secondary'}
             trailing={role.active ? undefined : <Badge label={t('auth.comingLater')} tone="neutral" />}
           />
         ))}

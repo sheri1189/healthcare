@@ -3,6 +3,8 @@ import io
 from dataclasses import dataclass
 
 from PIL import Image, ImageOps, UnidentifiedImageError
+from pypdf import PdfReader, PdfWriter
+from pypdf.errors import PyPdfError
 
 from app.core.errors import ApiError
 
@@ -52,6 +54,30 @@ def _reencode(data: bytes, mime: str) -> bytes:
         raise ApiError(422, "invalid_file", "This file could not be read as an image") from error
 
 
+def _strip_pdf_metadata(data: bytes) -> bytes:
+    try:
+        reader = PdfReader(io.BytesIO(data), strict=True)
+        if reader.is_encrypted:
+            raise ApiError(422, "invalid_file", "Encrypted PDF files are not accepted")
+        if len(reader.pages) == 0:
+            raise ApiError(422, "invalid_file", "This PDF has no pages")
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        if writer._info is not None:
+            writer._info.clear()
+        root = writer.root_object
+        if "/Metadata" in root:
+            del root["/Metadata"]
+        output = io.BytesIO()
+        writer.write(output)
+        return output.getvalue()
+    except ApiError:
+        raise
+    except (PyPdfError, OSError, ValueError, KeyError) as error:
+        raise ApiError(422, "invalid_file", "This PDF could not be read") from error
+
+
 def clean_upload(data: bytes) -> CleanFile:
     if not data:
         raise ApiError(422, "invalid_file", "The file is empty")
@@ -60,6 +86,6 @@ def clean_upload(data: bytes) -> CleanFile:
     mime = sniff_mime(data)
     if mime is None:
         raise ApiError(415, "unsupported_type", "Only JPG, PNG and PDF files are accepted")
-    cleaned = data if mime == "application/pdf" else _reencode(data, mime)
+    cleaned = _strip_pdf_metadata(data) if mime == "application/pdf" else _reencode(data, mime)
     extension = {"image/jpeg": "jpg", "image/png": "png", "application/pdf": "pdf"}[mime]
     return CleanFile(cleaned, mime, extension, sha256_hex(cleaned))

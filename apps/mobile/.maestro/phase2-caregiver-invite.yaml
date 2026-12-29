@@ -1,0 +1,30 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: More
+- scrollUntilVisible:
+    element: Caregivers
+- tapOn: Caregivers
+- assertVisible: Family alerts
+- scrollUntilVisible:
+    element: View and help manage
+- tapOn: View and help manage
+- tapOn: Invite a caregiver
+- tapOn:
+    text: Allow and continue
+    optional: true
+- assertVisible: Invitation code
+- assertVisible: Share the code

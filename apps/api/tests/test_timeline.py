@@ -65,3 +65,23 @@ async def test_timeline_other_user_is_denied(
     headers_b, _ = await onboard(client, make_token, user_b)
     response = await client.get(f"/api/v1/timeline?profile_id={profile_a}", headers=headers_b)
     assert response.status_code == 404
+
+
+async def test_timeline_search_filters_by_text(
+    client: AsyncClient, make_token: TokenFactory, user_a: UUID
+) -> None:
+    headers, profile_id = await onboard(client, make_token, user_a)
+    await create(client, headers, profile_id)
+    await client.post(
+        "/api/v1/vitals",
+        json={"profile_id": profile_id, "type": "weight", "value_1": 70},
+        headers=headers,
+    )
+    found = await client.get(
+        f"/api/v1/timeline?profile_id={profile_id}&q=samplecillin", headers=headers
+    )
+    assert found.json()["total"] == 1
+    assert found.json()["items"][0]["kind"] == "medicine"
+    none = await client.get(f"/api/v1/timeline?profile_id={profile_id}&q=zzz", headers=headers)
+    assert none.json()["total"] == 0
+    assert none.json()["items"] == []

@@ -16,7 +16,7 @@ def client_ip(request: Request) -> str | None:
 def record_audit(
     session: AsyncSession,
     request: Request,
-    actor_id: UUID,
+    actor_id: UUID | None,
     action: str,
     entity: str,
     entity_id: UUID | None,

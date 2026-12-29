@@ -2,15 +2,25 @@ from datetime import UTC, datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request, Response
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth import AuthUser, get_auth_user
 from app.core.db import get_session
+from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.models.push import PushToken
 from app.models.user import User
-from app.schemas.account import MeResponse, MeUpdate, OnboardRequest
+from app.schemas.account import (
+    MeResponse,
+    MeUpdate,
+    OnboardRequest,
+    PushTokenRequest,
+    PushTokenResponse,
+)
 from app.services.accounts import AuthAdmin, erase_account, export_account, get_auth_admin
 from app.services.audit import record_audit
+from app.services.caregiver_alerts import has_alert_consent
 from app.services.profiles import ensure_self_profile
 from app.services.storage import FileStore, get_file_store
 
@@ -102,3 +112,44 @@ async def delete_me(
     await erase_account(session, store, auth_admin, user)
     await session.commit()
     return Response(status_code=204)
+
+
+@router.post("/push-tokens", response_model=PushTokenResponse)
+async def register_push_token(
+    body: PushTokenRequest,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> PushTokenResponse:
+    if not await has_alert_consent(session, user.id):
+        raise ApiError(
+            403,
+            "consent_required",
+            "Allow family alerts in Privacy and consents first",
+        )
+    existing = (
+        await session.execute(select(PushToken).where(PushToken.token == body.token))
+    ).scalar_one_or_none()
+    if existing is None:
+        session.add(PushToken(user_id=user.id, token=body.token, platform=body.platform))
+    else:
+        existing.user_id = user.id
+        existing.platform = body.platform
+    record_audit(session, request, user.id, "push_token.register", "user", user.id)
+    await session.commit()
+    return PushTokenResponse(registered=True)
+
+
+@router.delete("/push-tokens", response_model=PushTokenResponse)
+async def remove_push_token(
+    body: PushTokenRequest,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> PushTokenResponse:
+    await session.execute(
+        delete(PushToken).where(PushToken.token == body.token, PushToken.user_id == user.id)
+    )
+    record_audit(session, request, user.id, "push_token.remove", "user", user.id)
+    await session.commit()
+    return PushTokenResponse(registered=False)

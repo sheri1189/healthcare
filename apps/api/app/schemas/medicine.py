@@ -129,6 +129,7 @@ class PrescriptionResponse(BaseModel):
     source: Literal["manual", "ai"]
     verification_status: Literal["unverified", "verified"]
     review_requested_at: datetime | None = None
+    is_sample: bool = False
     created_at: datetime
     items: list[ItemResponse]
     duplicate_alerts: list[DuplicateAlert] = Field(default_factory=list)

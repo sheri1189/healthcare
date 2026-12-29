@@ -1,6 +1,7 @@
 import uuid
+from datetime import date
 
-from sqlalchemy import CheckConstraint, Index, String
+from sqlalchemy import CheckConstraint, Date, Index, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin
@@ -23,3 +24,5 @@ class MedicineRef(Base, TimestampMixin):
     strength: Mapped[str | None] = mapped_column(String(40), nullable=True)
     form: Mapped[str | None] = mapped_column(String(40), nullable=True)
     source: Mapped[str] = mapped_column(String(16), server_default="sample", nullable=False)
+    source_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    verified_on: Mapped[date | None] = mapped_column(Date, nullable=True)

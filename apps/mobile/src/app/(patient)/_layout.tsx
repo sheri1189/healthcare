@@ -1,5 +1,5 @@
 import { Redirect, Tabs } from 'expo-router';
-import { FolderOpen, House, Menu, Pill, type LucideIcon } from 'lucide-react-native';
+import { Building2, FolderOpen, House, Menu, Pill, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { FollowupSync } from '@/features/followups/FollowupSync';
@@ -14,10 +14,15 @@ const TABS: TabDefinition[] = [
   { name: 'home', labelKey: 'nav.home', icon: House },
   { name: 'records', labelKey: 'nav.records', icon: FolderOpen },
   { name: 'medicines', labelKey: 'nav.medicines', icon: Pill },
+  { name: 'clinics', labelKey: 'nav.clinics', icon: Building2 },
   { name: 'settings', labelKey: 'nav.more', icon: Menu },
 ];
 
 const HIDDEN = [
+  'token',
+  'professional',
+  'clinic',
+  'appointments',
   'account',
   'caregivers',
   'consents',
@@ -33,6 +38,9 @@ const HIDDEN = [
   'timeline',
   'trends',
   'vitals',
+  'medicine-safety',
+  'donors',
+  'aid',
 ];
 
 export default function PatientLayout() {

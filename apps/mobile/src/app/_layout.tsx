@@ -12,7 +12,7 @@ import {
 } from '@expo-google-fonts/noto-sans-arabic';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -23,6 +23,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '@/i18n';
 import { SplashOverlay, ToastProvider } from '@/components/ui';
 import { reloadApp, startupReloadAllowed } from '@/i18n/rtl';
+import { PushRegistrationSync } from '@/features/push/PushRegistrationSync';
+import { installCaregiverAlertTapHandler } from '@/features/push/pushRegistration';
 import { queryClient } from '@/lib/queryClient';
 import { useSettings } from '@/stores/settings';
 import { useSession } from '@/stores/session';
@@ -34,8 +36,25 @@ void SplashScreen.preventAutoHideAsync();
 
 function Navigator() {
   const { colors, scheme } = useTheme();
+  const router = useRouter();
 
   useEffect(() => useSession.getState().start(), []);
+
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    void installCaregiverAlertTapHandler(() => router.push('/caregivers')).then((remove) => {
+      if (cancelled) {
+        remove();
+      } else {
+        cleanup = remove;
+      }
+    });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, [router]);
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
@@ -48,6 +67,7 @@ function Navigator() {
           animationDuration: motion.normal + 50,
         }}
       />
+      <PushRegistrationSync />
       <SplashOverlay />
     </View>
   );

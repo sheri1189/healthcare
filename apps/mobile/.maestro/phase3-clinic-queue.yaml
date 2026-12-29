@@ -1,0 +1,29 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+  PASSWORD: seed-password
+  CLINIC: Sample Clinic
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: Clinics
+- assertVisible: Search clinics
+- tapOn: ${CLINIC}
+- assertVisible: Book appointment
+- scrollUntilVisible:
+    element: Get walk-in token
+- tapOn: Get walk-in token
+- assertVisible: Live token
+- assertVisible: Your number
+- assertVisible: Now serving
+- assertVisible: People ahead

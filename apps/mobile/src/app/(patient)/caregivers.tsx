@@ -36,6 +36,7 @@ import { ACCESS_SCOPES, formatCode, type AccessScope, type Invite } from '@/feat
 import { useUpdateCaregiverDelay } from '@/features/account/api';
 import { useSession } from '@/stores/session';
 import { useConsents, useGrantConsent } from '@/features/consents/api';
+import { registerCaregiverPush, usePushStatus } from '@/features/push/pushRegistration';
 import { karachiTimeOf } from '@/features/medicines/dosePlan';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { ProfileSwitcher } from '@/features/profiles/ProfileSwitcher';
@@ -70,6 +71,8 @@ export default function CaregiversScreen() {
   const updateDelay = useUpdateCaregiverDelay();
   const [delayInput, setDelayInput] = useState<string | null>(null);
   const [delayError, setDelayError] = useState(false);
+  const pushStatus = usePushStatus((state) => state.status);
+  const [pushBusy, setPushBusy] = useState(false);
 
   const hasShareConsent = Boolean(
     consents.data?.some((item) => item.type === 'share_record' && item.profile_id === null),
@@ -153,6 +156,35 @@ export default function CaregiversScreen() {
       toast.show(t('caregivers.delaySaved'), 'success');
     } catch {
       toast.show(t('caregivers.delayError'), 'danger');
+    }
+  };
+
+  const pushStatusText = t(
+    pushStatus === 'enabled'
+      ? 'caregivers.pushEnabled'
+      : pushStatus === 'permission_denied'
+        ? 'caregivers.pushDenied'
+        : pushStatus === 'needs_development_build'
+          ? 'caregivers.pushNeedsBuild'
+          : pushStatus === 'consent_missing' || !hasAlertConsent
+            ? 'caregivers.pushConsentMissing'
+            : pushStatus === 'unavailable'
+              ? 'caregivers.pushUnavailable'
+              : pushStatus === 'error'
+                ? 'caregivers.pushError'
+                : 'caregivers.pushUnknown',
+  );
+
+  const onEnablePush = async () => {
+    if (!hasAlertConsent) {
+      router.push('/consents');
+      return;
+    }
+    setPushBusy(true);
+    try {
+      await registerCaregiverPush(true);
+    } finally {
+      setPushBusy(false);
     }
   };
 
@@ -320,6 +352,25 @@ export default function CaregiversScreen() {
       }
     >
       <ProfileSwitcher />
+      <Card>
+        <Text weight="semibold">{t('caregivers.pushTitle')}</Text>
+        <Text variant="small" tone="secondary">
+          {pushStatusText}
+        </Text>
+        <Text variant="small" tone="secondary">
+          {t('caregivers.pushNote')}
+        </Text>
+        {pushStatus !== 'enabled' ? (
+          <Button
+            label={t('caregivers.pushEnable')}
+            icon={BellRing}
+            variant="secondary"
+            loading={pushBusy}
+            disabled={isOffline}
+            onPress={() => void onEnablePush()}
+          />
+        ) : null}
+      </Card>
       {renderAlerts()}
       <Reveal index={1}>
         <View style={styles.section}>

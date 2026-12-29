@@ -13,6 +13,12 @@ import {
   Sun,
   UserRound,
   Users,
+  Stethoscope,
+  ShieldAlert,
+  Droplet,
+  HandHeart,
+  Pill,
+  GraduationCap,
 } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -115,6 +121,48 @@ export default function SettingsScreen() {
             title={t('settings.caregivers')}
             subtitle={t('settings.caregiversHint')}
             onPress={() => router.push('/caregivers')}
+          />
+          <ListRow
+            icon={Stethoscope}
+            title={t('clinic.clinicArea')}
+            subtitle={t('clinic.professionalSubtitle')}
+            onPress={() => router.push('/professional')}
+          />
+          <ListRow
+            icon={ShieldAlert}
+            title={t('network.safetyTitle')}
+            subtitle={t('network.safetySubtitle')}
+            onPress={() => router.push('/medicine-safety')}
+          />
+          <ListRow
+            icon={Droplet}
+            title={t('network.donorsTitle')}
+            subtitle={t('network.donorsSubtitle')}
+            onPress={() => router.push('/donors')}
+          />
+          <ListRow
+            icon={HandHeart}
+            title={t('network.aidTitle')}
+            subtitle={t('network.aidSubtitle')}
+            onPress={() => router.push('/aid')}
+          />
+          <ListRow
+            icon={Pill}
+            title={t('network.pharmacistArea')}
+            subtitle={t('clinic.professionalSubtitle')}
+            onPress={() => router.push('/professional')}
+          />
+          <ListRow
+            icon={GraduationCap}
+            title={t('student.teachingTitle')}
+            subtitle={t('student.teachingSubtitle')}
+            onPress={() => router.push('/teaching-match')}
+          />
+          <ListRow
+            icon={GraduationCap}
+            title={t('student.area')}
+            subtitle={t('student.registerSubtitle')}
+            onPress={() => router.push('/student-dashboard')}
           />
           <ListRow
             icon={Database}

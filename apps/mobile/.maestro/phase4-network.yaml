@@ -1,0 +1,36 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+  PASSWORD: ${PASSWORD}
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: More
+- scrollUntilVisible:
+    element: Medicine safety
+- tapOn: Medicine safety
+- assertVisible: Check a medicine against imported safety alerts.
+- tapOn: Medicine name
+- inputText: Sample Medicine
+- tapOn: Search alerts
+- assertVisible: No alert found
+- back
+- scrollUntilVisible:
+    element: Blood donors
+- tapOn: Blood donors
+- assertVisible: Numbers stay hidden until a donor accepts your request.
+- back
+- scrollUntilVisible:
+    element: Aid directory
+- tapOn: Aid directory
+- assertVisible: Verified welfare and aid programs.

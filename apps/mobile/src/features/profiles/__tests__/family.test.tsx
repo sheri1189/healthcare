@@ -14,6 +14,9 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('../api');
 jest.mock('@/lib/useNetwork');
+jest.mock('@/features/profiles/activeProfile', () => ({
+  useActiveProfile: () => ({ profile: null, isPending: false }),
+}));
 
 const mockedProfiles = useProfiles as jest.MockedFunction<typeof useProfiles>;
 const mockedNetwork = useNetwork as jest.MockedFunction<typeof useNetwork>;

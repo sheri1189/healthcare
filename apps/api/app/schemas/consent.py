@@ -5,7 +5,14 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict
 
 ConsentType = Literal[
-    "terms", "privacy", "upload_documents", "share_record", "caregiver_alerts", "ai_extraction"
+    "terms",
+    "privacy",
+    "upload_documents",
+    "share_record",
+    "caregiver_alerts",
+    "ai_extraction",
+    "clinician_alerts",
+    "student_matching",
 ]
 
 

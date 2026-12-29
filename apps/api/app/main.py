@@ -9,17 +9,27 @@ from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.routers import (
     access,
+    admin,
+    aid,
+    alerts,
     analytics,
+    clinics,
     consents,
+    dental,
     documents,
+    donors,
     doses,
     duplicates,
     extractions,
     followups,
     health,
     me,
+    pharmacist,
     prescriptions,
     profiles,
+    queue,
+    share,
+    student,
     timeline,
     vitals,
 )
@@ -59,6 +69,16 @@ def create_app() -> FastAPI:
     application.include_router(vitals.router, prefix=API_PREFIX)
     application.include_router(analytics.router, prefix=API_PREFIX)
     application.include_router(timeline.router, prefix=API_PREFIX)
+    application.include_router(share.router, prefix=API_PREFIX)
+    application.include_router(clinics.router, prefix=API_PREFIX)
+    application.include_router(queue.router, prefix=API_PREFIX)
+    application.include_router(dental.router, prefix=API_PREFIX)
+    application.include_router(pharmacist.router, prefix=API_PREFIX)
+    application.include_router(alerts.router, prefix=API_PREFIX)
+    application.include_router(donors.router, prefix=API_PREFIX)
+    application.include_router(aid.router, prefix=API_PREFIX)
+    application.include_router(admin.router, prefix=API_PREFIX)
+    application.include_router(student.router, prefix=API_PREFIX)
     return application
 
 

@@ -13,6 +13,7 @@ from app.models.medicine import Prescription
 from app.models.user import User
 from app.schemas.followup import FollowupAnswerRequest, FollowupResponse
 from app.services.audit import record_audit
+from app.services.clinician_alerts import maybe_alert_clinician
 from app.services.dosing import karachi_today
 from app.services.followups import to_responses
 from app.services.medicines import now_utc
@@ -75,6 +76,8 @@ async def answer_followup(
         raise ApiError(409, "followup_answered", "This check-in was already answered")
     followup.answer = body.answer
     followup.answered_at = now_utc()
+    await session.flush()
+    await maybe_alert_clinician(session, followup)
     record_audit(session, request, user.id, "followup.answer", "followup", followup.id)
     await session.commit()
     await session.refresh(followup)

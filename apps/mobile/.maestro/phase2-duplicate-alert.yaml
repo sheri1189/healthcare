@@ -1,0 +1,27 @@
+appId: com.shifora.app
+env:
+  EMAIL: seed.patient@example.com
+---
+- launchApp:
+    clearState: true
+- tapOn: Sign in
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: Sign in
+    index: 1
+- assertVisible: Quick actions
+- tapOn: Medicines
+- tapOn: Add medicine
+- tapOn: As written on the prescription
+- inputText: Samplecillin
+- hideKeyboard
+- scrollUntilVisible:
+    element: I will ask a pharmacist about this before taking both
+- assertVisible: Same ingredient twice
+- tapOn: I will ask a pharmacist about this before taking both
+- tapOn: I checked these details against the prescription
+- tapOn: Save medicine

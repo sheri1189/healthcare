@@ -56,6 +56,7 @@ async def test_create_list_read(
     created = await create(client, headers, profile_id)
     item = created["items"][0]  # type: ignore[index]
     assert created["source"] == "manual"
+    assert created["is_sample"] is False
     assert created["verification_status"] == "unverified"
     assert item["confirmed_at"] is not None
     assert item["schedule"]["times"] == ["08:00", "20:00"]

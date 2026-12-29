@@ -1,4 +1,5 @@
 import logging
+import re
 from typing import Any
 
 from google import genai
@@ -13,6 +14,43 @@ from app.ai.base import (
 from app.ai.types import ExtractionResult
 
 logger = logging.getLogger("shifora.ai")
+
+DROP_KEYS = {"title", "default", "maxLength", "minLength", "maxItems", "minItems"}
+
+
+def clean_schema(node: Any) -> Any:
+    if isinstance(node, dict):
+        return {key: clean_schema(value) for key, value in node.items() if key not in DROP_KEYS}
+    if isinstance(node, list):
+        return [clean_schema(item) for item in node]
+    return node
+
+
+def response_json_schema() -> dict[str, Any]:
+    schema = clean_schema(ExtractionResult.model_json_schema())
+    defs = schema.pop("$defs", {})
+
+    def inline(node: Any) -> Any:
+        if isinstance(node, dict):
+            if "$ref" in node:
+                name = str(node["$ref"]).rsplit("/", 1)[-1]
+                return inline(defs.get(name, {}))
+            return {key: inline(value) for key, value in node.items()}
+        if isinstance(node, list):
+            return [inline(item) for item in node]
+        return node
+
+    cleaned: dict[str, Any] = inline(schema)
+    return cleaned
+
+
+def safe_error_message(error: Exception) -> str:
+    message = getattr(error, "message", None) or str(error)
+    message = re.sub(
+        r"(?i)(api[_-]?key|x-goog-api-key)[:=\s]*[^\s,;]+", r"\1=[redacted]", str(message)
+    )
+    return message[:500]
+
 
 SYSTEM_INSTRUCTION = (
     "Transcribe only what is visible in this document. Do not diagnose, advise, correct or "
@@ -44,8 +82,7 @@ class GeminiExtractor:
         config = types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
             response_mime_type="application/json",
-            response_schema=ExtractionResult,
-            temperature=0,
+            response_json_schema=response_json_schema(),
         )
         try:
             response = await self._client.aio.models.generate_content(
@@ -56,10 +93,14 @@ class GeminiExtractor:
         except errors.ClientError as error:
             if error.code == 429:
                 raise ExtractorRateLimited() from error
-            logger.warning("gemini client error code=%s", error.code)
+            logger.warning(
+                "gemini client error code=%s message=%s", error.code, safe_error_message(error)
+            )
             raise ExtractorInvalid() from error
         except errors.ServerError as error:
-            logger.warning("gemini server error code=%s", error.code)
+            logger.warning(
+                "gemini server error code=%s message=%s", error.code, safe_error_message(error)
+            )
             raise ExtractorUnavailable() from error
         except Exception as error:
             logger.warning("gemini call failed: %s", type(error).__name__)

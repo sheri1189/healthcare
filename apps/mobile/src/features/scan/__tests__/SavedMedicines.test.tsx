@@ -58,3 +58,19 @@ describe('SavedMedicines', () => {
     expect(await findByText('Done')).toBeTruthy();
   });
 });
+
+describe('SavedMedicines sample label', () => {
+  it('labels sample data clearly and hides the label otherwise', async () => {
+    voices.mockResolvedValue([]);
+    const sample = await renderWithTheme(
+      <SavedMedicines items={[item('i1', 'Samplecillin')]} isSample onDone={jest.fn()} />,
+    );
+    expect(await sample.findByText('Sample data')).toBeTruthy();
+    expect(await sample.findByText(/not real medicines/)).toBeTruthy();
+    sample.unmount();
+    const real = await renderWithTheme(
+      <SavedMedicines items={[item('i1', 'Samplecillin')]} onDone={jest.fn()} />,
+    );
+    expect(real.queryByText('Sample data')).toBeNull();
+  });
+});

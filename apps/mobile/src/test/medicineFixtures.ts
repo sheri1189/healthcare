@@ -14,6 +14,7 @@ export const entryOf = (
     name: string;
     source: PrescriptionSource;
     verificationStatus: VerificationStatus;
+    isSample: boolean;
   }> = {},
 ): MedicineEntry => {
   const frequency = overrides.frequency ?? 'twice_daily';
@@ -22,6 +23,7 @@ export const entryOf = (
     source: overrides.source ?? 'manual',
     verificationStatus: overrides.verificationStatus ?? 'unverified',
     reviewRequestedAt: null,
+    isSample: overrides.isSample ?? false,
     item: {
       id: `i-${overrides.scheduleId ?? 's1'}`,
       name: overrides.name ?? 'Samplecillin',

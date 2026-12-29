@@ -17,7 +17,7 @@ from sqlalchemy.pool import StaticPool
 from app.core.auth import TokenVerifier, get_token_verifier
 from app.core.config import get_settings
 from app.core.db import get_session
-from app.core.ratelimit import upload_limiter
+from app.core.ratelimit import alert_report_limiter, blood_request_limiter, upload_limiter
 from app.main import create_app
 from app.models import Base
 from app.services.accounts import get_auth_admin
@@ -91,6 +91,8 @@ def auth_admin() -> FakeAuthAdmin:
 @pytest.fixture(autouse=True)
 def reset_limiters() -> None:
     upload_limiter.reset()
+    alert_report_limiter.reset()
+    blood_request_limiter.reset()
 
 
 @pytest.fixture(autouse=True)

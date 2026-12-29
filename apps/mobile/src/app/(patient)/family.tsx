@@ -17,7 +17,9 @@ import {
   Text,
 } from '@/components/ui';
 import { PressableScale } from '@/components/ui/PressableScale';
+import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useProfiles } from '@/features/profiles/api';
+import { ShareCard } from '@/features/share/ShareCard';
 import { ageInYears, type Profile } from '@/features/profiles/schema';
 import { useNetwork } from '@/lib/useNetwork';
 import { radius, spacing } from '@/theme/tokens';
@@ -58,6 +60,7 @@ export default function FamilyScreen() {
   const router = useRouter();
   const { isOffline } = useNetwork();
   const { data, isPending, isError, refetch } = useProfiles();
+  const { profile: activeProfile } = useActiveProfile();
 
   const renderBody = () => {
     if (data) {
@@ -121,6 +124,7 @@ export default function FamilyScreen() {
     >
       <Text tone="secondary">{t('profiles.subtitle')}</Text>
       <View style={styles.list}>{renderBody()}</View>
+      {activeProfile ? <ShareCard profileId={activeProfile.id} profileName={activeProfile.name} /> : null}
       <Button
         label={t('profiles.add')}
         icon={Plus}

@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { toneColor, type Tone } from '@/theme/tone';
-import { control, radius, spacing, type ControlSize } from '@/theme/tokens';
+import { control, radius, spacing, touchTarget, type ControlSize } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Icon } from './Icon';
@@ -66,6 +66,7 @@ export function Button({
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
+      hitSlop={size === 'sm' ? { top: (touchTarget - control.sm) / 2, bottom: (touchTarget - control.sm) / 2 } : undefined}
       onPress={onPress}
       style={[
         styles.base,

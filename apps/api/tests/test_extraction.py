@@ -338,6 +338,7 @@ async def test_confirmed_ai_prescription_is_unverified_and_linked(
     assert created.status_code == 201
     assert created.json()["source"] == "ai"
     assert created.json()["verification_status"] == "unverified"
+    assert created.json()["is_sample"] is True
     assert created.json()["document_id"] == document["id"]
     assert created.json()["items"][0]["schedule"] is not None
 

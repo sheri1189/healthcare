@@ -201,7 +201,7 @@ async def test_export_and_delete_cover_extractions_grants_alerts_and_jobs(
         )
         await session.commit()
     body = (await client.get("/api/v1/me/export", headers=headers_a)).json()
-    assert body["export_version"] == 2
+    assert body["export_version"] == 5
     assert len(body["ai_extractions"]) == 1
     assert len(body["shared_with_me"]) == 1
     assert body["shared_with_me"][0]["profile_id"] == profile_b

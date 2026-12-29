@@ -39,11 +39,12 @@ async def list_timeline(
     profile_id: UUID,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
+    q: Annotated[str | None, Query(max_length=100)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> Page[TimelineEvent]:
     await get_owned_profile(session, user.id, profile_id)
-    window = page * limit
+    window = 500 if q else page * limit
     events: list[TimelineEvent] = []
 
     documents = (
@@ -137,9 +138,18 @@ async def list_timeline(
         )
 
     events.sort(key=lambda event: event.occurred_at, reverse=True)
+    if q:
+        needle = q.strip().lower()
+        events = [
+            event
+            for event in events
+            if needle in event.kind.lower()
+            or needle in event.title.lower()
+            or needle in (event.detail or "").lower()
+        ]
 
-    total = 0
-    for model in (Document, Vital, Prescription):
+    total = len(events) if q else 0
+    for model in () if q else (Document, Vital, Prescription):
         total += (
             await session.execute(
                 select(func.count())
