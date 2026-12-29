@@ -18,6 +18,7 @@ from app.schemas.medicine import ItemFields, ItemUpdate, PrescriptionCreate, Pre
 from app.services.access import get_readable_profile
 from app.services.audit import record_audit
 from app.services.dosing import end_date_for
+from app.services.duplicates import check_duplicates
 from app.services.extraction import latest_extraction
 from app.services.followups import schedule_followups
 from app.services.medicines import (
@@ -85,6 +86,9 @@ async def create_prescription(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> PrescriptionResponse:
     await get_owned_profile(session, user.id, body.profile_id)
+    duplicate_alerts = (
+        await check_duplicates(session, body.profile_id, [item.name for item in body.items])
+    ).alerts
     source = "manual"
     if body.document_id is not None:
         if not body.confirmed or not all(item.all_fields_confirmed() for item in body.items):
@@ -119,10 +123,13 @@ async def create_prescription(
         session.add(item)
         await session.flush()
         session.add(build_schedule(item.id, fields, today))
-    schedule_followups(session, prescription, today)
+    if any(fields.frequency != "as_needed" for fields in body.items):
+        schedule_followups(session, prescription, today)
     record_audit(session, request, user.id, "prescription.create", "prescription", prescription.id)
     await session.commit()
-    return (await load_prescriptions(session, [prescription.id]))[0]
+    created = (await load_prescriptions(session, [prescription.id]))[0]
+    created.duplicate_alerts = duplicate_alerts
+    return created
 
 
 @router.get("/{prescription_id}", response_model=PrescriptionResponse)

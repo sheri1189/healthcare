@@ -424,3 +424,41 @@ async def test_submit_review_and_confirm_are_owner_only_and_idempotent(
         reconfirmed.json()["items"][0]["confirmed_at"]
         == confirmed.json()["items"][0]["confirmed_at"]
     )
+
+
+async def test_create_response_includes_duplicate_alerts_and_skips_as_needed_followups(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    user_a: UUID,
+    session_factory: object,
+) -> None:
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+
+    from app.models.reference import MedicineRef
+    from app.services.duplicates import brand_key
+
+    assert isinstance(session_factory, async_sessionmaker)
+    async with session_factory() as session:
+        for name in ("Fevrex", "Painoff"):
+            session.add(
+                MedicineRef(
+                    brand_name=name, brand_key=brand_key(name), salt="paracetamol", source="sample"
+                )
+            )
+        await session.commit()
+    headers, profile_id = await onboard(client, make_token, user_a)
+    created = await create(
+        client, headers, profile_id, medicine(name="Fevrex"), medicine(name="Painoff")
+    )
+    assert created["duplicate_alerts"] == [{"salt": "paracetamol", "names": ["Fevrex", "Painoff"]}]
+    as_needed = await create(
+        client,
+        headers,
+        profile_id,
+        medicine(name="Pain", frequency="as_needed", times=[]),
+    )
+    followups = (
+        await client.get(f"/api/v1/followups?profile_id={profile_id}", headers=headers)
+    ).json()
+    assert followups
+    assert all(item["prescription_id"] != as_needed["id"] for item in followups)

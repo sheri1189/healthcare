@@ -27,6 +27,7 @@ CONSENT_VERSION = "1"
 
 @router.get("", response_model=Page[ConsentResponse])
 async def list_consents(
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
     page: Annotated[int, Query(ge=1)] = 1,
@@ -46,6 +47,8 @@ async def list_consents(
         .offset((page - 1) * limit)
         .limit(limit)
     )
+    record_audit(session, request, user.id, "consent.list", "user", user.id)
+    await session.commit()
     return Page[ConsentResponse](
         items=[ConsentResponse.model_validate(row) for row in rows.scalars()],
         total=total,

@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from app.schemas.duplicates import DuplicateAlert
 from app.services.dosing import VALID_INTERVALS, required_time_count
 
 Frequency = Literal[
@@ -130,6 +131,7 @@ class PrescriptionResponse(BaseModel):
     review_requested_at: datetime | None = None
     created_at: datetime
     items: list[ItemResponse]
+    duplicate_alerts: list[DuplicateAlert] = Field(default_factory=list)
 
 
 class DoseResponse(BaseModel):

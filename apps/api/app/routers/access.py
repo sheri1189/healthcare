@@ -90,6 +90,7 @@ async def create_access(
 @router.get("/profiles/{profile_id}/access", response_model=list[AccessResponse])
 async def list_access(
     profile_id: UUID,
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> list[AccessResponse]:
@@ -106,6 +107,8 @@ async def list_access(
         .scalars()
         .all()
     )
+    record_audit(session, request, user.id, "access.list", "profile", profile_id)
+    await session.commit()
     return [
         AccessResponse(
             id=row.id,
@@ -189,6 +192,7 @@ async def accept_access(
 
 @router.get("/access/shared", response_model=list[SharedProfile])
 async def list_shared(
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> list[SharedProfile]:
@@ -205,6 +209,8 @@ async def list_shared(
             .order_by(Profile.name)
         )
     ).all()
+    record_audit(session, request, user.id, "access.shared_list", "user", user.id)
+    await session.commit()
     return [
         SharedProfile(
             access_id=grant.id,
@@ -236,6 +242,7 @@ async def leave_shared(
 
 @router.get("/caregiver/alerts", response_model=list[CaregiverAlertResponse])
 async def list_alerts(
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> list[CaregiverAlertResponse]:
@@ -291,11 +298,14 @@ async def list_alerts(
                 created_at=alert.created_at,
             )
         )
+    record_audit(session, request, user.id, "caregiver.alerts_list", "user", user.id)
+    await session.commit()
     return result
 
 
 @router.post("/caregiver/alerts/seen", status_code=204)
 async def mark_seen(
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> Response:
@@ -304,5 +314,6 @@ async def mark_seen(
         .where(CaregiverAlert.grantee_user_id == user.id, CaregiverAlert.seen_at.is_(None))
         .values(seen_at=datetime.now(UTC))
     )
+    record_audit(session, request, user.id, "caregiver.alerts_seen", "user", user.id)
     await session.commit()
     return Response(status_code=204)

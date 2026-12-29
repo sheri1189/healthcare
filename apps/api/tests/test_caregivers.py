@@ -463,3 +463,29 @@ async def test_manage_scope_grantee_can_log_doses_view_cannot(
     allowed = await client.post("/api/v1/doses/logs", json=payload, headers=manager)
     assert allowed.status_code == 201, allowed.text
     assert allowed.json()["result"] == "created"
+
+
+async def test_access_and_alert_reads_are_audited(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    session_factory: async_sessionmaker[AsyncSession],
+    user_a: UUID,
+    user_b: UUID,
+) -> None:
+    from app.models.audit import AuditLog
+
+    owner, profile_id, caregiver, _ = await link(client, make_token, user_a, user_b)
+    await client.get(f"/api/v1/profiles/{profile_id}/access", headers=owner)
+    await client.get("/api/v1/access/shared", headers=caregiver)
+    await client.get("/api/v1/caregiver/alerts", headers=caregiver)
+    await client.post("/api/v1/caregiver/alerts/seen", headers=caregiver)
+    await client.get("/api/v1/consents", headers=owner)
+    async with session_factory() as session:
+        actions = set((await session.execute(select(AuditLog.action))).scalars().all())
+    assert {
+        "access.list",
+        "access.shared_list",
+        "caregiver.alerts_list",
+        "caregiver.alerts_seen",
+        "consent.list",
+    } <= actions

@@ -99,6 +99,7 @@ async def extract_document(
 @router.get("/documents/{document_id}/extraction", response_model=ExtractionResponse)
 async def read_extraction(
     document_id: UUID,
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ExtractionResponse:
@@ -106,4 +107,6 @@ async def read_extraction(
     extraction = await latest_extraction(session, document.id)
     if extraction is None:
         raise ApiError(404, "extraction_not_found", "This document has not been read yet")
+    record_audit(session, request, user.id, "document.extraction_read", "document", document.id)
+    await session.commit()
     return to_response(extraction)
