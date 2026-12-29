@@ -31,10 +31,11 @@ export default function SharedProfileScreen() {
   const router = useRouter();
   const toast = useToast();
   const { isOffline } = useNetwork();
-  const { profileId, accessId, name } = useLocalSearchParams<{
+  const { profileId, accessId, name, scope } = useLocalSearchParams<{
     profileId?: string;
     accessId?: string;
     name?: string;
+    scope?: string;
   }>();
   const medicines = useMedicines(profileId);
   const analytics = usePatientAnalytics(profileId, 7);
@@ -92,7 +93,9 @@ export default function SharedProfileScreen() {
       languageButton={false}
       header={<ScreenHeader title={name ?? t('caregivers.sharedTitle')} backLabel={t('common.back')} onBack={() => router.back()} />}
     >
-      <Text tone="secondary">{t('caregivers.readOnly')}</Text>
+      <Text tone="secondary">
+        {t(scope === 'manage' ? 'caregivers.manageAccess' : 'caregivers.readOnly')}
+      </Text>
       {analytics.data ? (
         <Reveal index={0}>
           <AdherenceWidget analytics={analytics.data} onPress={() => undefined} />

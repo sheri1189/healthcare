@@ -9,6 +9,7 @@ import {
   sharedProfileSchema,
   type Access,
   type CaregiverAlert,
+  type AccessScope,
   type Invite,
   type SharedProfile,
 } from './schema';
@@ -30,12 +31,12 @@ export function useAccessList(profileId: string | undefined) {
 
 export function useCreateInvite(profileId: string) {
   const client = useQueryClient();
-  return useMutation<Invite, Error, number | null>({
-    mutationFn: async (days) =>
+  return useMutation<Invite, Error, { days: number | null; scope: AccessScope }>({
+    mutationFn: async ({ days, scope }) =>
       inviteSchema.parse(
         await apiRequest<unknown>(`/profiles/${profileId}/access`, {
           method: 'POST',
-          body: { expires_in_days: days },
+          body: { expires_in_days: days, scope },
         }),
       ),
     onSuccess: () => client.invalidateQueries({ queryKey: accessKey(profileId) }),

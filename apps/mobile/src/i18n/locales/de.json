@@ -833,7 +833,8 @@
     },
     "reminderProblemTitle": "Erinnerungen an die Kontrolle sind aus",
     "reminderDenied": "Benachrichtigungen sind aus, daher erreichen Sie die Erinnerungen an die Kontrolle nicht. Schalten Sie sie in den Telefoneinstellungen ein. Kontrollen erscheinen weiterhin hier in der App.",
-    "reminderFailed": "Erinnerungen an die Kontrolle konnten auf diesem Telefon nicht eingerichtet werden. Kontrollen erscheinen weiterhin hier in der App."
+    "reminderFailed": "Erinnerungen an die Kontrolle konnten auf diesem Telefon nicht eingerichtet werden. Kontrollen erscheinen weiterhin hier in der App.",
+    "noProfileMessage": "Fügen Sie zuerst ein Familienprofil hinzu. Kontrollen erscheinen hier, nachdem Medikamente hinzugefügt wurden."
   },
   "caregivers": {
     "title": "Betreuende",
@@ -849,7 +850,7 @@
     },
     "resolved": "Erledigt",
     "mineTitle": "Wer {{name}} sehen kann",
-    "mineBody": "Eingeladene Personen sehen Medikamente und den Einnahmestatus. Sie können nichts ändern. Du kannst sie jederzeit entfernen.",
+    "mineBody": "Eingeladene Personen können Medikamente und Einnahmestatus sehen. Mit Verwaltungszugang können sie auch bei den Medikamenten helfen. Sie können sie jederzeit entfernen.",
     "accepted": "Betreuende Person",
     "pending": "Einladung",
     "active": "Hat Zugriff",
@@ -886,6 +887,25 @@
     "noMedicinesTitle": "Noch keine Medikamente",
     "noMedicinesMessage": "Diesem Profil wurde noch nichts hinzugefügt.",
     "leave": "Dieses Profil nicht mehr ansehen",
-    "left": "Du siehst dieses Profil nicht mehr"
+    "left": "Du siehst dieses Profil nicht mehr",
+    "alertsEmpty": "Zurzeit keine Familienhinweise.",
+    "alertsErrorTitle": "Familienhinweise konnten nicht geladen werden",
+    "alertsErrorMessage": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Verpasste Hinweise warten möglicherweise noch.",
+    "noProfileMessage": "Fügen Sie zuerst ein Familienprofil hinzu und laden Sie dann eine Betreuungsperson für dieses Profil ein.",
+    "scopeTitle": "Was dürfen sie tun?",
+    "scope": {
+      "view": "Nur ansehen",
+      "manage": "Ansehen und mitverwalten"
+    },
+    "scopeViewBody": "Sie können Medikamente, Einnahmestatus und Therapietreue sehen. Sie können nichts ändern.",
+    "scopeManageBody": "Sie können Medikamente und Einnahmestatus sehen und bei der Verwaltung der Medikamente dieses Profils helfen. Dokumente, Vitalwerte und Notfalldetails bleiben privat.",
+    "delayTitle": "Verzögerung des Hinweises bei verpasster Dosis",
+    "delayBody": "Wie lange nach Fälligkeit einer Dosis Ihre Betreuungsperson benachrichtigt wird, in Minuten. Zwischen 5 und 1440.",
+    "delayLabel": "Minuten",
+    "delaySave": "Verzögerung speichern",
+    "delaySaved": "Hinweisverzögerung gespeichert",
+    "delayError": "Die Verzögerung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "delayInvalid": "Geben Sie eine ganze Zahl von 5 bis 1440 ein",
+    "manageAccess": "Sie können dieses Profil sehen und bei der Verwaltung seiner Medikamente helfen."
   }
 }

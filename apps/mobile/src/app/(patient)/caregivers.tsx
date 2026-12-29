@@ -18,6 +18,7 @@ import {
   Screen,
   ScreenHeader,
   SectionHeader,
+  SegmentedControl,
   SkeletonCard,
   Text,
   useToast,
@@ -31,7 +32,9 @@ import {
   useRevokeAccess,
   useSharedProfiles,
 } from '@/features/caregivers/api';
-import { formatCode, type Invite } from '@/features/caregivers/schema';
+import { ACCESS_SCOPES, formatCode, type AccessScope, type Invite } from '@/features/caregivers/schema';
+import { useUpdateCaregiverDelay } from '@/features/account/api';
+import { useSession } from '@/stores/session';
 import { useConsents, useGrantConsent } from '@/features/consents/api';
 import { karachiTimeOf } from '@/features/medicines/dosePlan';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
@@ -49,7 +52,7 @@ export default function CaregiversScreen() {
   const format = useFormat();
   const { colors } = useTheme();
   const { isOffline } = useNetwork();
-  const { profile } = useActiveProfile();
+  const { profile, isPending: profilesPending } = useActiveProfile();
   const alerts = useCaregiverAlerts();
   const shared = useSharedProfiles();
   const access = useAccessList(profile?.id);
@@ -62,6 +65,11 @@ export default function CaregiversScreen() {
   const [code, setCode] = useState('');
   const [invite, setInvite] = useState<Invite | null>(null);
   const [askConsent, setAskConsent] = useState(false);
+  const [scope, setScope] = useState<AccessScope>('view');
+  const delayMinutes = useSession((state) => state.me?.caregiver_alert_delay_minutes ?? 60);
+  const updateDelay = useUpdateCaregiverDelay();
+  const [delayInput, setDelayInput] = useState<string | null>(null);
+  const [delayError, setDelayError] = useState(false);
 
   const hasShareConsent = Boolean(
     consents.data?.some((item) => item.type === 'share_record' && item.profile_id === null),
@@ -80,7 +88,7 @@ export default function CaregiversScreen() {
 
   const makeInvite = async () => {
     try {
-      setInvite(await createInvite.mutateAsync(null));
+      setInvite(await createInvite.mutateAsync({ days: null, scope }));
     } catch {
       toast.show(t('caregivers.inviteError'), 'danger');
     }
@@ -132,9 +140,51 @@ export default function CaregiversScreen() {
     await Share.share({ message: t('caregivers.shareMessage', { code: formatCode(invite.code) }) });
   };
 
+  const onSaveDelay = async () => {
+    const minutes = Number(delayInput ?? delayMinutes);
+    if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1440) {
+      setDelayError(true);
+      return;
+    }
+    setDelayError(false);
+    try {
+      await updateDelay.mutateAsync(minutes);
+      setDelayInput(null);
+      toast.show(t('caregivers.delaySaved'), 'success');
+    } catch {
+      toast.show(t('caregivers.delayError'), 'danger');
+    }
+  };
+
   const renderAlerts = () => {
-    if (!alerts.data || alerts.data.length === 0) {
-      return null;
+    if (alerts.isPending) {
+      return (
+        <View style={styles.section}>
+          <SectionHeader title={t('caregivers.alertsTitle')} />
+          <SkeletonCard />
+        </View>
+      );
+    }
+    if (alerts.isError || !alerts.data) {
+      return (
+        <View style={styles.section}>
+          <SectionHeader title={t('caregivers.alertsTitle')} />
+          <ErrorState
+            offline={isOffline}
+            title={t('caregivers.alertsErrorTitle')}
+            message={t('caregivers.alertsErrorMessage')}
+            onRetry={() => void alerts.refetch()}
+          />
+        </View>
+      );
+    }
+    if (alerts.data.length === 0) {
+      return (
+        <View style={styles.section}>
+          <SectionHeader title={t('caregivers.alertsTitle')} />
+          <Text tone="secondary">{t('caregivers.alertsEmpty')}</Text>
+        </View>
+      );
     }
     return (
       <Reveal index={0}>
@@ -182,11 +232,11 @@ export default function CaregiversScreen() {
               key={item.access_id}
               icon={Users}
               title={item.name}
-              subtitle={t(`profiles.relation.${item.relation}`)}
+              subtitle={`${t(`profiles.relation.${item.relation}`)} · ${t(`caregivers.scope.${item.scope}`)}`}
               onPress={() =>
                 router.push({
                   pathname: '/shared',
-                  params: { profileId: item.profile_id, accessId: item.access_id, name: item.name },
+                  params: { profileId: item.profile_id, accessId: item.access_id, name: item.name, scope: item.scope },
                 })
               }
             />
@@ -222,6 +272,7 @@ export default function CaregiversScreen() {
               </Text>
               <Badge tone={item.accepted ? 'success' : 'warning'} label={t(item.accepted ? 'caregivers.active' : 'caregivers.waitingForCode')} />
             </View>
+            <Badge tone="neutral" label={t(`caregivers.scope.${item.scope}`)} />
             <Text variant="small" tone="secondary">
               {format.date(new Date(item.created_at))}
             </Text>
@@ -234,6 +285,18 @@ export default function CaregiversScreen() {
             />
           </Card>
         ))
+      );
+    }
+    if (!profile && !profilesPending) {
+      return (
+        <Card>
+          <EmptyState
+            title={t('scan.noProfileTitle')}
+            message={t('caregivers.noProfileMessage')}
+            actionLabel={t('scan.openFamily')}
+            onAction={() => router.push('/family')}
+          />
+        </Card>
       );
     }
     if (access.isPending || !profile) {
@@ -263,6 +326,18 @@ export default function CaregiversScreen() {
           <SectionHeader title={t('caregivers.mineTitle', { name: profile?.name ?? '' })} />
           <Text tone="secondary">{t('caregivers.mineBody')}</Text>
           {renderAccess()}
+          <Text weight="semibold">{t('caregivers.scopeTitle')}</Text>
+          <SegmentedControl
+            value={scope}
+            options={ACCESS_SCOPES.map((value) => ({
+              value,
+              label: t(`caregivers.scope.${value}`),
+            }))}
+            onChange={setScope}
+          />
+          <Text variant="small" tone="secondary">
+            {t(scope === 'manage' ? 'caregivers.scopeManageBody' : 'caregivers.scopeViewBody')}
+          </Text>
           <Button
             label={t('caregivers.invite')}
             icon={UserPlus}
@@ -283,6 +358,27 @@ export default function CaregiversScreen() {
               />
             </Card>
           ) : null}
+          <Card>
+            <Text weight="semibold">{t('caregivers.delayTitle')}</Text>
+            <Text variant="small" tone="secondary">
+              {t('caregivers.delayBody')}
+            </Text>
+            <Input
+              label={t('caregivers.delayLabel')}
+              value={delayInput ?? String(delayMinutes)}
+              keyboardType="number-pad"
+              maxLength={4}
+              error={delayError ? t('caregivers.delayInvalid') : undefined}
+              onChangeText={setDelayInput}
+            />
+            <Button
+              label={t('caregivers.delaySave')}
+              variant="secondary"
+              loading={updateDelay.isPending}
+              disabled={isOffline}
+              onPress={() => void onSaveDelay()}
+            />
+          </Card>
         </View>
       </Reveal>
       <Reveal index={2}>

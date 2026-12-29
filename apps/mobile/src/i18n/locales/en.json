@@ -833,7 +833,8 @@
     },
     "reminderProblemTitle": "Check-in reminders are off",
     "reminderDenied": "Notifications are off, so check-in reminders cannot reach you. Turn them on in your phone settings. Check-ins still appear here in the app.",
-    "reminderFailed": "Check-in reminders could not be set on this phone. Check-ins still appear here in the app."
+    "reminderFailed": "Check-in reminders could not be set on this phone. Check-ins still appear here in the app.",
+    "noProfileMessage": "Add a family profile first. Check-ins appear here after medicines are added."
   },
   "caregivers": {
     "title": "Caregivers",
@@ -849,7 +850,7 @@
     },
     "resolved": "Resolved",
     "mineTitle": "Who can see {{name}}",
-    "mineBody": "People you invite can see medicines and dose status. They cannot change anything. You can remove them at any time.",
+    "mineBody": "People you invite can see medicines and dose status. With manage access they can also help manage medicines. You can remove them at any time.",
     "accepted": "Caregiver",
     "pending": "Invitation",
     "active": "Has access",
@@ -886,6 +887,25 @@
     "noMedicinesTitle": "No medicines yet",
     "noMedicinesMessage": "Nothing has been added to this profile.",
     "leave": "Stop seeing this profile",
-    "left": "You no longer see this profile"
+    "left": "You no longer see this profile",
+    "alertsEmpty": "No family alerts right now.",
+    "alertsErrorTitle": "Family alerts could not be loaded",
+    "alertsErrorMessage": "Check your connection and try again. Alerts you missed may still be waiting.",
+    "noProfileMessage": "Add a family profile first, then invite a caregiver for that profile.",
+    "scopeTitle": "What can they do?",
+    "scope": {
+      "view": "View only",
+      "manage": "View and help manage"
+    },
+    "scopeViewBody": "They can see medicines, dose status and adherence. They cannot change anything.",
+    "scopeManageBody": "They can see medicines and dose status and help manage medicines for this profile. Documents, vitals and emergency details stay private.",
+    "delayTitle": "Missed-dose alert delay",
+    "delayBody": "How long after a dose is due before your caregiver is alerted, in minutes. Between 5 and 1440.",
+    "delayLabel": "Minutes",
+    "delaySave": "Save delay",
+    "delaySaved": "Alert delay saved",
+    "delayError": "Could not save the delay. Please try again.",
+    "delayInvalid": "Enter a whole number from 5 to 1440",
+    "manageAccess": "You can see this profile and help manage its medicines."
   }
 }

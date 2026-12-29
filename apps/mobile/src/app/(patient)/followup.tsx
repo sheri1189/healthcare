@@ -35,7 +35,7 @@ export default function FollowupScreen() {
   const toast = useToast();
   const { colors } = useTheme();
   const { isOffline } = useNetwork();
-  const { profile } = useActiveProfile();
+  const { profile, isPending: profilesPending } = useActiveProfile();
   const followups = useFollowups(profile?.id);
   const answer = useAnswerFollowup(profile?.id ?? '');
   const [worse, setWorse] = useState(false);
@@ -120,6 +120,18 @@ export default function FollowupScreen() {
             </Text>
           ) : null}
         </>
+      );
+    }
+    if (!profile && !profilesPending) {
+      return (
+        <Card>
+          <EmptyState
+            title={t('scan.noProfileTitle')}
+            message={t('followups.noProfileMessage')}
+            actionLabel={t('scan.openFamily')}
+            onAction={() => router.push('/family')}
+          />
+        </Card>
       );
     }
     if (followups.isPending || !profile) {

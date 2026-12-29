@@ -833,7 +833,8 @@
     },
     "reminderProblemTitle": "Kontrol hatırlatıcıları kapalı",
     "reminderDenied": "Bildirimler kapalı, bu yüzden kontrol hatırlatıcıları size ulaşamaz. Telefon ayarlarından açın. Kontroller uygulamada burada görünmeye devam eder.",
-    "reminderFailed": "Kontrol hatırlatıcıları bu telefonda ayarlanamadı. Kontroller uygulamada burada görünmeye devam eder."
+    "reminderFailed": "Kontrol hatırlatıcıları bu telefonda ayarlanamadı. Kontroller uygulamada burada görünmeye devam eder.",
+    "noProfileMessage": "Önce bir aile profili ekleyin. Kontroller, ilaçlar eklendikten sonra burada görünür."
   },
   "caregivers": {
     "title": "Bakım verenler",
@@ -849,7 +850,7 @@
     },
     "resolved": "Çözüldü",
     "mineTitle": "{{name}} kişisini kimler görebilir",
-    "mineBody": "Davet ettiğin kişiler ilaçları ve doz durumunu görebilir. Hiçbir şeyi değiştiremezler. Onları istediğin zaman kaldırabilirsin.",
+    "mineBody": "Davet ettiğiniz kişiler ilaçları ve doz durumunu görebilir. Yönetim erişimiyle ilaçları yönetmeye de yardım edebilirler. Onları istediğiniz zaman kaldırabilirsiniz.",
     "accepted": "Bakım veren",
     "pending": "Davet",
     "active": "Erişimi var",
@@ -886,6 +887,25 @@
     "noMedicinesTitle": "Henüz ilaç yok",
     "noMedicinesMessage": "Bu profile henüz bir şey eklenmedi.",
     "leave": "Bu profili görmeyi bırak",
-    "left": "Artık bu profili görmüyorsun"
+    "left": "Artık bu profili görmüyorsun",
+    "alertsEmpty": "Şu anda aile uyarısı yok.",
+    "alertsErrorTitle": "Aile uyarıları yüklenemedi",
+    "alertsErrorMessage": "Bağlantınızı kontrol edip tekrar deneyin. Kaçırdığınız uyarılar hâlâ bekliyor olabilir.",
+    "noProfileMessage": "Önce bir aile profili ekleyin, sonra o profil için bir bakıcı davet edin.",
+    "scopeTitle": "Ne yapabilirler?",
+    "scope": {
+      "view": "Yalnızca görüntüle",
+      "manage": "Görüntüle ve yönetmeye yardım et"
+    },
+    "scopeViewBody": "İlaçları, doz durumunu ve uyumu görebilirler. Hiçbir şeyi değiştiremezler.",
+    "scopeManageBody": "İlaçları ve doz durumunu görebilir ve bu profilin ilaçlarını yönetmeye yardım edebilirler. Belgeler, yaşamsal değerler ve acil durum ayrıntıları gizli kalır.",
+    "delayTitle": "Kaçırılan doz uyarısı gecikmesi",
+    "delayBody": "Bir dozun vaktinden ne kadar sonra bakıcınızın uyarılacağı, dakika olarak. 5 ile 1440 arasında.",
+    "delayLabel": "Dakika",
+    "delaySave": "Gecikmeyi kaydet",
+    "delaySaved": "Uyarı gecikmesi kaydedildi",
+    "delayError": "Gecikme kaydedilemedi. Lütfen tekrar deneyin.",
+    "delayInvalid": "5 ile 1440 arasında tam sayı girin",
+    "manageAccess": "Bu profili görebilir ve ilaçlarını yönetmeye yardım edebilirsiniz."
   }
 }

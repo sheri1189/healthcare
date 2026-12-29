@@ -833,7 +833,8 @@
     },
     "reminderProblemTitle": "Les rappels de suivi sont désactivés",
     "reminderDenied": "Les notifications sont désactivées, les rappels de suivi ne peuvent donc pas vous parvenir. Activez-les dans les réglages du téléphone. Les suivis restent visibles ici dans l'application.",
-    "reminderFailed": "Les rappels de suivi n'ont pas pu être réglés sur ce téléphone. Les suivis restent visibles ici dans l'application."
+    "reminderFailed": "Les rappels de suivi n'ont pas pu être réglés sur ce téléphone. Les suivis restent visibles ici dans l'application.",
+    "noProfileMessage": "Ajoutez d'abord un profil familial. Les suivis apparaissent ici après l'ajout de médicaments."
   },
   "caregivers": {
     "title": "Aidants",
@@ -849,7 +850,7 @@
     },
     "resolved": "Résolu",
     "mineTitle": "Qui peut voir {{name}}",
-    "mineBody": "Les personnes invitées voient les médicaments et l'état des prises. Elles ne peuvent rien modifier. Vous pouvez les retirer à tout moment.",
+    "mineBody": "Les personnes invitées peuvent voir les médicaments et l'état des doses. Avec l'accès de gestion, elles peuvent aussi aider à gérer les médicaments. Vous pouvez les retirer à tout moment.",
     "accepted": "Aidant",
     "pending": "Invitation",
     "active": "A accès",
@@ -886,6 +887,25 @@
     "noMedicinesTitle": "Aucun médicament pour l'instant",
     "noMedicinesMessage": "Rien n'a été ajouté à ce profil.",
     "leave": "Ne plus voir ce profil",
-    "left": "Vous ne voyez plus ce profil"
+    "left": "Vous ne voyez plus ce profil",
+    "alertsEmpty": "Aucune alerte familiale pour le moment.",
+    "alertsErrorTitle": "Impossible de charger les alertes familiales",
+    "alertsErrorMessage": "Vérifiez votre connexion et réessayez. Des alertes manquées peuvent encore attendre.",
+    "noProfileMessage": "Ajoutez d'abord un profil familial, puis invitez un aidant pour ce profil.",
+    "scopeTitle": "Que peuvent-ils faire ?",
+    "scope": {
+      "view": "Voir seulement",
+      "manage": "Voir et aider à gérer"
+    },
+    "scopeViewBody": "Ils peuvent voir les médicaments, l'état des doses et l'observance. Ils ne peuvent rien changer.",
+    "scopeManageBody": "Ils peuvent voir les médicaments et l'état des doses et aider à gérer les médicaments de ce profil. Les documents, les constantes et les détails d'urgence restent privés.",
+    "delayTitle": "Délai d'alerte de dose manquée",
+    "delayBody": "Combien de temps après l'heure d'une dose votre aidant est alerté, en minutes. Entre 5 et 1440.",
+    "delayLabel": "Minutes",
+    "delaySave": "Enregistrer le délai",
+    "delaySaved": "Délai d'alerte enregistré",
+    "delayError": "Impossible d'enregistrer le délai. Veuillez réessayer.",
+    "delayInvalid": "Saisissez un nombre entier de 5 à 1440",
+    "manageAccess": "Vous pouvez voir ce profil et aider à gérer ses médicaments."
   }
 }

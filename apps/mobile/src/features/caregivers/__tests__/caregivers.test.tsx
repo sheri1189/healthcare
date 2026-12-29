@@ -1,6 +1,7 @@
 import { fireEvent, waitFor } from '@testing-library/react-native';
 
 import CaregiversScreen from '@/app/(patient)/caregivers';
+import { useUpdateCaregiverDelay } from '@/features/account/api';
 import { useConsents, useGrantConsent } from '@/features/consents/api';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useNetwork } from '@/lib/useNetwork';
@@ -20,6 +21,7 @@ const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush, back: jest.fn() }) }));
 jest.mock('../api');
 jest.mock('@/features/consents/api');
+jest.mock('@/features/account/api');
 jest.mock('@/lib/useNetwork');
 jest.mock('@/features/profiles/activeProfile');
 jest.mock('@/features/profiles/ProfileSwitcher', () => ({ ProfileSwitcher: () => null }));
@@ -61,13 +63,16 @@ const setup = (overrides: { consents?: unknown[]; alerts?: unknown[]; shared?: u
   asMock(useRevokeAccess).mockReturnValue(mutation());
   asMock(useAcceptInvite).mockReturnValue(mutation());
   asMock(useMarkAlertsSeen).mockReturnValue(mutation());
-  return { invite, grant };
+  const saveDelay = jest.fn().mockResolvedValue({});
+  asMock(useUpdateCaregiverDelay).mockReturnValue(mutation(saveDelay));
+  return { invite, grant, saveDelay };
 };
 
 describe('CaregiversScreen', () => {
   it('shows empty states', async () => {
     setup();
     const { getByText } = await renderWithTheme(<CaregiversScreen />);
+    expect(getByText('No family alerts right now.')).toBeTruthy();
     expect(getByText('No one has access')).toBeTruthy();
     expect(getByText('No one has shared a profile with you yet.')).toBeTruthy();
   });

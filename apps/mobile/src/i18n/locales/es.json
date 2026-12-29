@@ -833,7 +833,8 @@
     },
     "reminderProblemTitle": "Los recordatorios de seguimiento están desactivados",
     "reminderDenied": "Las notificaciones están desactivadas, así que los recordatorios de seguimiento no pueden llegarle. Actívelas en los ajustes del teléfono. Los seguimientos siguen apareciendo aquí en la aplicación.",
-    "reminderFailed": "No se pudieron configurar los recordatorios de seguimiento en este teléfono. Los seguimientos siguen apareciendo aquí en la aplicación."
+    "reminderFailed": "No se pudieron configurar los recordatorios de seguimiento en este teléfono. Los seguimientos siguen apareciendo aquí en la aplicación.",
+    "noProfileMessage": "Añada primero un perfil familiar. Los seguimientos aparecen aquí después de añadir medicamentos."
   },
   "caregivers": {
     "title": "Cuidadores",
@@ -849,7 +850,7 @@
     },
     "resolved": "Resuelto",
     "mineTitle": "Quién puede ver a {{name}}",
-    "mineBody": "Las personas que invites pueden ver los medicamentos y el estado de las dosis. No pueden cambiar nada. Puedes quitarlas en cualquier momento.",
+    "mineBody": "Las personas invitadas pueden ver los medicamentos y el estado de las dosis. Con acceso de gestión también pueden ayudar a gestionar los medicamentos. Puede retirarlas en cualquier momento.",
     "accepted": "Cuidador",
     "pending": "Invitación",
     "active": "Tiene acceso",
@@ -886,6 +887,25 @@
     "noMedicinesTitle": "Aún no hay medicamentos",
     "noMedicinesMessage": "No se ha añadido nada a este perfil.",
     "leave": "Dejar de ver este perfil",
-    "left": "Ya no ves este perfil"
+    "left": "Ya no ves este perfil",
+    "alertsEmpty": "No hay alertas familiares ahora.",
+    "alertsErrorTitle": "No se pudieron cargar las alertas familiares",
+    "alertsErrorMessage": "Compruebe su conexión e inténtelo de nuevo. Las alertas que perdió pueden seguir esperando.",
+    "noProfileMessage": "Añada primero un perfil familiar y luego invite a un cuidador para ese perfil.",
+    "scopeTitle": "¿Qué pueden hacer?",
+    "scope": {
+      "view": "Solo ver",
+      "manage": "Ver y ayudar a gestionar"
+    },
+    "scopeViewBody": "Pueden ver los medicamentos, el estado de las dosis y la adherencia. No pueden cambiar nada.",
+    "scopeManageBody": "Pueden ver los medicamentos y el estado de las dosis y ayudar a gestionar los medicamentos de este perfil. Los documentos, las constantes y los datos de emergencia siguen siendo privados.",
+    "delayTitle": "Retraso de la alerta de dosis olvidada",
+    "delayBody": "Cuánto tiempo después de la hora de una dosis se alerta a su cuidador, en minutos. Entre 5 y 1440.",
+    "delayLabel": "Minutos",
+    "delaySave": "Guardar retraso",
+    "delaySaved": "Retraso de alerta guardado",
+    "delayError": "No se pudo guardar el retraso. Inténtelo de nuevo.",
+    "delayInvalid": "Introduzca un número entero de 5 a 1440",
+    "manageAccess": "Puede ver este perfil y ayudar a gestionar sus medicamentos."
   }
 }
