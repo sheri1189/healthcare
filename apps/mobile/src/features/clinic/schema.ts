@@ -203,6 +203,30 @@ export type ClinicAnalytics = z.infer<typeof clinicAnalyticsSchema>;
 export const listOf = <T>(schema: z.ZodType<T>) =>
   z.union([z.array(schema), loose({ items: z.array(schema) }).transform((v) => v.items)]);
 
+export type PatientOption = {
+  profileId: string;
+  patientName: string | null;
+  startsAt: string;
+  reason: string | null;
+};
+
+export const patientOptions = (appointments: Appointment[]): PatientOption[] => {
+  const seen = new Set<string>();
+  const options: PatientOption[] = [];
+  const sorted = [...appointments].sort((a, b) => b.starts_at.localeCompare(a.starts_at));
+  for (const appointment of sorted) {
+    if (!appointment.profile_id || seen.has(appointment.profile_id)) continue;
+    seen.add(appointment.profile_id);
+    options.push({
+      profileId: appointment.profile_id,
+      patientName: appointment.patient_name ?? null,
+      startsAt: appointment.starts_at,
+      reason: appointment.reason ?? null,
+    });
+  }
+  return options;
+};
+
 export type ProfessionalGate = 'none' | 'pending' | 'rejected' | 'verified';
 export const professionalGate = (professional: Professional | null | undefined): ProfessionalGate =>
   professional ? professional.status : 'none';

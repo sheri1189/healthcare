@@ -237,6 +237,9 @@ class ToothRecord(Base, TimestampMixin):
     procedure: Mapped[str | None] = mapped_column(String(160), nullable=True)
     status: Mapped[str] = mapped_column(String(16), server_default="recorded", nullable=False)
     recorded_on: Mapped[DateValue | None] = mapped_column(Date, nullable=True)
+    document_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("documents.id", ondelete="SET NULL"), nullable=True
+    )
 
 
 class TreatmentPlan(Base, TimestampMixin):
@@ -257,6 +260,9 @@ class TreatmentPlan(Base, TimestampMixin):
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     estimate: Mapped[int | None] = mapped_column(Integer, nullable=True)
     status: Mapped[str] = mapped_column(String(16), server_default="active", nullable=False)
+    document_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("documents.id", ondelete="SET NULL"), nullable=True
+    )
 
 
 class PlanSitting(Base, TimestampMixin):
@@ -275,6 +281,9 @@ class PlanSitting(Base, TimestampMixin):
     procedure: Mapped[str] = mapped_column(String(200), default="", nullable=False)
     teeth: Mapped[list[int]] = mapped_column(JsonType, default=list, nullable=False)
     status: Mapped[str] = mapped_column(String(16), server_default="scheduled", nullable=False)
+    recall_reminded_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
 
 class ClinicianAlert(Base, TimestampMixin):

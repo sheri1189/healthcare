@@ -22,7 +22,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import '@/i18n';
 import { SplashOverlay, ToastProvider } from '@/components/ui';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { reloadApp, startupReloadAllowed } from '@/i18n/rtl';
+import { BiometricGate } from '@/features/biometric/BiometricGate';
 import { PushRegistrationSync } from '@/features/push/PushRegistrationSync';
 import { installCaregiverAlertTapHandler } from '@/features/push/pushRegistration';
 import { queryClient } from '@/lib/queryClient';
@@ -68,6 +70,7 @@ function Navigator() {
         }}
       />
       <PushRegistrationSync />
+      <BiometricGate />
       <SplashOverlay />
     </View>
   );
@@ -112,7 +115,9 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
             <ToastProvider>
-              <Navigator />
+              <ErrorBoundary>
+                <Navigator />
+              </ErrorBoundary>
             </ToastProvider>
           </ThemeProvider>
         </QueryClientProvider>

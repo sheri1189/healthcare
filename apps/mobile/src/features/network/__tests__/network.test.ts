@@ -6,6 +6,7 @@ import {
   parseScannedCode,
   reviewsChartData,
   buildReviewPayload,
+  changedReviewItems,
   filterAid,
   sortQueueOldest,
   visiblePhone,
@@ -30,17 +31,46 @@ describe('network logic', () => {
   });
 
   it('review payload carries corrections only for correct', () => {
-    const items = [{ name: 'Sample', strength: '5 mg' }];
-    expect(buildReviewPayload('p1', 'approve', items, '')).toEqual({
+    const changes = [{ item_id: 'i1', strength: '10 mg' }];
+    expect(buildReviewPayload('p1', 'approve', changes, '')).toEqual({
       prescription_id: 'p1',
       decision: 'approve',
       changes: undefined,
-      items: undefined,
       note: undefined,
     });
-    const correct = buildReviewPayload('p1', 'correct', items, ' fixed ');
-    expect(correct.changes).toEqual({ items });
+    expect(buildReviewPayload('p1', 'unreadable', changes, '')).toEqual({
+      prescription_id: 'p1',
+      decision: 'unreadable',
+      changes: undefined,
+      note: undefined,
+    });
+    const correct = buildReviewPayload('p1', 'correct', changes, ' fixed ');
+    expect(correct.changes).toEqual(changes);
     expect(correct.note).toBe('fixed');
+  });
+
+  it('correct payload includes only changed items and changed fields', () => {
+    const original = [
+      { id: 'i1', name: 'Sample', strength: '5 mg', frequency: 'daily', timing: 'morning' },
+      { id: 'i2', name: 'Other', strength: '2 mg', frequency: 'weekly', timing: null },
+      { id: 'i3', name: 'Third', strength: null, frequency: 'daily', timing: 'night' },
+    ];
+    const edited = [
+      { id: 'i1', name: 'Sample', strength: ' 10 mg ', frequency: 'daily', timing: 'morning' },
+      { id: 'i2', name: 'Other', strength: '2 mg', frequency: 'weekly', timing: '' },
+      { id: 'i3', name: 'Third', strength: '', frequency: 'twice daily', timing: '' },
+    ];
+    expect(changedReviewItems(original, edited)).toEqual([
+      { item_id: 'i1', strength: '10 mg' },
+      { item_id: 'i3', frequency: 'twice daily', timing: null },
+    ]);
+  });
+
+  it('no edits means no changes, so correct stays disabled', () => {
+    const original = [{ id: 'i1', name: 'Sample', strength: '5 mg', frequency: 'daily', timing: null }];
+    expect(changedReviewItems(original, [{ ...original[0], timing: '' }])).toEqual([]);
+    expect(changedReviewItems(original, [])).toEqual([]);
+    expect(changedReviewItems([], [{ name: 'Sample' }])).toEqual([]);
   });
 
   it('queue oldest first and aid filter', () => {

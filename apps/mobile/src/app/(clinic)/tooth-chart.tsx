@@ -6,7 +6,6 @@ import { StyleSheet, View } from 'react-native';
 import {
   BottomSheet,
   Button,
-  Input,
   Screen,
   ScreenHeader,
   SegmentedControl,
@@ -15,6 +14,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { useDentalChart, useSaveDentalChart } from '@/features/clinic/api';
+import { PatientPicker } from '@/features/clinic/PatientPicker';
 import { QueryState } from '@/features/clinic/QueryState';
 import { ToothChart } from '@/features/clinic/ToothChart';
 import type { ToothEntry } from '@/features/clinic/schema';
@@ -73,7 +73,11 @@ export default function ToothChartScreen() {
   return (
     <Screen header={<ScreenHeader title={t('clinic.toothChart')} backLabel={t('common.back')} onBack={() => router.back()} />}>
       <View style={styles.section}>
-        <Input label={t('clinic.patientId')} value={profileId} onChangeText={setProfileId} placeholder={profile?.id ?? ''} />
+        <PatientPicker
+          value={effectiveProfile ?? null}
+          onChange={setProfileId}
+          extraOptions={profile ? [{ value: profile.id, label: profile.name }] : []}
+        />
         <SegmentedControl
           value={child}
           options={[

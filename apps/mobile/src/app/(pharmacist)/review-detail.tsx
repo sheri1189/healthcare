@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { Badge, Button, Card, Input, Screen, ScreenHeader, Text, useToast } from '@/components/ui';
 import { QueryState } from '@/features/clinic/QueryState';
 import { usePharmacistQueue, useSubmitReview } from '@/features/network/api';
-import type { ReviewDecision, ReviewItem } from '@/features/network/schema';
+import { changedReviewItems, type ReviewDecision, type ReviewItem } from '@/features/network/schema';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -27,10 +27,16 @@ export default function ReviewDetailScreen() {
     if (item) setEdited({ id: item.prescription_id, fields: next });
   };
 
+  const changes = item ? changedReviewItems(item.items, fields) : [];
+
   const decide = async (decision: ReviewDecision) => {
     if (!item) return;
+    if (decision === 'correct' && changes.length === 0) {
+      toast.show(t('network.changeRequired'), 'warning');
+      return;
+    }
     try {
-      await submit.mutateAsync({ prescriptionId: item.prescription_id, decision, items: fields, note });
+      await submit.mutateAsync({ prescriptionId: item.prescription_id, decision, changes, note });
       toast.show(t('network.decisionSaved'), 'success');
       router.back();
     } catch {
@@ -104,7 +110,8 @@ export default function ReviewDetailScreen() {
               ))}
               <Input label={t('network.note')} placeholder={t('network.noteHint')} value={note} onChangeText={setNote} />
               <Button label={t('network.approve')} size="lg" loading={submit.isPending} onPress={() => void decide('approve')} />
-              <Button label={t('network.correct')} variant="secondary" loading={submit.isPending} onPress={() => void decide('correct')} />
+              {changes.length === 0 ? <Text variant="small" tone="secondary">{t('network.changeRequired')}</Text> : null}
+              <Button label={t('network.correct')} variant="secondary" loading={submit.isPending} disabled={changes.length === 0} onPress={() => void decide('correct')} />
               <Button label={t('network.unreadable')} variant="ghost" loading={submit.isPending} onPress={() => void decide('unreadable')} />
             </View>
           </View>

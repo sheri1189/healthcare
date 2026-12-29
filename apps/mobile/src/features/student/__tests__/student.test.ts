@@ -1,4 +1,4 @@
-import { isAnonymizedRef, matchActions, quotaProgress, quotaRemaining } from '../schema';
+import { isAnonymizedRef, matchActions, quotaProgress, quotaRemaining, supervisorSchema } from '../schema';
 
 describe('student logic', () => {
   it('calculates quota ring progress and remaining', () => {
@@ -24,3 +24,12 @@ describe('student logic', () => {
     expect(matchActions('cancelled', 'patient')).toEqual([]);
   });
 });
+
+describe('supervisors', () => {
+  it('parses supervisor picker options from the API', () => {
+    const parsed = supervisorSchema.parse({ id: 's1', name: 'Dr Demo', registration_no: 'REG-1', college_id: 'c1' });
+    expect(parsed.name).toBe('Dr Demo');
+    expect(parsed.registration_no).toBe('REG-1');
+  });
+});
+

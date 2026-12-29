@@ -9,6 +9,7 @@ from app.core.auth import AuthUser, get_auth_user
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.core.ratelimit import export_limiter
 from app.models.push import PushToken
 from app.models.user import User
 from app.schemas.account import (
@@ -94,6 +95,7 @@ async def export_me(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> dict[str, Any]:
+    export_limiter.check(user.id)
     payload = await export_account(session, user, auth_user.email)
     record_audit(session, request, user.id, "account.export", "user", user.id)
     await session.commit()
@@ -108,6 +110,7 @@ async def delete_me(
     store: Annotated[FileStore, Depends(get_file_store)],
     auth_admin: Annotated[AuthAdmin, Depends(get_auth_admin)],
 ) -> Response:
+    export_limiter.check(user.id)
     record_audit(session, request, user.id, "account.delete", "user", user.id)
     await erase_account(session, store, auth_admin, user)
     await session.commit()

@@ -87,7 +87,21 @@
     "yourData": "Deine Daten",
     "yourDataHint": "Alles exportieren oder löschen",
     "caregivers": "Betreuende und Familienmeldungen",
-    "caregiversHint": "Medikamente teilen und Meldungen erhalten"
+    "caregiversHint": "Medikamente teilen und Meldungen erhalten",
+    "biometricTitle": "Biometrische Sperre",
+    "biometricHint": "Fingerabdruck, Gesicht oder Gerätecode beim Öffnen von Shifora verlangen",
+    "biometricUnavailable": "Biometrische Authentifizierung ist auf diesem Gerät nicht verfügbar. Richten Sie zuerst Fingerabdruck, Gesicht oder einen Gerätecode ein.",
+    "biometricEnabled": "Biometrische Sperre ist an",
+    "biometricDisabled": "Biometrische Sperre ist aus",
+    "lockTitle": "Shifora ist gesperrt",
+    "lockMessage": "Entsperren Sie mit Fingerabdruck, Gesicht oder Gerätecode, um Ihre Unterlagen zu sehen.",
+    "lockPrompt": "Shifora entsperren",
+    "lockRetry": "Entsperren",
+    "lockCancel": "Abbrechen",
+    "lockFallback": "Code verwenden",
+    "lockFailed": "Authentifizierung fehlgeschlagen. Versuchen Sie es erneut.",
+    "lockUnavailableWarning": "Biometrische Authentifizierung ist nicht verfügbar, daher wurde Shifora entsperrt. Prüfen Sie die Geräteeinstellungen.",
+    "lockEmergency": "Notfall"
   },
   "theme": {
     "system": "System",
@@ -1121,6 +1135,7 @@
     "review": "Rezept prüfen",
     "approve": "Genehmigen",
     "correct": "Korrekturen speichern",
+    "changeRequired": "Ändern Sie mindestens ein Feld, bevor Sie Korrekturen speichern.",
     "unreadable": "Als unleserlich markieren",
     "note": "Notiz für die Akte",
     "noteHint": "Optional",
@@ -1276,8 +1291,11 @@
     "noMatches": "Noch keine Zuordnungen",
     "noMatchesMessage": "Patienten-Zuordnungsanfragen für Ihre Hochschule erscheinen hier.",
     "acceptMatch": "Mit Betreuer annehmen",
-    "selectSupervisor": "Betreuer-ID",
-    "supervisorRequired": "Geben Sie vor der Annahme Ihre Betreuer-ID ein.",
+    "selectSupervisor": "Betreuer auswählen",
+    "knownSupervisor": "Betreuer …{{code}}",
+    "otherSupervisor": "Anderer Betreuer",
+    "noKnownSupervisors": "Noch kein verifizierter Betreuer mit diesem College verknüpft. Bitte das College um einen Betreuer.",
+    "supervisorRequired": "Wählen Sie vor dem Annehmen einen Betreuer.",
     "matchAccepted": "Zuordnung angenommen",
     "matchConfirmed": "Zuordnung bestätigt",
     "matchCancelled": "Zuordnung storniert",
@@ -1303,5 +1321,15 @@
     "saveCase": "Fall speichern",
     "deleteCase": "Fall löschen",
     "city": "Stadt"
+  },
+  "legal": {
+    "privacyTitle": "Datenschutzerklärung",
+    "termsTitle": "Nutzungsbedingungen",
+    "draftNotice": "Entwurf: Dieser Text braucht vor der Veröffentlichung eine Rechtsprüfung und ist keine Rechtsberatung.",
+    "privacyBody": "Shifora speichert die Gesundheitsdaten, die Sie hinzufügen, damit Sie und von Ihnen gewählte Personen sie sehen können. Wir verkaufen niemals Gesundheitsdaten. Dokumente werden privat gespeichert und nur mit Ihrer Einwilligung geteilt. KI-Transkription erfolgt nur mit Ihrer Einwilligung; in der kostenlosen Stufe werden nur mitgelieferte Beispieldokumente gesendet. Sie können alle Daten in Einstellungen, Ihre Daten exportieren oder löschen.",
+    "termsBody": "Shifora hilft Ihnen, Unterlagen und Erinnerungen zu organisieren. Es diagnostiziert und behandelt nicht und ändert keine Medikamente oder Dosierungen. Folgen Sie immer Ihrem Arzt oder Apotheker und prüfen Sie extrahierten Text gegen das Papier-Rezept. Sie müssen mindestens 18 Jahre alt sein.",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorBody": "Die App hatte ein unerwartetes Problem. Ihre Daten sind sicher. Versuchen Sie es erneut.",
+    "retry": "Erneut versuchen"
   }
 }

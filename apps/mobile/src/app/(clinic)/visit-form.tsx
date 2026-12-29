@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button, Input, Screen, ScreenHeader, Text, useToast } from '@/components/ui';
 import { useCreateVisit } from '@/features/clinic/api';
+import { PatientPicker } from '@/features/clinic/PatientPicker';
 import { useMyClinic } from '@/features/clinic/useMyClinic';
 import { spacing } from '@/theme/tokens';
 
@@ -40,7 +41,7 @@ export default function VisitFormScreen() {
     <Screen header={<ScreenHeader title={t('clinic.visitForm')} backLabel={t('common.back')} onBack={() => router.back()} />}>
       <View style={styles.section}>
         {!clinic ? <Text tone="secondary">{t('clinic.noClinicMessage')}</Text> : null}
-        <Input label={t('clinic.patientId')} value={profileId} onChangeText={setProfileId} />
+        <PatientPicker value={profileId || null} onChange={setProfileId} />
         <Input label={t('clinic.diagnosis')} value={diagnosis} onChangeText={setDiagnosis} />
         <Input label={t('clinic.notes')} value={notes} onChangeText={setNotes} multiline />
         <Button label={t('clinic.saveVisit')} size="lg" loading={create.isPending} disabled={!clinic || !profileId.trim()} onPress={() => void onSave()} />

@@ -158,10 +158,15 @@ export function useAddStaff() {
   });
 }
 
-export function useAppointments() {
+export function useAppointments(clinicId?: string, enabled = true) {
   return useQuery<Appointment[]>({
-    queryKey: ['appointments', 'mine'],
-    queryFn: () => get('/appointments', (v) => listOf(appointmentSchema).parse(v)),
+    queryKey: ['appointments', clinicId ?? 'mine'],
+    enabled,
+    queryFn: () =>
+      get(
+        clinicId ? `/appointments?clinic_id=${encodeURIComponent(clinicId)}` : '/appointments',
+        (v) => listOf(appointmentSchema).parse(v),
+      ),
   });
 }
 

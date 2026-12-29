@@ -30,3 +30,7 @@ alert_report_limiter = RateLimiter(limit=10, window_seconds=3600, code="alert_re
 blood_request_limiter = RateLimiter(
     limit=10, window_seconds=3600, code="blood_request_rate_limited"
 )
+
+sensitive_limiter = RateLimiter(limit=30, window_seconds=3600, code="rate_limited")
+search_limiter = RateLimiter(limit=120, window_seconds=3600, code="rate_limited")
+export_limiter = RateLimiter(limit=5, window_seconds=3600, code="rate_limited")

@@ -228,3 +228,38 @@ async def test_unverified_college_student_cannot_see_matches(
         "/api/v1/admin/colleges", json={"name": "X College", "city": "Lahore"}, headers=student
     )
     assert not_admin.status_code == 403
+
+
+async def test_supervisors_list_verified_linked_only_and_denied_for_patient(
+    client: AsyncClient,
+    make_token: TokenFactory,
+    session_factory: async_sessionmaker[AsyncSession],
+) -> None:
+    admin = await make_admin(client, make_token, session_factory, uuid4())
+    college_id, _ = await setup_college(client, admin)
+    other_college_id, _ = await setup_college(client, admin)
+    _, student = await make_student(client, make_token, session_factory, admin, college_id)
+    supervisor_id, _ = await make_supervisor(client, make_token, session_factory, admin, college_id)
+    await make_supervisor(client, make_token, session_factory, admin, other_college_id)
+    pending_id = uuid4()
+    pending_headers, _, _ = await make_professional(
+        client, make_token, session_factory, admin, pending_id, type_="supervisor", approve=False
+    )
+    assert pending_headers
+    listed = await client.get(
+        f"/api/v1/student/supervisors?college_id={college_id}", headers=student
+    )
+    assert listed.status_code == 200, listed.text
+    assert [row["id"] for row in listed.json()] == [str(supervisor_id)]
+    assert listed.json()[0]["name"]
+    own_college = await client.get("/api/v1/student/supervisors", headers=student)
+    assert [row["id"] for row in own_college.json()] == [str(supervisor_id)]
+    admin_list = await client.get(
+        f"/api/v1/student/supervisors?college_id={college_id}", headers=admin
+    )
+    assert admin_list.status_code == 200
+    patient, _ = await onboard(client, make_token, uuid4())
+    denied = await client.get(
+        f"/api/v1/student/supervisors?college_id={college_id}", headers=patient
+    )
+    assert denied.status_code == 403

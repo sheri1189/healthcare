@@ -10,6 +10,7 @@ import {
   studentAnalyticsSchema,
   studentCaseSchema,
   studentMeSchema,
+  supervisorSchema,
   type College,
   type MatchAction,
   type QuotaItem,
@@ -17,6 +18,7 @@ import {
   type StudentCase,
   type StudentMatch,
   type StudentMe,
+  type Supervisor,
 } from './schema';
 
 const get = async <T>(path: string, parse: (value: unknown) => T): Promise<T> =>
@@ -74,6 +76,7 @@ export type CaseInput = {
   anonymized_ref: string;
   date: string;
   remarks?: string;
+  supervisor_id?: string;
 };
 
 export function useSaveCase() {
@@ -178,5 +181,16 @@ export function useSaveSupervisorCollege() {
   return useMutation<unknown, Error, string>({
     mutationFn: async (college_id) =>
       apiRequest<unknown>('/student/supervisor-colleges', { method: 'PUT', body: { college_id } }),
+  });
+}
+
+export function useSupervisors(collegeId?: string | null) {
+  return useQuery<Supervisor[]>({
+    queryKey: ['student', 'supervisors', collegeId ?? 'mine'],
+    queryFn: () =>
+      get(
+        collegeId ? `/student/supervisors?college_id=${encodeURIComponent(collegeId)}` : '/student/supervisors',
+        (v) => listOf(supervisorSchema).parse(v),
+      ),
   });
 }

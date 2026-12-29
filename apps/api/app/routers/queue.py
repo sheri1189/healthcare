@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.core.ratelimit import sensitive_limiter
 from app.models.clinic import Appointment, Professional, QueueToken
 from app.models.profile import Profile
 from app.models.user import User
@@ -56,6 +57,26 @@ async def _validate_professional_at_clinic(
         )
 
 
+async def _appointment_out(
+    session: AsyncSession, row: Appointment, include_patient_name: bool = False
+) -> AppointmentResponse:
+    patient_name = None
+    if include_patient_name:
+        profile = await session.get(Profile, row.profile_id)
+        patient_name = profile.name if profile is not None else None
+    return AppointmentResponse(
+        id=row.id,
+        clinic_id=row.clinic_id,
+        profile_id=row.profile_id,
+        professional_id=row.professional_id,
+        starts_at=aware(row.starts_at),
+        status=row.status,
+        reason=row.reason,
+        patient_name=patient_name,
+        created_at=aware(row.created_at),
+    )
+
+
 @router.post("/appointments", response_model=AppointmentResponse, status_code=201)
 async def create_appointment(
     body: AppointmentCreate,
@@ -63,6 +84,7 @@ async def create_appointment(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> AppointmentResponse:
+    sensitive_limiter.check(user.id)
     await get_owned_profile(session, user.id, body.profile_id)
     await get_clinic(session, body.clinic_id)
     await _validate_professional_at_clinic(session, body.clinic_id, body.professional_id)
@@ -72,7 +94,7 @@ async def create_appointment(
     record_audit(session, request, user.id, "appointment.create", "clinic", body.clinic_id)
     await session.commit()
     await session.refresh(appointment)
-    return AppointmentResponse.model_validate(appointment)
+    return await _appointment_out(session, appointment)
 
 
 @router.get("/appointments", response_model=list[AppointmentResponse])
@@ -93,8 +115,9 @@ async def list_appointments(
             .where(Profile.owner_user_id == user.id, Profile.deleted_at.is_(None))
         )
     rows = (await session.execute(query.order_by(Appointment.starts_at))).scalars().all()
+    result = [await _appointment_out(session, row, clinic_id is not None) for row in rows]
     await session.commit()
-    return [AppointmentResponse.model_validate(row) for row in rows]
+    return result
 
 
 @router.patch("/appointments/{appointment_id}", response_model=AppointmentResponse)
@@ -121,7 +144,7 @@ async def update_appointment(
     record_audit(session, request, user.id, "appointment.update", "clinic", appointment.clinic_id)
     await session.commit()
     await session.refresh(appointment)
-    return AppointmentResponse.model_validate(appointment)
+    return await _appointment_out(session, appointment, is_staff)
 
 
 async def _token_response(session: AsyncSession, token: QueueToken) -> QueueTokenResponse:
@@ -172,6 +195,7 @@ async def create_token(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> QueueTokenResponse:
+    sensitive_limiter.check(user.id)
     await get_owned_profile(session, user.id, body.profile_id)
     await get_clinic(session, body.clinic_id)
     await _validate_professional_at_clinic(session, body.clinic_id, body.professional_id)

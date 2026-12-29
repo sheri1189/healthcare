@@ -7,6 +7,7 @@ import { Button, Card, Input, ListRow, Screen, ScreenHeader, Text, useToast } fr
 import { QueryState } from '@/features/clinic/QueryState';
 import { useSaveCase, useStudentCases, useStudentQuota } from '@/features/student/api';
 import { isAnonymizedRef } from '@/features/student/schema';
+import { SupervisorPicker } from '@/features/student/SupervisorPicker';
 import { spacing } from '@/theme/tokens';
 
 export default function StudentCaseFormScreen() {
@@ -22,6 +23,7 @@ export default function StudentCaseFormScreen() {
   const [ref, setRef] = useState<string | null>(null);
   const [date, setDate] = useState<string | null>(null);
   const [remarks, setRemarks] = useState<string | null>(null);
+  const [supervisorId, setSupervisorId] = useState<string | null>(null);
   const selectedRequirement = requirementId ?? existing?.requirement_id ?? null;
   const values = {
     anonymized_ref: ref ?? existing?.anonymized_ref ?? '',
@@ -36,7 +38,7 @@ export default function StudentCaseFormScreen() {
     try {
       await save.mutateAsync({
         id: existing?.id,
-        body: { requirement_id: selectedRequirement, anonymized_ref: values.anonymized_ref.trim(), date: values.date, remarks: values.remarks.trim() || undefined },
+        body: { requirement_id: selectedRequirement, anonymized_ref: values.anonymized_ref.trim(), date: values.date, remarks: values.remarks.trim() || undefined, supervisor_id: (supervisorId ?? existing?.supervisor_id ?? '').trim() || undefined },
       });
       toast.show(t('student.saved'), 'success');
       router.back();
@@ -66,6 +68,7 @@ export default function StudentCaseFormScreen() {
         <Input label={t('student.anonymizedRef')} value={values.anonymized_ref} onChangeText={setRef} error={values.anonymized_ref && !refValid ? t('student.anonymizedInvalid') : undefined} />
         <Input label={t('student.caseDate')} value={values.date} onChangeText={setDate} />
         <Input label={t('student.notes')} value={values.remarks} onChangeText={setRemarks} multiline />
+        <SupervisorPicker value={supervisorId ?? existing?.supervisor_id ?? ''} onChange={setSupervisorId} />
         <Button label={t('student.saveCase')} size="lg" loading={save.isPending} disabled={!valid} onPress={() => void onSave()} />
       </View>
     </Screen>

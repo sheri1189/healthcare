@@ -3,7 +3,7 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -11,6 +11,7 @@ from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.pagination import LimitParam, PageParam, paginate
 from app.core.permissions import get_current_user
+from app.core.ratelimit import sensitive_limiter
 from app.models.clinic import Professional
 from app.models.consent import Consent
 from app.models.profile import Profile
@@ -42,6 +43,7 @@ from app.schemas.student import (
     StudentMeResponse,
     StudentMeUpdate,
     SupervisorCollegeCreate,
+    SupervisorResponse,
 )
 from app.services.access import aware
 from app.services.audit import record_audit
@@ -358,6 +360,57 @@ async def put_supervisor_college(
         )
         await session.commit()
     return {"status": "linked"}
+
+
+@router.get("/student/supervisors", response_model=list[SupervisorResponse])
+async def list_supervisors(
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    college_id: Annotated[UUID | None, Query()] = None,
+) -> list[SupervisorResponse]:
+    if user.role != "admin":
+        professional = (
+            await session.execute(select(Professional).where(Professional.user_id == user.id))
+        ).scalar_one_or_none()
+        if (
+            professional is None
+            or professional.type not in ("student", "supervisor")
+            or professional.status != "verified"
+        ):
+            raise ApiError(403, "student_required", "Only a student or supervisor can do this")
+        if college_id is None and professional.type == "student":
+            profile = await _student_profile(session, user.id)
+            college_id = profile.college_id
+    if college_id is None:
+        raise ApiError(422, "college_required", "Choose a college")
+    await _college(session, college_id)
+    rows = (
+        await session.execute(
+            select(Professional, Profile.name)
+            .join(SupervisorCollege, SupervisorCollege.user_id == Professional.user_id)
+            .outerjoin(
+                Profile,
+                (Profile.owner_user_id == Professional.user_id)
+                & (Profile.relation == "self")
+                & (Profile.deleted_at.is_(None)),
+            )
+            .where(
+                SupervisorCollege.college_id == college_id,
+                Professional.type == "supervisor",
+                Professional.status == "verified",
+            )
+            .order_by(Professional.registration_no)
+        )
+    ).all()
+    return [
+        SupervisorResponse(
+            id=professional.user_id,
+            name=name or professional.registration_no,
+            registration_no=professional.registration_no,
+            college_id=college_id,
+        )
+        for professional, name in rows
+    ]
 
 
 async def _case_out(session: AsyncSession, row: StudentCase) -> CaseResponse:
@@ -754,6 +807,7 @@ async def create_match(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> MatchResponse:
+    sensitive_limiter.check(user.id)
     profile = await get_owned_profile(session, user.id, body.profile_id)
     college = await _college(session, body.college_id)
     if not college.verified:

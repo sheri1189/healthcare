@@ -4,10 +4,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Badge, Button, Card, Input, Screen, ScreenHeader, Text, useToast } from '@/components/ui';
+import { Badge, Button, Card, Screen, ScreenHeader, Text, useToast } from '@/components/ui';
 import { QueryState } from '@/features/clinic/QueryState';
 import { useMatchAction, useStudentMatches } from '@/features/student/api';
 import { matchActions } from '@/features/student/schema';
+import { SupervisorPicker } from '@/features/student/SupervisorPicker';
 import { spacing } from '@/theme/tokens';
 
 export default function StudentMatchesScreen() {
@@ -45,7 +46,7 @@ export default function StudentMatchesScreen() {
               </View>
               <Text tone="secondary">{[item.college_name, item.city].filter(Boolean).join(' · ')}</Text>
               {matchActions(item.status, 'student').includes('accept') ? (
-                <Input label={t('student.selectSupervisor')} value={supervisor[item.id] ?? ''} onChangeText={(value) => setSupervisor((prev) => ({ ...prev, [item.id]: value }))} />
+                <SupervisorPicker collegeId={item.college_id} value={supervisor[item.id] ?? ''} onChange={(value) => setSupervisor((prev) => ({ ...prev, [item.id]: value }))} />
               ) : null}
               <View style={styles.row}>
                 {matchActions(item.status, 'student').map((kind) => (

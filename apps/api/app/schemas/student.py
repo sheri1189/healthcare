@@ -160,3 +160,10 @@ class MatchResponse(BaseModel):
     profile_id: UUID | None = None
     profile_name: str | None = None
     created_at: datetime
+
+
+class SupervisorResponse(BaseModel):
+    id: UUID
+    name: str
+    registration_no: str
+    college_id: UUID

@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button, Card, Input, Screen, ScreenHeader, StatTile, Text, useToast } from '@/components/ui';
 import { useDentalPlans, useSaveDentalPlan } from '@/features/clinic/api';
+import { PatientPicker } from '@/features/clinic/PatientPicker';
 import { planItems, planTotals, type PlanItem } from '@/features/clinic/schema';
 import { useMyClinic } from '@/features/clinic/useMyClinic';
 import { spacing } from '@/theme/tokens';
@@ -74,7 +75,7 @@ export default function PlanBuilderScreen() {
     <Screen header={<ScreenHeader title={t('clinic.planBuilder')} backLabel={t('common.back')} onBack={() => router.back()} />}>
       <View style={styles.section}>
         <Input label={t('clinic.planTitle')} value={shownTitle} onChangeText={setTitle} />
-        <Input label={t('clinic.patientId')} value={profileId || existing?.profile_id || ''} onChangeText={setProfileId} />
+        <PatientPicker value={profileId || existing?.profile_id || null} onChange={setProfileId} />
         {shownItems.map((item, index) => (
           <Card key={`${item.procedure}-${index}`}>
             <Text weight="semibold">{item.tooth ? `${t('clinic.tooth', { number: item.tooth })} · ${item.procedure}` : item.procedure}</Text>
@@ -90,7 +91,7 @@ export default function PlanBuilderScreen() {
           <View style={styles.flex}><StatTile label={t('clinic.totalSittings')} value={String(totals.sittings)} /></View>
           <View style={styles.flex}><StatTile label={t('clinic.estimatedCost')} value={String(totals.cost)} /></View>
         </View>
-        <Button label={t('clinic.savePlan')} size="lg" loading={save.isPending} disabled={shownItems.length === 0} onPress={() => void onSave()} />
+        <Button label={t('clinic.savePlan')} size="lg" loading={save.isPending} disabled={shownItems.length === 0 || !(profileId || existing?.profile_id)} onPress={() => void onSave()} />
       </View>
     </Screen>
   );

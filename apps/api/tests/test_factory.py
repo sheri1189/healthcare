@@ -46,3 +46,27 @@ def test_paid_tier_with_key_uses_gemini(monkeypatch: pytest.MonkeyPatch) -> None
         GEMINI_MODEL="test-model",
     )
     assert isinstance(get_extractor(), GeminiExtractor)
+
+
+def test_free_tier_with_key_uses_gemini_for_bundled_samples(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configure(
+        monkeypatch,
+        AI_PROVIDER="gemini",
+        GEMINI_TIER="free",
+        GEMINI_API_KEY="test-key",
+        GEMINI_MODEL="test-model",
+    )
+    assert isinstance(get_extractor(), GeminiExtractor)
+
+
+def test_mock_provider_stays_mock_even_with_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    configure(
+        monkeypatch,
+        AI_PROVIDER="mock",
+        GEMINI_TIER="free",
+        GEMINI_API_KEY="test-key",
+        GEMINI_MODEL="test-model",
+    )
+    assert isinstance(get_extractor(), MockExtractor)

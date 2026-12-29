@@ -35,6 +35,13 @@ class Settings(BaseSettings):
     push_enabled: bool = True
     realtime_enabled: bool = True
     donor_interval_days: int = Field(default=90, ge=1)
+    app_env: Literal["development", "production"] = "development"
+    cors_allowed_origins: str = "http://localhost:3001,http://127.0.0.1:3001"
+
+    @property
+    def cors_origins(self) -> list[str]:
+        origins = [item.strip().rstrip("/") for item in self.cors_allowed_origins.split(",")]
+        return [origin for origin in origins if origin and origin != "*"]
 
     @field_validator("database_url")
     @classmethod

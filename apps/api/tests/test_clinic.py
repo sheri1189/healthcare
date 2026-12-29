@@ -189,6 +189,12 @@ async def test_appointment_and_queue_order_one_active_never_reuse(
         headers=doctor,
     )
     assert confirmed.status_code == 200
+    assert appointment.json()["patient_name"] is None
+    assert confirmed.json()["patient_name"]
+    staff_list = await client.get(f"/api/v1/appointments?clinic_id={clinic['id']}", headers=doctor)
+    assert staff_list.json()[0]["patient_name"] == confirmed.json()["patient_name"]
+    own_list = await client.get("/api/v1/appointments", headers=patient_a)
+    assert own_list.json()[0]["patient_name"] is None
     first = await client.post(
         "/api/v1/queue/tokens",
         json={

@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.core.ratelimit import sensitive_limiter
 from app.models.consent import Consent
 from app.models.medicine import DoseSchedule, Prescription, PrescriptionItem
 from app.models.profile import Profile
@@ -57,6 +58,7 @@ async def create_share_link(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ShareLinkCreated:
+    sensitive_limiter.check(user.id)
     await get_owned_profile(session, user.id, body.profile_id)
     await _require_share_consent(session, user.id)
     token = secrets.token_urlsafe(32)

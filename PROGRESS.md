@@ -67,13 +67,13 @@ Manual actions for Phase 2: review the current Gemini terms and get legal advice
 - Queue updates broadcast token numbers only over Supabase Realtime HTTP broadcast (`clinic-{id}-queue`, `token_update`) when Supabase is configured; "Your turn is near" push goes to the next 3 waiting profiles with generic text. NOT TESTED ON PHONE: live token change on a second device, push delivery (development build), and Realtime delivery need owner Supabase/EAS setup.
 - Manual: designate an admin user (`users.role='admin'`), verify professionals, enable Supabase Realtime, run `alembic upgrade head` (0017).
 
-## Phase 4: Network (backend code-complete, NOT TESTED ON PHONE)
+## Phase 4: Network (DONE code, NOT TESTED ON PHONE)
 - Screens: pharmacist queue and review, admin panel (Next.js), alerts search, donors, aid directory.
 - Endpoints: `/pharmacist/*`, `/alerts`, `/donors`, `/blood-requests`, `/aid`, admin imports.
 - Migrations: `pharmacist_reviews`, `drug_alerts`, `alert_reports`, `donors`, `blood_requests`, `aid_programs`.
 - Manual: medical reviewer for the donor interval, DRAP alert data, aid data.
 
-## Phase 5: Student (DONE, backend code)
+## Phase 5: Student (DONE code, NOT TESTED ON PHONE)
 - Backend: admin colleges/quotas CRUD, verified colleges list, student/supervisor professional types, student college/year link, quota rings (approved only), cases CRUD/submit, assigned-supervisor approve/reject, logbook PDF, supervised matching with `student_matching` consent (identity hidden until patient confirms), student analytics, export version 5 and account deletion cover Phase 5 data. Migration 0020 with RLS on colleges, quota_requirements, student_profiles, supervisor_colleges, student_cases, match_requests.
 - Manual: admin verifies colleges and supervisors, sets quotas per college/year; matching and push NOT TESTED ON PHONE.
 
@@ -84,3 +84,7 @@ Manual actions for Phase 2: review the current Gemini terms and get legal advice
 Audit 2026-12-29 (Phase 0/1/2 vs CLAUDE.md, code-verified): added time-limited share links (migration 0016, 24h default, consent-gated, public read-only summary), documents/timeline search, profile PDF export, sample labeling on review/saved/list/detail, home order per spec, motion cap 250ms, 48px hit areas. Biometric lock still missing, needs expo-local-authentication approval. Real Gemini call still unverified: cleaned JSON schema request, safe error-message logging, dev script `python -m app.scripts.test_gemini_sample` for one bundled synthetic sample; owner runs it with his key/model.
 
 Phase 4 backend code-complete 2026-12-29 (migration 0018, RLS all new tables): verified pharmacist queue with identity hidden, approve/correct/unreadable, history and analytics; drug alerts search/report plus admin CSV/JSON import requiring source_url and alert_date; consent-based donors with hidden phone until accept, DONOR_INTERVAL_DAYS=90 default, block/report; aid directory admin CRUD requiring source and verified date; admin overview. Export version 4 and account deletion cover the new tables. Owner manual: alembic upgrade head, verify pharmacists as admin, import real DRAP alerts and aid data with sources, medical reviewer confirms donor interval, phone/dev-build push test.
+
+Audit 2026-12-30 (Phases 0-5 vs CLAUDE.md): free tier with AI_PROVIDER=gemini and key/model now uses the real Gemini extractor for bundled samples only (guard unchanged, mock fallback without key, paid without key 503); dental radiograph document links on tooth records and treatment plans (migration 0021, profile-owned radiograph validated) and recall reminder push 24h before sittings with dedupe; offline migration SQL test proves every created table has RLS enabled and no client policies, CI migrations job runs alembic upgrade head on empty Postgres plus check_rls; other-user denied tests cover profiles/documents/prescriptions/vitals/followups/consents/clinics/dental/student/pharmacist/donors/admin routes. Phase 6 not started. NOT TESTED ON PHONE: real Gemini sample call with owner key/model, push delivery, live queue second device, Arabic RTL full mirror.
+
+Biometric lock added 2026-12-30 with owner-approved expo-local-authentication ~58.0.3: settings toggle (hardware+enrollment required), lock on launch and resume from background when signed in, device passcode fallback, emergency screen accessible without unlock, unavailable authentication unlocks with a warning instead of trapping the user. NOT TESTED ON PHONE: Face ID needs a development build; test fingerprint/face, cancel/retry, background resume and emergency access on device.

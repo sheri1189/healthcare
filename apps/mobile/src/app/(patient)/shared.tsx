@@ -98,7 +98,7 @@ export default function SharedProfileScreen() {
       </Text>
       {analytics.data ? (
         <Reveal index={0}>
-          <AdherenceWidget analytics={analytics.data} onPress={() => undefined} />
+          <AdherenceWidget analytics={analytics.data} />
         </Reveal>
       ) : null}
       <View style={styles.section}>

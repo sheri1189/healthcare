@@ -133,6 +133,7 @@ class AppointmentResponse(BaseModel):
     starts_at: datetime
     status: str
     reason: str | None
+    patient_name: str | None = None
     created_at: datetime
 
 
@@ -223,6 +224,7 @@ class ToothRecordInput(BaseModel):
     ]
     procedure: str | None = Field(default=None, max_length=160)
     status: Literal["recorded", "planned", "treated"] = "recorded"
+    document_id: UUID | None = None
 
     @model_validator(mode="after")
     def check_fdi(self) -> "ToothRecordInput":
@@ -242,6 +244,7 @@ class ToothRecordResponse(BaseModel):
     procedure: str | None
     status: str
     recorded_on: DateValue | None
+    document_id: UUID | None = None
 
 
 class DentalChartUpdate(BaseModel):
@@ -283,6 +286,7 @@ class PlanCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     estimate: int | None = Field(default=None, ge=0)
     status: Literal["active", "completed", "cancelled"] = "active"
+    document_id: UUID | None = None
     sittings: list[SittingInput] = Field(default_factory=list, max_length=50)
 
 
@@ -290,6 +294,7 @@ class PlanUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
     estimate: int | None = Field(default=None, ge=0)
     status: Literal["active", "completed", "cancelled"] | None = None
+    document_id: UUID | None = None
 
 
 class PlanResponse(BaseModel):
@@ -299,6 +304,7 @@ class PlanResponse(BaseModel):
     title: str
     estimate: int | None
     status: str
+    document_id: UUID | None = None
     sittings: list[SittingResponse] = Field(default_factory=list)
     created_at: datetime
 

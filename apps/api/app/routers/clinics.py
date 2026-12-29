@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_session
 from app.core.errors import ApiError
 from app.core.permissions import get_current_user
+from app.core.ratelimit import sensitive_limiter
 from app.models.clinic import Clinic, ClinicStaff, PriceItem, Professional
 from app.models.user import User
 from app.schemas.clinic import (
@@ -49,6 +50,7 @@ async def create_professional(
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ProfessionalResponse:
+    sensitive_limiter.check(user.id)
     existing = await get_professional(session, user.id)
     if existing is not None:
         raise ApiError(409, "professional_exists", "You already registered as a professional")

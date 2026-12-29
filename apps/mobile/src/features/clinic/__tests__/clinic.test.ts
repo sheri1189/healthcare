@@ -3,6 +3,7 @@ import {
   CHILD_TEETH,
   isValidTooth,
   liveTokenReducer,
+  patientOptions,
   planTotals,
   professionalGate,
   queuePosition,
@@ -96,5 +97,23 @@ describe('professional gate and plan totals', () => {
         { procedure: 'b', sittings: 1, estimated_cost: 50 },
       ]),
     ).toEqual({ sittings: 3, cost: 150 });
+  });
+});
+
+describe('patient picker options', () => {
+  it('dedupes by profile keeping the latest appointment and skips missing profiles', () => {
+    const options = patientOptions([
+      { id: 'a1', clinic_id: 'c1', profile_id: 'p1', starts_at: '2026-12-28T09:00:00Z', status: 'booked', patient_name: 'Old Name' },
+      { id: 'a2', clinic_id: 'c1', profile_id: 'p2', starts_at: '2026-12-29T10:00:00Z', status: 'booked', reason: 'Checkup' },
+      { id: 'a3', clinic_id: 'c1', profile_id: 'p1', starts_at: '2026-12-30T09:00:00Z', status: 'booked', patient_name: 'New Name' },
+      { id: 'a4', clinic_id: 'c1', starts_at: '2026-12-31T09:00:00Z', status: 'booked' },
+    ]);
+    expect(options).toEqual([
+      { profileId: 'p1', patientName: 'New Name', startsAt: '2026-12-30T09:00:00Z', reason: null },
+      { profileId: 'p2', patientName: null, startsAt: '2026-12-29T10:00:00Z', reason: 'Checkup' },
+    ]);
+  });
+  it('returns nothing without appointments', () => {
+    expect(patientOptions([])).toEqual([]);
   });
 });

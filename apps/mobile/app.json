@@ -2,14 +2,20 @@
   "expo": {
     "name": "Shifora",
     "slug": "shifora",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "shifora",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.shifora.app",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Shifora uses the camera only when you take a photo of a document.",
+        "NSPhotoLibraryUsageDescription": "Shifora reads a photo only when you choose one to add to your records.",
+        "NSFaceIDUsageDescription": "Allow Shifora to use Face ID to unlock your health records."
+      }
     },
     "android": {
       "package": "com.shifora.app",
@@ -19,7 +25,15 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
@@ -50,11 +64,28 @@
           "color": "#00736F",
           "defaultChannel": "doses"
         }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to unlock your health records."
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "3d373c66-3dfb-4a73-8aea-63c8e570f55b"
+      }
+    },
+    "owner": "itsme.shaharyar"
   }
 }

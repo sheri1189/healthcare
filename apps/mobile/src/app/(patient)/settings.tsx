@@ -19,10 +19,11 @@ import {
   HandHeart,
   Pill,
   GraduationCap,
+  Fingerprint,
 } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Switch, View } from 'react-native';
 
 import {
   Button,
@@ -36,10 +37,12 @@ import {
   SectionHeader,
   SegmentedControl,
   Text,
+  useToast,
 } from '@/components/ui';
+import { canEnableBiometric, getBiometricAvailability } from '@/features/biometric/biometric';
 import { HealthCard } from '@/features/health/HealthCard';
 import { useSession } from '@/stores/session';
-import { THEME_PREFERENCES, type ThemePreference } from '@/stores/settings';
+import { THEME_PREFERENCES, useSettings, type ThemePreference } from '@/stores/settings';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -48,9 +51,27 @@ const themeIcons = { system: Monitor, light: Sun, dark: Moon } as const;
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { preference, setPreference } = useTheme();
+  const { preference, setPreference, colors } = useTheme();
   const email = useSession((state) => state.me?.email ?? state.session?.user.email ?? '');
   const signOut = useSession((state) => state.signOut);
+  const toast = useToast();
+  const biometricLock = useSettings((state) => state.biometricLock);
+  const setBiometricLock = useSettings((state) => state.setBiometricLock);
+
+  const onBiometricToggle = async (next: boolean) => {
+    if (!next) {
+      setBiometricLock(false);
+      toast.show(t('settings.biometricDisabled'), 'success');
+      return;
+    }
+    const availability = await getBiometricAvailability();
+    if (!canEnableBiometric(availability)) {
+      toast.show(t('settings.biometricUnavailable'), 'warning');
+      return;
+    }
+    setBiometricLock(true);
+    toast.show(t('settings.biometricEnabled'), 'success');
+  };
 
   const options = THEME_PREFERENCES.map((value: ThemePreference) => ({
     value,
@@ -91,6 +112,27 @@ export default function SettingsScreen() {
         </Card>
       </Reveal>
       <Reveal index={2}>
+        <Card>
+          <View style={styles.sectionHeader}>
+            <Icon icon={Fingerprint} tone="brand" />
+            <View style={styles.sectionText}>
+              <Text variant="heading" weight="semibold" accessibilityRole="header">
+                {t('settings.biometricTitle')}
+              </Text>
+              <Text variant="small" tone="secondary">
+                {t('settings.biometricHint')}
+              </Text>
+            </View>
+            <Switch
+              value={biometricLock}
+              onValueChange={(next) => void onBiometricToggle(next)}
+              accessibilityLabel={t('settings.biometricTitle')}
+              trackColor={{ false: colors.border, true: colors.primary }}
+            />
+          </View>
+        </Card>
+      </Reveal>
+      <Reveal index={3}>
         <Card padded={false}>
           <ListRow
             icon={HeartPulse}
@@ -172,13 +214,25 @@ export default function SettingsScreen() {
           />
           <ListRow
             icon={ShieldCheck}
+            title={t('legal.privacyTitle')}
+            subtitle={t('legal.draftNotice')}
+            onPress={() => router.push('/privacy')}
+          />
+          <ListRow
+            icon={ShieldCheck}
+            title={t('legal.termsTitle')}
+            subtitle={t('legal.draftNotice')}
+            onPress={() => router.push('/terms')}
+          />
+          <ListRow
+            icon={ShieldCheck}
             title={t('settings.privacy')}
             subtitle={t('settings.privacyHint')}
             onPress={() => router.push('/consents')}
           />
         </Card>
       </Reveal>
-      <Reveal index={3}>
+      <Reveal index={4}>
         <Card>
           <View style={styles.sectionHeader}>
             <Icon icon={UserRound} tone="brand" />
@@ -199,7 +253,7 @@ export default function SettingsScreen() {
           />
         </Card>
       </Reveal>
-      <Reveal index={4}>
+      <Reveal index={5}>
         <View style={styles.diagnostics}>
           <SectionHeader title={t('settings.diagnostics')} />
           <Text variant="small" tone="secondary">

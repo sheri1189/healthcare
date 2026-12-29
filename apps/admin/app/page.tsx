@@ -46,6 +46,74 @@ const input: CSSProperties = {
   fontSize: 15,
 };
 
+const PAGE_SIZE = 20;
+
+function usePagedSearch<T>(items: T[], text: (item: T) => string) {
+  const [query, setQueryState] = useState("");
+  const [page, setPage] = useState(1);
+  const needle = query.trim().toLowerCase();
+  const filtered = needle ? items.filter((item) => text(item).toLowerCase().includes(needle)) : items;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const setQuery = (value: string) => {
+    setQueryState(value);
+    setPage(1);
+  };
+  return { query, setQuery, page: currentPage, setPage, filtered, pageItems, totalPages };
+}
+
+function SearchField({
+  label,
+  placeholder,
+  value,
+  onChange,
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label>
+      {label}
+      <input
+        style={input}
+        type="search"
+        placeholder={placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  );
+}
+
+function Pagination({
+  page,
+  totalPages,
+  total,
+  onPage,
+}: {
+  page: number;
+  totalPages: number;
+  total: number;
+  onPage: (page: number) => void;
+}) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 12 }}>
+      <button style={ghost} disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        Previous
+      </button>
+      <span style={{ color: "#526463" }}>
+        Page {page} of {totalPages} · {total} {total === 1 ? "result" : "results"}
+      </span>
+      <button style={ghost} disabled={page >= totalPages} onClick={() => onPage(page + 1)}>
+        Next
+      </button>
+    </div>
+  );
+}
+
 function parseCsv(text: string): Record<string, string>[] {
   const lines = text.trim().split(/\r?\n/).filter(Boolean);
   if (lines.length < 2) return [];
@@ -89,6 +157,39 @@ export default function AdminPage() {
     source_url: "",
     verified_on: "",
   });
+
+  const professionalList = usePagedSearch(
+    professionals,
+    (professional) =>
+      `${professional.type} ${professional.registration_no} ${professional.council} ${professional.status} ${professional.id} ${professional.user_id} ${professional.created_at}`,
+  );
+  const reportList = usePagedSearch(
+    reports,
+    (report) => `${report.product} ${report.batch} ${report.city ?? ""} ${report.note ?? ""} ${report.status} ${report.id}`,
+  );
+  const aidList = usePagedSearch(
+    aid,
+    (program) =>
+      `${program.name} ${program.city ?? ""} ${program.eligibility} ${program.documents} ${program.contact} ${program.source_url} ${program.verified_on}`,
+  );
+  const medicineList = usePagedSearch(
+    medicines,
+    (medicine) =>
+      `${medicine.brand_name} ${medicine.salt} ${medicine.strength ?? ""} ${medicine.form ?? ""} ${medicine.source} ${medicine.source_name ?? ""} ${medicine.verified_on ?? ""}`,
+  );
+  const donorReportList = usePagedSearch(
+    donorReports,
+    (report) => `${report.status} ${report.reason} ${report.created_at} ${report.id} ${report.donor_user_id} ${report.reporter_user_id}`,
+  );
+  const collegeList = usePagedSearch(
+    colleges,
+    (college) => `${college.name} ${college.city ?? ""} ${college.verified ? "verified" : "not verified"}`,
+  );
+  const quotaList = usePagedSearch(
+    quotas,
+    (quota) =>
+      `${quota.department} ${quota.procedure} year ${quota.year} required ${quota.required_count} ${colleges.find((college) => college.id === quota.college_id)?.name ?? ""} ${quota.college_id}`,
+  );
 
   const loadAll = useCallback(async () => {
     const [overviewData, professionalData, reportData, aidData, medicineData, donorReportData, collegeData, quotaData] =
@@ -255,8 +356,9 @@ export default function AdminPage() {
 
       <section style={card}>
         <h2>Pending professionals</h2>
-        {professionals.length === 0 ? <p>No pending professionals.</p> : null}
-        {professionals.map((professional) => (
+        <SearchField label="Search professionals" placeholder="Type, registration number, or council" value={professionalList.query} onChange={professionalList.setQuery} />
+        {professionalList.filtered.length === 0 ? <p>{professionalList.query ? "No professionals match your search." : "No pending professionals."}</p> : null}
+        {professionalList.pageItems.map((professional) => (
           <div
             key={professional.id}
             style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "12px 0", borderTop: "1px solid #DCE5E6" }}
@@ -293,6 +395,7 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={professionalList.page} totalPages={professionalList.totalPages} total={professionalList.filtered.length} onPage={professionalList.setPage} />
       </section>
 
       <section style={card}>
@@ -323,8 +426,9 @@ export default function AdminPage() {
           Import alerts
         </button>
         <h3>User reports</h3>
-        {reports.length === 0 ? <p>No reports.</p> : null}
-        {reports.map((report) => (
+        <SearchField label="Search reports" placeholder="Product, batch, city, note, or status" value={reportList.query} onChange={reportList.setQuery} />
+        {reportList.filtered.length === 0 ? <p>{reportList.query ? "No reports match your search." : "No reports."}</p> : null}
+        {reportList.pageItems.map((report) => (
           <div key={report.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid #DCE5E6" }}>
             <div>
               <strong>{report.product}</strong> · batch {report.batch} · {report.city ?? ""} · {report.status}
@@ -353,11 +457,14 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={reportList.page} totalPages={reportList.totalPages} total={reportList.filtered.length} onPage={reportList.setPage} />
       </section>
 
       <section style={card}>
         <h2>Aid programs</h2>
-        {aid.map((program) => (
+        <SearchField label="Search aid programs" placeholder="Name, city, eligibility, or contact" value={aidList.query} onChange={aidList.setQuery} />
+        {aidList.filtered.length === 0 ? <p>{aidList.query ? "No aid programs match your search." : "No aid programs yet."}</p> : null}
+        {aidList.pageItems.map((program) => (
           <div key={program.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid #DCE5E6" }}>
             <div>
               <strong>{program.name}</strong> · {program.city ?? ""} · verified {program.verified_on}
@@ -369,6 +476,7 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={aidList.page} totalPages={aidList.totalPages} total={aidList.filtered.length} onPage={aidList.setPage} />
         <h3>{editingAidId ? "Edit aid program" : "Add aid program"}</h3>
         {(Object.keys(aidForm) as (keyof typeof aidForm)[]).map((field) => (
           <label key={field}>
@@ -408,8 +516,9 @@ export default function AdminPage() {
         <p style={{ color: "#526463" }}>
           Curated entries only. Source and verified date are required; sample data cannot be added here.
         </p>
-        {medicines.length === 0 ? <p>No medicines yet.</p> : null}
-        {medicines.map((medicine) => (
+        <SearchField label="Search medicines" placeholder="Brand, salt, strength, form, or source" value={medicineList.query} onChange={medicineList.setQuery} />
+        {medicineList.filtered.length === 0 ? <p>{medicineList.query ? "No medicines match your search." : "No medicines yet."}</p> : null}
+        {medicineList.pageItems.map((medicine) => (
           <div key={medicine.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid #DCE5E6" }}>
             <div>
               <strong>{medicine.brand_name}</strong> · {medicine.salt} · {medicine.strength ?? ""} · {medicine.form ?? ""}
@@ -447,6 +556,7 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={medicineList.page} totalPages={medicineList.totalPages} total={medicineList.filtered.length} onPage={medicineList.setPage} />
         <h3>{editingMedicineId ? "Edit medicine" : "Add medicine"}</h3>
         {(Object.keys(medicineForm) as (keyof typeof medicineForm)[]).map((field) => (
           <label key={field}>
@@ -509,8 +619,9 @@ export default function AdminPage() {
 
       <section style={card}>
         <h2>Donor reports</h2>
-        {donorReports.length === 0 ? <p>No donor reports.</p> : null}
-        {donorReports.map((report) => (
+        <SearchField label="Search donor reports" placeholder="Status or reason" value={donorReportList.query} onChange={donorReportList.setQuery} />
+        {donorReportList.filtered.length === 0 ? <p>{donorReportList.query ? "No donor reports match your search." : "No donor reports."}</p> : null}
+        {donorReportList.pageItems.map((report) => (
           <div key={report.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid #DCE5E6" }}>
             <div>
               <strong>{report.status}</strong> · {new Date(report.created_at).toLocaleString()}
@@ -539,12 +650,14 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={donorReportList.page} totalPages={donorReportList.totalPages} total={donorReportList.filtered.length} onPage={donorReportList.setPage} />
       </section>
 
       <section style={card}>
         <h2>Colleges</h2>
-        {colleges.length === 0 ? <p>No colleges yet.</p> : null}
-        {colleges.map((college) => (
+        <SearchField label="Search colleges" placeholder="Name, city, or verified" value={collegeList.query} onChange={collegeList.setQuery} />
+        {collegeList.filtered.length === 0 ? <p>{collegeList.query ? "No colleges match your search." : "No colleges yet."}</p> : null}
+        {collegeList.pageItems.map((college) => (
           <div key={college.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid #DCE5E6" }}>
             <div>
               <strong>{college.name}</strong> · {college.city ?? ""} · {college.verified ? "Verified" : "Not verified"}
@@ -558,6 +671,7 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={collegeList.page} totalPages={collegeList.totalPages} total={collegeList.filtered.length} onPage={collegeList.setPage} />
         <h3>{editingCollegeId ? "Edit college" : "Add college"}</h3>
         <input style={input} placeholder="Name" value={collegeForm.name} onChange={(e) => setCollegeForm({ ...collegeForm, name: e.target.value })} />
         <input style={input} placeholder="City" value={collegeForm.city} onChange={(e) => setCollegeForm({ ...collegeForm, city: e.target.value })} />
@@ -572,8 +686,9 @@ export default function AdminPage() {
 
       <section style={card}>
         <h2>Department quotas</h2>
-        {quotas.length === 0 ? <p>No quotas yet.</p> : null}
-        {quotas.map((quota) => (
+        <SearchField label="Search quotas" placeholder="College, department, procedure, or year" value={quotaList.query} onChange={quotaList.setQuery} />
+        {quotaList.filtered.length === 0 ? <p>{quotaList.query ? "No quotas match your search." : "No quotas yet."}</p> : null}
+        {quotaList.pageItems.map((quota) => (
           <div key={quota.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid #DCE5E6" }}>
             <div>
               <strong>{quota.department}</strong> · {quota.procedure} · Year {quota.year} · Required {quota.required_count}
@@ -585,6 +700,7 @@ export default function AdminPage() {
             </div>
           </div>
         ))}
+        <Pagination page={quotaList.page} totalPages={quotaList.totalPages} total={quotaList.filtered.length} onPage={quotaList.setPage} />
         <h3>{editingQuotaId ? "Edit quota" : "Add quota"}</h3>
         <select style={input} value={quotaForm.college_id} onChange={(e) => setQuotaForm({ ...quotaForm, college_id: e.target.value })}>
           <option value="">Select college</option>

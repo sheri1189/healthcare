@@ -16,6 +16,7 @@ from app.models.clinic import (
     TreatmentPlan,
     Visit,
 )
+from app.models.document import Document
 from app.models.profile import Profile
 from app.models.user import User
 from app.schemas.clinic import (
@@ -44,6 +45,25 @@ from app.services.clinic import (
 from app.services.dosing import karachi_today
 
 router = APIRouter(tags=["dental"])
+
+
+async def _validate_radiograph(
+    session: AsyncSession, profile_id: UUID, document_id: UUID | None
+) -> None:
+    if document_id is None:
+        return
+    document = await session.get(Document, document_id)
+    if (
+        document is None
+        or document.profile_id != profile_id
+        or document.type != "radiograph"
+        or document.deleted_at is not None
+    ):
+        raise ApiError(
+            422,
+            "document_invalid",
+            "The linked document must be a radiograph belonging to this profile",
+        )
 
 
 async def _can_read_profile(session: AsyncSession, user: User, profile_id: UUID) -> bool:
@@ -153,6 +173,8 @@ async def put_chart(
             "active_visit_required",
             "Updating the chart needs an active appointment or queue token today",
         )
+    for record in body.records:
+        await _validate_radiograph(session, profile_id, record.document_id)
     await session.execute(delete(ToothRecord).where(ToothRecord.profile_id == profile_id))
     today = karachi_today()
     for record in body.records:
@@ -188,6 +210,7 @@ async def _plan_response(session: AsyncSession, plan: TreatmentPlan) -> PlanResp
         title=plan.title,
         estimate=plan.estimate,
         status=plan.status,
+        document_id=plan.document_id,
         sittings=[SittingResponse.model_validate(row) for row in sittings],
         created_at=aware(plan.created_at),
     )
@@ -209,12 +232,14 @@ async def create_plan(
             "active_visit_required",
             "A treatment plan needs an active appointment or queue token today",
         )
+    await _validate_radiograph(session, body.profile_id, body.document_id)
     plan = TreatmentPlan(
         profile_id=body.profile_id,
         professional_id=professional.id,
         title=body.title,
         estimate=body.estimate,
         status=body.status,
+        document_id=body.document_id,
     )
     session.add(plan)
     await session.flush()
@@ -286,7 +311,10 @@ async def update_plan(
     plan = await _get_plan(session, plan_id)
     if plan.professional_id != professional.id:
         raise ApiError(404, "plan_not_found", "This treatment plan does not exist")
-    for field, value in body.model_dump(exclude_unset=True).items():
+    values = body.model_dump(exclude_unset=True)
+    if "document_id" in values:
+        await _validate_radiograph(session, plan.profile_id, values["document_id"])
+    for field, value in values.items():
         setattr(plan, field, value)
     record_audit(session, request, user.id, "dental.plan_update", "profile", plan.profile_id)
     await session.commit()

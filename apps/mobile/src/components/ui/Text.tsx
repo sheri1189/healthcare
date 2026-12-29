@@ -22,6 +22,8 @@ export function Text({
 
   return (
     <NativeText
+      allowFontScaling
+      maxFontSizeMultiplier={2}
       {...rest}
       style={[
         {

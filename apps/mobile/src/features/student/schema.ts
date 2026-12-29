@@ -77,6 +77,7 @@ export const matchSchema = loose({
 });
 export type StudentMatch = z.infer<typeof matchSchema>;
 
+
 export type MatchAction = 'accept' | 'confirm' | 'cancel';
 export const matchActions = (status: string, side: 'student' | 'patient'): MatchAction[] => {
   if (status === 'requested' || status === 'pending') {
@@ -100,3 +101,11 @@ export const studentAnalyticsSchema = loose({
     .default([]),
 });
 export type StudentAnalytics = z.infer<typeof studentAnalyticsSchema>;
+
+export const supervisorSchema = loose({
+  id: z.string(),
+  name: z.string().default(''),
+  registration_no: z.string().default(''),
+  college_id: z.string().nullish(),
+});
+export type Supervisor = z.infer<typeof supervisorSchema>;

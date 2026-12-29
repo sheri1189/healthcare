@@ -87,7 +87,21 @@
     "yourData": "Your data",
     "yourDataHint": "Export or delete everything",
     "caregivers": "Caregivers and family alerts",
-    "caregiversHint": "Share medicines and get alerts"
+    "caregiversHint": "Share medicines and get alerts",
+    "biometricTitle": "Biometric lock",
+    "biometricHint": "Require fingerprint, face or device passcode when opening Shifora",
+    "biometricUnavailable": "Biometric authentication is not available on this device. Set up fingerprint, face or a device passcode first.",
+    "biometricEnabled": "Biometric lock is on",
+    "biometricDisabled": "Biometric lock is off",
+    "lockTitle": "Shifora is locked",
+    "lockMessage": "Unlock with fingerprint, face or your device passcode to see your records.",
+    "lockPrompt": "Unlock Shifora",
+    "lockRetry": "Unlock",
+    "lockCancel": "Cancel",
+    "lockFallback": "Use passcode",
+    "lockFailed": "Authentication failed. Try again.",
+    "lockUnavailableWarning": "Biometric authentication is unavailable, so Shifora was unlocked. Check your device settings.",
+    "lockEmergency": "Emergency"
   },
   "theme": {
     "system": "System",
@@ -1121,6 +1135,7 @@
     "review": "Review prescription",
     "approve": "Approve",
     "correct": "Save corrections",
+    "changeRequired": "Change at least one field before saving corrections.",
     "unreadable": "Mark unreadable",
     "note": "Note for the record",
     "noteHint": "Optional",
@@ -1276,8 +1291,11 @@
     "noMatches": "No matches yet",
     "noMatchesMessage": "Patient match requests for your college will appear here.",
     "acceptMatch": "Accept with supervisor",
-    "selectSupervisor": "Supervisor ID",
-    "supervisorRequired": "Enter your supervisor ID before accepting.",
+    "selectSupervisor": "Choose a supervisor",
+    "knownSupervisor": "Supervisor …{{code}}",
+    "otherSupervisor": "Another supervisor",
+    "noKnownSupervisors": "No verified supervisor is linked to this college yet. Ask your college to add one.",
+    "supervisorRequired": "Choose a supervisor before accepting.",
     "matchAccepted": "Match accepted",
     "matchConfirmed": "Match confirmed",
     "matchCancelled": "Match cancelled",
@@ -1303,5 +1321,15 @@
     "saveCase": "Save case",
     "deleteCase": "Delete case",
     "city": "City"
+  },
+  "legal": {
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of use",
+    "draftNotice": "Draft: this text needs legal review before release and is not legal advice.",
+    "privacyBody": "Shifora stores the health records you add so you and people you choose can see them. We never sell health data. Documents are stored privately and shared only with your consent. AI transcription happens only with your consent; on the free tier only bundled sample documents are sent. You can export or delete all your data in Settings, Your data. Emergency information you save stays on your phone for the QR card.",
+    "termsBody": "Shifora helps you organise records and reminders. It does not diagnose, treat, or change medicines or doses. Always follow your doctor or pharmacist and check extracted text against the paper prescription. You must be 18 or older to use an account. Clinic times, prices and queue numbers are provided by clinics and may change.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "The app hit an unexpected problem. Your records are safe. Try again.",
+    "retry": "Try again"
   }
 }

@@ -6,6 +6,7 @@ from app.ai.factory import get_extractor
 from app.core.config import get_settings
 from app.core.db import get_sessionmaker
 from app.services.caregiver_alerts import now_utc, scan_missed_doses
+from app.services.recalls import scan_due_recalls
 from app.services.storage import get_file_store
 from app.workers.runner import process_due_jobs
 
@@ -28,8 +29,9 @@ async def _alert_tick() -> None:
             await scan_missed_doses(
                 session, now_utc(), get_settings().caregiver_alert_delay_minutes
             )
+            await scan_due_recalls(session, now_utc())
     except Exception:
-        logger.warning("caregiver alert scan failed")
+        logger.warning("alert scan failed")
 
 
 def build_scheduler() -> AsyncIOScheduler | None:

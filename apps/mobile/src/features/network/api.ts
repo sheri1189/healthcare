@@ -16,8 +16,8 @@ import {
   type DrugAlert,
   type PharmacistAnalytics,
   type PharmacistQueueItem,
+  type ReviewChange,
   type ReviewDecision,
-  type ReviewItem,
 } from './schema';
 import { buildReviewPayload } from './schema';
 
@@ -56,11 +56,11 @@ export function useClaimReview() {
 
 export function useSubmitReview() {
   const client = useQueryClient();
-  return useMutation<unknown, Error, { prescriptionId: string; decision: ReviewDecision; items: ReviewItem[]; note: string }>({
-    mutationFn: async ({ prescriptionId, decision, items, note }) =>
+  return useMutation<unknown, Error, { prescriptionId: string; decision: ReviewDecision; changes: ReviewChange[]; note: string }>({
+    mutationFn: async ({ prescriptionId, decision, changes, note }) =>
       apiRequest<unknown>('/pharmacist/reviews', {
         method: 'POST',
-        body: buildReviewPayload(prescriptionId, decision, items, note),
+        body: buildReviewPayload(prescriptionId, decision, changes, note),
       }),
     onSuccess: () => void client.invalidateQueries({ queryKey: ['pharmacist'] }),
   });

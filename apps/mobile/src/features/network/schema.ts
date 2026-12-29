@@ -69,16 +69,46 @@ export type PharmacistAnalytics = z.infer<typeof pharmacistAnalyticsSchema>;
 
 export type ReviewDecision = 'approve' | 'correct' | 'unreadable';
 
+export type ReviewChange = {
+  item_id: string;
+  name?: string;
+  strength?: string | null;
+  frequency?: string;
+  timing?: string | null;
+};
+
+const normalized = (value: string | null | undefined): string => (value ?? '').trim();
+
+export const changedReviewItems = (original: ReviewItem[], edited: ReviewItem[]): ReviewChange[] => {
+  const changes: ReviewChange[] = [];
+  edited.forEach((entry, index) => {
+    const before = entry.id ? original.find((item) => item.id === entry.id) : original[index];
+    if (!before?.id) return;
+    const change: ReviewChange = { item_id: before.id };
+    if (normalized(entry.name) !== normalized(before.name)) change.name = normalized(entry.name);
+    if (normalized(entry.strength) !== normalized(before.strength)) {
+      change.strength = normalized(entry.strength) || null;
+    }
+    if (normalized(entry.frequency) !== normalized(before.frequency)) {
+      change.frequency = normalized(entry.frequency);
+    }
+    if (normalized(entry.timing) !== normalized(before.timing)) {
+      change.timing = normalized(entry.timing) || null;
+    }
+    if (Object.keys(change).length > 1) changes.push(change);
+  });
+  return changes;
+};
+
 export const buildReviewPayload = (
   prescriptionId: string,
   decision: ReviewDecision,
-  items: ReviewItem[],
+  changes: ReviewChange[],
   note: string,
 ) => ({
   prescription_id: prescriptionId,
   decision,
-  changes: decision === 'correct' ? { items } : undefined,
-  items: decision === 'correct' ? items : undefined,
+  changes: decision === 'correct' ? changes : undefined,
   note: note.trim() || undefined,
 });
 
