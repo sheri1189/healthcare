@@ -763,7 +763,16 @@
       "fieldsRequired": "Confirma primero cada campo con el papel",
       "savedTitle": "Guardado. Ahora escucha y comprueba",
       "savedBody": "Tus recordatorios están listos. Escucha cada medicamento, o lee el texto grande, y compáralo con el papel.",
-      "done": "Listo"
+      "done": "Listo",
+      "duplicateUnknownTitle": "No está en la lista de comprobación",
+      "duplicateUnknownBody": "{{names}} no se pudo comprobar en la lista de ingredientes. Esto no significa que combinarlo sea seguro. Pregunte a un farmacéutico si no está seguro.",
+      "duplicateAck": "Preguntaré a un farmacéutico sobre esto antes de tomar ambos",
+      "duplicateAckRequired": "Confirme que preguntará a un farmacéutico, o elimine uno de estos medicamentos.",
+      "duplicateCheckErrorTitle": "La comprobación de ingredientes no se realizó",
+      "duplicateCheckErrorMessage": "No pudimos comprobar si el mismo ingrediente aparece dos veces. Inténtelo de nuevo antes de guardar.",
+      "duplicateSource": "Lista de comprobación: {{source}}",
+      "imageErrorTitle": "No se pudo mostrar la foto",
+      "imageErrorMessage": "La foto de la receta no se cargó. Inténtelo de nuevo y compruebe el papel antes de confirmar."
     },
     "retake": "Hacer la foto de nuevo",
     "consentTitle": "Subir y leer este documento",

@@ -1,4 +1,4 @@
-import { CircleAlert, Save, TriangleAlert } from 'lucide-react-native';
+import { Save, TriangleAlert } from 'lucide-react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,7 @@ import { useDocument } from '@/features/documents/api';
 import type { MedicinePayload, Prescription } from '@/features/medicines/schema';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
 import { useCreateAiPrescription, useDuplicateCheck, useExtraction } from '@/features/scan/api';
+import { DuplicateAlert } from '@/features/scan/DuplicateAlert';
 import { ReviewCard } from '@/features/scan/ReviewCard';
 import { SavedMedicines } from '@/features/scan/SavedMedicines';
 import { allConfirmed } from '@/features/scan/schema';
@@ -36,7 +37,7 @@ export default function ReviewScreen() {
   const { colors } = useTheme();
   const { isOffline } = useNetwork();
   const { documentId } = useLocalSearchParams<{ documentId?: string }>();
-  const { profile } = useActiveProfile();
+  const { profile, isPending: profilesPending } = useActiveProfile();
   const extraction = useExtraction(documentId);
   const document = useDocument(documentId);
   const create = useCreateAiPrescription();
@@ -45,12 +46,22 @@ export default function ReviewScreen() {
   const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<Prescription | null>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   const items = extraction.data?.result?.items ?? [];
   const kept = items.map((_, index) => index).filter((index) => !removed.includes(index));
-  const names = kept.flatMap((index) => (confirmed[index] ? [confirmed[index].name] : []));
+  const names = kept.flatMap((index) => {
+    const name = confirmed[index]?.name ?? items[index]?.name ?? '';
+    return name.trim() ? [name.trim()] : [];
+  });
   const duplicates = useDuplicateCheck(profile?.id, names);
-  const ready = allConfirmed(confirmed, kept) && !isOffline;
+  const hasAlerts = (duplicates.data?.alerts.length ?? 0) > 0;
+  const ready =
+    allConfirmed(confirmed, kept) &&
+    !isOffline &&
+    !duplicates.isError &&
+    (!hasAlerts || acknowledged);
 
   const save = async () => {
     if (!profile || !documentId) {
@@ -84,6 +95,18 @@ export default function ReviewScreen() {
           reviewRequestedAt={saved.review_requested_at ?? null}
           onDone={() => router.replace('/medicines')}
         />
+      );
+    }
+    if (!profile && !profilesPending) {
+      return (
+        <Card>
+          <EmptyState
+            title={t('scan.noProfileTitle')}
+            message={t('scan.noProfileMessage')}
+            actionLabel={t('scan.openFamily')}
+            onAction={() => router.push('/family')}
+          />
+        </Card>
       );
     }
     if (extraction.isPending || !profile) {
@@ -121,11 +144,12 @@ export default function ReviewScreen() {
             onPress={() => setExpanded((value) => !value)}
             style={[styles.imageWrap, { borderColor: colors.border, backgroundColor: colors.surface }]}
           >
-            {document.data ? (
+            {document.data && !imageError ? (
               <Image
                 source={{ uri: document.data.url }}
                 resizeMode="contain"
                 accessibilityLabel={t('scan.review.imageLabel')}
+                onError={() => setImageError(true)}
                 style={[styles.image, expanded && styles.imageLarge]}
               />
             ) : (
@@ -135,6 +159,16 @@ export default function ReviewScreen() {
           <Text variant="caption" tone="secondary" style={styles.imageHint}>
             {t('scan.review.imageHint')}
           </Text>
+          {document.isError || imageError ? (
+            <ErrorState
+              title={t('scan.review.imageErrorTitle')}
+              message={t('scan.review.imageErrorMessage')}
+              onRetry={() => {
+                setImageError(false);
+                void document.refetch();
+              }}
+            />
+          ) : null}
         </Reveal>
         {extraction.data.result?.unreadable_parts.length ? (
           <Card>
@@ -170,22 +204,13 @@ export default function ReviewScreen() {
             />
           ),
         )}
-        {duplicates.data?.alerts.map((alert) => (
-          <Card key={alert.salt}>
-            <View style={styles.row}>
-              <CircleAlert size={24} color={colors.warning} />
-              <Text weight="semibold" style={styles.flex}>
-                {t('scan.review.duplicateTitle', { salt: alert.salt })}
-              </Text>
-            </View>
-            <Text tone="secondary">
-              {t('scan.review.duplicateBody', { names: alert.names.join(', ') })}
-            </Text>
-            <Text variant="caption" tone="secondary">
-              {t('scan.review.duplicateSample')}
-            </Text>
-          </Card>
-        ))}
+        <DuplicateAlert
+          data={duplicates.data}
+          isError={duplicates.isError}
+          onRetry={() => void duplicates.refetch()}
+          acknowledged={acknowledged}
+          onAcknowledge={setAcknowledged}
+        />
         {error ? (
           <Text style={{ color: colors.danger }} accessibilityLiveRegion="polite">
             {error}
@@ -201,7 +226,11 @@ export default function ReviewScreen() {
         />
         {!ready ? (
           <Text variant="small" tone="secondary" style={styles.center}>
-            {isOffline ? t('scan.offlineMessage') : t('scan.review.saveHint')}
+            {isOffline
+              ? t('scan.offlineMessage')
+              : hasAlerts && !acknowledged
+                ? t('scan.review.duplicateAckRequired')
+                : t('scan.review.saveHint')}
           </Text>
         ) : null}
       </>

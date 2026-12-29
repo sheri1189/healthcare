@@ -763,7 +763,16 @@
       "fieldsRequired": "Bestätigen Sie zuerst jedes Feld mit dem Papier",
       "savedTitle": "Gespeichert. Jetzt anhören und prüfen",
       "savedBody": "Ihre Erinnerungen sind eingestellt. Hören Sie jedes Medikament an oder lesen Sie den großen Text und vergleichen Sie ihn mit dem Papier.",
-      "done": "Fertig"
+      "done": "Fertig",
+      "duplicateUnknownTitle": "Nicht in der Prüfliste",
+      "duplicateUnknownBody": "{{names}} konnte nicht mit der Wirkstoffliste geprüft werden. Das bedeutet nicht, dass die Kombination sicher ist. Fragen Sie einen Apotheker, wenn Sie unsicher sind.",
+      "duplicateAck": "Ich werde einen Apotheker dazu fragen, bevor ich beides nehme",
+      "duplicateAckRequired": "Bitte bestätigen Sie, dass Sie einen Apotheker fragen, oder entfernen Sie eines dieser Medikamente.",
+      "duplicateCheckErrorTitle": "Wirkstoffprüfung wurde nicht ausgeführt",
+      "duplicateCheckErrorMessage": "Wir konnten nicht prüfen, ob derselbe Wirkstoff zweimal vorkommt. Versuchen Sie es vor dem Speichern erneut.",
+      "duplicateSource": "Prüfliste: {{source}}",
+      "imageErrorTitle": "Foto konnte nicht gezeigt werden",
+      "imageErrorMessage": "Das Rezeptfoto wurde nicht geladen. Versuchen Sie es erneut und prüfen Sie vor dem Bestätigen das Papier selbst."
     },
     "retake": "Foto erneut machen",
     "consentTitle": "Dieses Dokument hochladen und lesen",

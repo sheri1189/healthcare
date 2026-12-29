@@ -91,7 +91,7 @@ export function useDuplicateCheck(profileId: string | undefined, names: string[]
   const key = [...names].sort();
   return useQuery<DuplicateCheck>({
     queryKey: ['duplicates', profileId, key],
-    enabled: isApiConfigured() && Boolean(profileId),
+    enabled: isApiConfigured() && Boolean(profileId) && names.length > 0,
     queryFn: async ({ signal }) =>
       duplicateCheckSchema.parse(
         await apiRequest<unknown>('/duplicates/check', {

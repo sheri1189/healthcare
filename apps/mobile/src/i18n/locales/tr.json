@@ -763,7 +763,16 @@
       "fieldsRequired": "Önce her alanı kâğıtla onaylayın",
       "savedTitle": "Kaydedildi. Şimdi dinleyin ve kontrol edin",
       "savedBody": "Hatırlatıcılarınız ayarlandı. Her ilacı dinleyin veya büyük yazıyı okuyun ve kâğıtla karşılaştırın.",
-      "done": "Bitti"
+      "done": "Bitti",
+      "duplicateUnknownTitle": "Kontrol listesinde yok",
+      "duplicateUnknownBody": "{{names}} içerik listesine karşı kontrol edilemedi. Bu, birlikte kullanmanın güvenli olduğu anlamına gelmez. Emin değilseniz bir eczacıya sorun.",
+      "duplicateAck": "İkisini de almadan önce bir eczacıya soracağım",
+      "duplicateAckRequired": "Lütfen bir eczacıya soracağınızı onaylayın veya bu ilaçlardan birini kaldırın.",
+      "duplicateCheckErrorTitle": "İçerik kontrolü çalışmadı",
+      "duplicateCheckErrorMessage": "Aynı içeriğin iki kez olup olmadığını kontrol edemedik. Kaydetmeden önce tekrar deneyin.",
+      "duplicateSource": "Kontrol listesi: {{source}}",
+      "imageErrorTitle": "Fotoğraf gösterilemedi",
+      "imageErrorMessage": "Reçete fotoğrafı yüklenemedi. Tekrar deneyin ve onaylamadan önce kağıdın kendisini kontrol edin."
     },
     "retake": "Fotoğrafı tekrar çekin",
     "consentTitle": "Bu belgeyi yükle ve oku",

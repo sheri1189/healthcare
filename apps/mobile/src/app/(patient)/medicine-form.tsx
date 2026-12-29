@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Save } from 'lucide-react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -29,6 +29,8 @@ import {
   type MedicineFormValues,
 } from '@/features/medicines/schema';
 import { useActiveProfile } from '@/features/profiles/activeProfile';
+import { useDuplicateCheck } from '@/features/scan/api';
+import { DuplicateAlert } from '@/features/scan/DuplicateAlert';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -40,6 +42,7 @@ function MedicineForm({ profileId, entry }: FormProps) {
   const toast = useToast();
   const { colors } = useTheme();
   const [error, setError] = useState<string | null>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
   const create = useCreateMedicine(profileId);
   const update = useUpdateMedicine(profileId);
 
@@ -54,8 +57,26 @@ function MedicineForm({ profileId, entry }: FormProps) {
     defaultValues: entry ? toMedicineFormValues(entry.item) : emptyMedicineForm,
   });
 
+  const watchedName = useWatch({ control, name: 'name' }) ?? '';
+  const trimmedName = watchedName.trim();
+  const unchanged =
+    entry !== null && trimmedName.toLowerCase() === entry.item.name.trim().toLowerCase();
+  const duplicates = useDuplicateCheck(
+    profileId,
+    trimmedName.length >= 2 && !unchanged ? [trimmedName] : [],
+  );
+  const hasAlerts = (duplicates.data?.alerts.length ?? 0) > 0;
+
   const onSubmit = handleSubmit(async (values) => {
     setError(null);
+    if (duplicates.isError) {
+      setError(t('scan.review.duplicateCheckErrorMessage'));
+      return;
+    }
+    if (hasAlerts && !acknowledged) {
+      setError(t('scan.review.duplicateAckRequired'));
+      return;
+    }
     const payload = toMedicinePayload(values);
     try {
       if (entry) {
@@ -95,6 +116,13 @@ function MedicineForm({ profileId, entry }: FormProps) {
             ) : null}
           </View>
         )}
+      />
+      <DuplicateAlert
+        data={duplicates.data}
+        isError={duplicates.isError}
+        onRetry={() => void duplicates.refetch()}
+        acknowledged={acknowledged}
+        onAcknowledge={setAcknowledged}
       />
       {error ? <FormError message={error} /> : null}
       <Button

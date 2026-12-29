@@ -763,7 +763,16 @@
       "fieldsRequired": "Confirm every field against the paper first",
       "savedTitle": "Saved. Now listen and check",
       "savedBody": "Your reminders are set. Listen to each medicine, or read the large text, and compare it with the paper.",
-      "done": "Done"
+      "done": "Done",
+      "duplicateUnknownTitle": "Not in the check list",
+      "duplicateUnknownBody": "{{names}} could not be checked against the ingredient list. This does not mean it is safe to combine. Ask a pharmacist if you are unsure.",
+      "duplicateAck": "I will ask a pharmacist about this before taking both",
+      "duplicateAckRequired": "Please confirm you will ask a pharmacist, or remove one of these medicines.",
+      "duplicateCheckErrorTitle": "Ingredient check did not run",
+      "duplicateCheckErrorMessage": "We could not check for the same ingredient twice. Try again before saving.",
+      "duplicateSource": "Check list: {{source}}",
+      "imageErrorTitle": "Photo could not be shown",
+      "imageErrorMessage": "The prescription photo did not load. Try again, and check the paper itself before confirming."
     },
     "retake": "Take the photo again",
     "consentTitle": "Upload and read this document",

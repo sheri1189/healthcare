@@ -763,7 +763,16 @@
       "fieldsRequired": "Confirmez d'abord chaque champ avec le papier",
       "savedTitle": "Enregistré. Écoutez et vérifiez",
       "savedBody": "Vos rappels sont réglés. Écoutez chaque médicament, ou lisez le grand texte, et comparez-le avec le papier.",
-      "done": "Terminé"
+      "done": "Terminé",
+      "duplicateUnknownTitle": "Absent de la liste de vérification",
+      "duplicateUnknownBody": "{{names}} n'a pas pu être vérifié dans la liste des ingrédients. Cela ne signifie pas que l'association est sûre. Demandez à un pharmacien en cas de doute.",
+      "duplicateAck": "Je demanderai à un pharmacien avant de prendre les deux",
+      "duplicateAckRequired": "Veuillez confirmer que vous demanderez à un pharmacien, ou retirez l'un de ces médicaments.",
+      "duplicateCheckErrorTitle": "La vérification des ingrédients n'a pas eu lieu",
+      "duplicateCheckErrorMessage": "Nous n'avons pas pu vérifier si le même ingrédient apparaît deux fois. Réessayez avant d'enregistrer.",
+      "duplicateSource": "Liste de vérification : {{source}}",
+      "imageErrorTitle": "La photo n'a pas pu être affichée",
+      "imageErrorMessage": "La photo de l'ordonnance ne s'est pas chargée. Réessayez et vérifiez le papier lui-même avant de confirmer."
     },
     "retake": "Reprendre la photo",
     "consentTitle": "Envoyer et lire ce document",
